@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#1565C0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HeGu Diag">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>HeGu Diagnósticos</title>
+<style>
+:root{--verde:#1E88E5;--verde-esc:#1565C0;--verde-claro:#E3F2FD;--cor-rgb:30,136,229;--cor-esc-rgb:21,101,192;--tinta:#16213a;--cinza:#66708a;--borda:#dde3ee;--fundo:#f4f6fb;--erro:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--fundo);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--verde-esc),var(--verde));color:#fff;padding:14px 16px 18px;display:flex;align-items:center;gap:12px;border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(var(--cor-esc-rgb),.25)}
+header img{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;object-fit:cover}
+.logo-of{object-fit:cover;background:#fff}
+.cores{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.cores button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--borda);padding:0}.cores button.on{box-shadow:0 0 0 3px var(--tinta)}
+.cores input[type=color]{width:44px;height:44px;border:0;padding:0;background:none}
+.logo-pre{display:flex;align-items:center;gap:12px;margin-top:6px}.logo-pre img{width:64px;height:64px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header .marca{flex:1;line-height:1.1}
+header .marca b{display:block;font-size:18px;letter-spacing:.5px}
+header .marca span{font-size:12px;opacity:.9}
+header button{background:rgba(255,255,255,.18);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:20px}
+.passos{display:flex;gap:6px;padding:14px 16px 0}
+.passos i{flex:1;height:6px;border-radius:3px;background:var(--borda)}
+.passos i.on{background:var(--verde)}
+main{padding:14px 16px 120px}
+.tela{display:none;animation:ent .25s ease}
+.tela.ativa{display:block}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:6px 0 4px}
+p.sub{color:var(--cinza);margin:0 0 14px;font-size:14px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;margin-top:10px}
+.btn.pri{background:var(--verde);color:#fff;box-shadow:0 4px 12px rgba(var(--cor-rgb),.35)}
+.btn.pri:active{background:var(--verde-esc)}
+.btn.sec{background:var(--verde-claro);color:var(--verde-esc)}
+.btn.lin{background:#fff;color:var(--tinta);border:1px solid var(--borda)}
+.btn:disabled{opacity:.5}
+.linha{display:flex;gap:10px}.linha>*{flex:1}
+.grande{width:120px;height:120px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;background:var(--verde);color:#fff;border:0;font-size:46px;box-shadow:0 8px 24px rgba(var(--cor-rgb),.4)}
+.grande:active{transform:scale(.96)}
+.grande.ouvindo{animation:pulso 1s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(var(--cor-rgb),.6)}100%{box-shadow:0 0 0 24px rgba(var(--cor-rgb),0)}}
+.centro{text-align:center}
+label{display:block;font-size:12px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
+input,textarea{width:100%;font-size:16px;padding:12px;border:1px solid var(--borda);border-radius:12px;background:#fff;color:var(--tinta);font-family:inherit}
+input:focus,textarea:focus{outline:2px solid var(--verde);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+.placa{font-size:30px;font-weight:800;letter-spacing:4px;text-align:center;text-transform:uppercase;border:3px solid #1d2a22;border-top:14px solid #1f4fa3;border-radius:10px;padding:8px}
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:3/4}
+.cam video,.cam canvas{width:100%;height:100%;object-fit:cover;display:block}
+.cam .guia{position:absolute;left:8%;right:8%;top:38%;height:22%;border:3px dashed #fff;border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam .guia.cheia{top:12%;height:70%}
+.cam .dica{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
+.status{font-size:14px;color:var(--cinza);margin-top:8px;min-height:20px}
+.status.ok{color:var(--verde-esc);font-weight:700}
+.status.erro{color:var(--erro)}
+.item{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.item .q{width:64px;text-align:center;font-weight:700}
+.item button.add{background:var(--verde);color:#fff;font-size:24px;font-weight:800}
+.entrada{background:var(--verde-claro);padding:8px;border-radius:14px}
+.item button{border:0;background:#fdecea;color:var(--erro);width:42px;height:46px;border-radius:12px;font-size:18px}
+.msg{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#effaf3;border:1px solid #cdeedb;border-radius:14px;padding:14px}
+.spin{width:18px;height:18px;border:3px solid rgba(0,0,0,.15);border-top-color:var(--verde);border-radius:50%;display:inline-block;animation:gira .8s linear infinite;vertical-align:middle}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hero{text-align:center;padding:24px 10px}
+.hero img{width:150px;height:150px;border-radius:50%;box-shadow:0 10px 30px rgba(var(--cor-rgb),.35)}
+.hero h1{font-size:24px;margin:18px 0 4px}
+.toast{position:fixed;left:16px;right:16px;bottom:24px;background:var(--tinta);color:#fff;padding:14px 16px;border-radius:14px;font-size:15px;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+.tag{display:inline-block;background:var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:12px;padding:4px 10px;border-radius:20px}
+.pergunta{background:#fff8e1;border:1px solid #ffe08a;border-radius:14px;padding:12px;margin-top:12px;font-weight:600}
+input.data{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565C0' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right 12px center/22px;padding-right:42px;cursor:pointer}
+.cal-fundo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.cal-fundo.on{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.cal{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:16px 16px 22px;animation:sobe .25s ease}
+@keyframes sobe{from{transform:translateY(40px)}to{transform:none}}
+.cal-tit{font-size:13px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-cab button{border:0;background:var(--verde-claro);color:var(--verde-esc);width:48px;height:48px;border-radius:14px;font-size:22px;font-weight:800}
+.cal-cab .cal-mes{flex:1;width:auto;height:48px;margin:0 8px;font-size:19px;font-weight:800;background:none;color:var(--tinta);padding:0 8px;border-radius:12px;white-space:nowrap}
+.cal-cab .cal-mes:active{background:var(--fundo)}
+.cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-sem span{font-size:12px;font-weight:700;color:var(--cinza);padding:4px 0}
+.cal-dias button{border:0;background:none;height:46px;border-radius:12px;font-size:17px;color:var(--tinta);font-weight:600}
+.cal-dias button.fora{color:#c3ccc6}
+.cal-dias button.hoje{box-shadow:inset 0 0 0 2px var(--verde)}
+.cal-dias button.sel{background:var(--verde);color:#fff}
+.cal-dias button:active{background:var(--verde-claro)}
+.cal-anos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:300px;overflow:auto}
+.cal-anos button{border:0;background:var(--fundo);height:48px;border-radius:12px;font-size:16px;font-weight:700}
+.cal-anos button.sel{background:var(--verde);color:#fff}
+.cal-rod{display:flex;gap:10px;margin-top:12px}.cal-rod .btn{margin:0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;padding:10px;border:1px solid var(--borda);border-radius:12px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--tinta)}
+.checks input{width:22px;height:22px;accent-color:var(--verde);flex:0 0 22px;padding:0}
+.checks label:has(input:checked){background:var(--verde-claro);border-color:#bfe8cf}
+.mo-cab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px;padding:4px 4px 8px}
+.mo-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--borda)}
+.mo-item .desc{flex:1;font-size:15px;line-height:1.25;min-width:0}
+.mo-item .desc b{color:var(--verde-esc);margin-right:4px}
+.mo-item input{flex:0 0 112px;width:112px;text-align:right;font-weight:700;padding:10px 8px}
+.mo-item input.ok{background:var(--verde-claro);border-color:#bfe8cf}
+.mo-item button{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-size:20px}
+.mo-item button.ouvindo{animation:pulso 1s infinite}
+.mo-item.atual{background:#fff8e1;border-radius:12px}
+.mo-total{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--tinta);margin-top:6px;padding:12px 4px 2px;font-size:17px;font-weight:700}
+.mo-total b{font-size:22px;color:var(--verde-esc)}
+.msg-tit{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:16px}
+.msg-tit .num{width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.msg-tit .enviado{margin-left:auto;font-size:12px;font-weight:700;color:var(--verde-esc)}
+.card.destaque{box-shadow:0 0 0 3px var(--verde);animation:pisca 1.2s 2}
+@keyframes pisca{50%{box-shadow:0 0 0 6px rgba(var(--cor-rgb),.35)}}
+.fipe-op{display:block;width:100%;text-align:left;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px;color:var(--tinta)}
+.fipe-op b{display:block;font-size:15px}.fipe-op span{color:var(--cinza);font-size:12px}
+.fipe-op.sel{border-color:var(--verde);background:var(--verde-claro);box-shadow:inset 0 0 0 1px var(--verde)}
+small.nota{display:block;color:var(--cinza);font-size:12px;margin-top:6px}
+.ini-topo{display:flex;align-items:center;gap:14px;padding:6px 2px 10px}
+.ini-topo img{width:64px;height:64px;border-radius:50%;box-shadow:0 6px 18px rgba(var(--cor-rgb),.35)}
+.ini-topo .ola{font-size:20px;font-weight:800}
+.papel{border:0;background:var(--verde-claro);color:var(--verde-esc);font-weight:800;font-size:13px;padding:5px 12px;border-radius:20px;margin-top:4px}
+.lista-cab{display:flex;align-items:center;justify-content:space-between}
+.filtro button{border:1px solid var(--borda);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--cinza)}
+.filtro button.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.os-it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--borda);background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;color:var(--tinta)}
+.os-it .pl{font-weight:800;letter-spacing:1px;border:2px solid var(--tinta);border-top:6px solid #1f4fa3;border-radius:6px;padding:2px 6px;font-size:14px;white-space:nowrap}
+.os-it .tx{flex:1;min-width:0;font-size:13px;line-height:1.3}
+.os-it .tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-it .tx span{color:var(--cinza)}
+.st-chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px;background:#eef1ef;color:var(--cinza);margin-top:3px}
+.st-chip.s1{background:#fff4d6;color:#9a6a00}.st-chip.s2{background:#e3eefc;color:#1f4fa3}.st-chip.s3{background:#f1e6fb;color:#6b2fa3}
+.st-chip.s4{background:var(--verde-claro);color:var(--verde-esc)}.st-chip.s5{background:#1d2a22;color:#fff}
+.vazio{color:var(--cinza);text-align:center;padding:14px 0;font-size:14px}
+.os-cab{display:flex;gap:14px;align-items:center}
+.os-placa{font-size:22px;font-weight:800;letter-spacing:2px;border:3px solid var(--tinta);border-top:10px solid #1f4fa3;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.os-info{display:flex;flex-direction:column;font-size:13px;color:var(--cinza);min-width:0}
+.os-info b{font-size:16px;color:var(--tinta)}
+.fluxo-it{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--borda)}
+.fluxo-it:first-child{border-top:0}
+.fluxo-it .bola{flex:0 0 32px;height:32px;border-radius:50%;background:#eef1ef;color:var(--cinza);display:flex;align-items:center;justify-content:center;font-weight:800}
+.fluxo-it.ok .bola{background:var(--verde);color:#fff}
+.fluxo-it.vez .bola{background:#fff8e1;color:#9a6a00;box-shadow:0 0 0 2px #ffd666}
+.fluxo-it .cont{flex:1;min-width:0}
+.fluxo-it .quem{font-size:11px;font-weight:800;color:var(--cinza);text-transform:uppercase;letter-spacing:.4px}
+.fluxo-it .oque{font-weight:700;font-size:15px}
+.fluxo-it .det{font-size:12px;color:var(--cinza)}
+.fluxo-it .acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fluxo-it .acoes button{border:0;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;background:var(--verde-claro);color:var(--verde-esc)}
+.fluxo-it .acoes button.pri{background:var(--verde);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--borda);background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--tinta);min-width:56px}
+.chips button.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.chips.miud button{min-width:48px;padding:9px 10px}
+.chips.tanque button{flex:1;min-width:0;padding:10px 4px;font-size:14px}
+.chips.grande-ch button{flex:1;padding:14px;font-size:17px;font-weight:800}
+.campo-voz{position:relative}
+.campo-voz textarea{padding-right:58px}
+.mic-p{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-size:20px}
+.mic-p.ouvindo{animation:pulso 1s infinite}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.fotos .ft{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000}
+.fotos .ft img{width:100%;height:100%;object-fit:cover}
+.fotos .ft button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
+.passo-a-passo{margin:0 0 6px;padding-left:20px;line-height:1.6;font-size:15px}
+.pc-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--borda)}
+.pc-item .desc{flex:1;min-width:0;font-size:15px;line-height:1.25}
+.pc-item .desc b{color:var(--verde-esc);margin-right:4px}
+.pc-item .desc small{display:block;color:var(--cinza);font-size:12px}
+.pc-item input{flex:0 0 112px;width:112px;text-align:right;font-weight:700;padding:10px 8px}
+.pc-item input.ok{background:var(--verde-claro);border-color:#bfe8cf}
+.pc-item>button{flex:0 0 46px;height:46px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-size:20px}
+.pc-item>button.ouvindo{animation:pulso 1s infinite}
+.tot-linha{display:flex;justify-content:space-between;padding:8px 4px 0;font-size:15px;color:var(--cinza)}
+.tot-linha b{color:var(--tinta)}
+.tot-final{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px}
+.tot-final b{font-size:26px;color:var(--verde-esc)}
+.ap-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--borda)}
+.ap-item:first-child{border-top:0}
+.ap-item .desc{flex:1;min-width:0;font-size:14px;line-height:1.25}
+.ap-item .desc small{display:block;color:var(--cinza)}
+.ap-item .bt{display:flex;gap:4px}
+.ap-item .bt button{width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:#fff;font-size:18px}
+.ap-item .bt button.sim.on{background:var(--verde);border-color:var(--verde)}
+.ap-item .bt button.nao.on{background:#fdecea;border-color:var(--erro)}
+.ap-item.rec .desc{text-decoration:line-through;color:var(--cinza)}
+.ck-linha{display:flex!important;align-items:center;gap:10px;text-transform:none!important;font-size:16px!important;color:var(--tinta)!important;letter-spacing:0!important;margin-top:14px!important}
+.ck-linha input{width:24px;height:24px;accent-color:var(--verde)}
+details summary{cursor:pointer;list-style:none;font-size:15px}
+details summary::after{content:' ▾';color:var(--cinza)}
+details[open] summary::after{content:' ▴'}
+.pc2{padding:10px 0;border-top:1px solid var(--borda)}
+.pc2:first-child{border-top:0}
+.pc2 .desc{font-size:15px;line-height:1.25}
+.pc2 .desc b{color:var(--verde-esc);margin-right:4px}
+.pc2 .desc small{color:var(--cinza);font-size:12px;margin-left:6px}
+.pc2 .lin2{display:flex;gap:6px;align-items:flex-end;margin-top:6px}
+.pc2 .lin2 label{margin:0 0 2px;font-size:10px}
+.pc2 .cx{flex:1;min-width:96px}.pc2 .px{flex:0 0 58px}
+.pc2 input{text-align:right;font-weight:700;padding:10px 6px;font-size:15px}
+.pc2 input.ok{background:var(--verde-claro);border-color:#bfe8cf}
+.pc2 .venda{flex:0 0 auto;min-width:78px;text-align:right;font-weight:800;font-size:15px;color:var(--tinta);padding-bottom:10px}
+.pc2 .venda small{display:block;font-size:10px;color:var(--cinza);font-weight:700;text-transform:uppercase}
+.pc2 .mic{flex:0 0 44px;height:44px;border:0;border-radius:12px;background:var(--verde);color:#fff;font-size:18px}
+.pc2 .mic.ouvindo{animation:pulso 1s infinite}
+.lucro-box{background:#fffdf3;border-color:#f3e3a6}
+.pc2 .ed{display:flex;gap:6px}
+.pc2 .ed .eq{flex:0 0 50px;width:50px;text-align:center;font-weight:800;color:var(--verde-esc);padding:9px 4px}
+.pc2 .ed .edd{flex:1;min-width:0;text-align:left;font-weight:600;padding:9px 10px}
+.pc2 small.mo{display:block;color:var(--cinza);font-size:12px;margin:4px 0 0 2px}
+#regMsg,#osResumo,#pcMsg,#cliMsg{font-family:inherit;font-size:14px;line-height:1.45}
+.ap2{padding:10px 0;border-top:1px solid var(--borda)}
+.ap2:first-child{border-top:0}
+.ap2 .tit{font-weight:700;font-size:15px;margin-bottom:4px}
+.ap2 .ln{display:flex;align-items:center;gap:6px;padding:3px 0 3px 8px;border-left:3px solid var(--borda);margin:4px 0}
+.ap2 .ln .nm{flex:1;font-size:14px;color:var(--cinza)}
+.ap2 .ln .vl{font-weight:700;font-size:14px;min-width:84px;text-align:right}
+.ap2 .ln button{width:40px;height:40px;border-radius:10px;border:1px solid var(--borda);background:#fff;font-size:16px}
+.ap2 .ln button.sim.on{background:var(--verde);border-color:var(--verde)}
+.ap2 .ln button.nao.on{background:#fdecea;border-color:var(--erro)}
+.ap2 .ln.rec .nm,.ap2 .ln.rec .vl{text-decoration:line-through;color:#a9b3ad}
+.ap2 .tot-it{display:flex;justify-content:space-between;font-size:13px;color:var(--cinza);padding:4px 0 0 11px}
+.ap2 .tot-it b{color:var(--verde-esc);font-size:15px}
+.ap2.rec .tit{text-decoration:line-through;color:var(--cinza)}
+.pc2 .vx{flex:0 0 104px}
+.pc2 .vx input{font-size:15px}
+.pc2 .cx{min-width:88px!important}
+.pc2 .lin2{gap:5px}
+.pc2 .cx{flex:1 1 auto!important;min-width:0!important}
+.pc2 .px{flex:0 0 48px!important}
+.pc2 .vx{flex:0 0 96px!important}
+.pc2 .mic{flex:0 0 40px!important;height:42px!important;font-size:16px!important}
+.pc2 input{padding:10px 5px!important;font-size:14px!important}
+.pc2 .lin2 label{white-space:nowrap;letter-spacing:0;overflow:visible}
+.nav-mod{display:flex;gap:6px;margin-top:22px;padding-top:12px;border-top:1px dashed var(--borda)}
+.nav-mod button{flex:1;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:700;color:var(--verde-esc);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-mod .np{flex:1.25;background:var(--verde-claro);border-color:#bfe8cf}
+.nav-mod button:disabled{opacity:.3}
+.jn-it{margin-top:12px}
+.jn-it .jn-lab{font-size:13px;font-weight:800;color:var(--suave,#5b6b62);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px}
+.jn-op{display:block;width:100%;text-align:left;border:2px solid var(--borda);background:#fff;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:15px;color:var(--tinta);white-space:pre-wrap}
+.jn-op small{display:block;font-weight:800;font-size:12px;color:var(--verde-esc,#1565C0);margin-bottom:3px}
+.jn-op.on{border-color:var(--verde);background:#eafaf0}
+.jn-it.falta .jn-op{border-color:#f0b4b4}
+
+body[data-fz="1"] input:not(.pc2 input):not([type=checkbox]),body[data-fz="1"] textarea{font-size:19px!important}
+body[data-fz="2"] input:not(.pc2 input):not([type=checkbox]),body[data-fz="2"] textarea{font-size:22px!important}
+body[data-fz="3"] input:not(.pc2 input):not([type=checkbox]),body[data-fz="3"] textarea{font-size:26px!important}
+body[data-fz="2"] .item .q,body[data-fz="3"] .item .q{padding:10px 4px}
+.mec-env{margin-top:6px}
+.item .d{min-width:0;flex:1}
+.item .q{flex:0 0 64px;min-width:0}
+
+.btn.lar{background:#F28C28;color:#fff;box-shadow:0 4px 12px rgba(242,140,40,.35)}
+.lnk{background:none;border:0;padding:4px 0 0;text-align:left;color:var(--verde-esc);font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="" class="logo-of">
+  <div class="marca"><b id="hdrLoja">HeGu Diagnósticos</b><span id="hdrSub">Diagnóstico de entrada</span></div>
+  <button id="btnCfg" aria-label="Configurações">⚙</button>
+</header>
+<div class="passos" id="passos"></div>
+<main>
+
+<main>
+
+<!-- INICIO -->
+<section class="tela ativa" id="tIni">
+  <div class="ini-topo">
+    <img src="logo.png" alt="" class="logo-of">
+    <div>
+      <div class="ola" id="iniOla">Olá!</div>
+      <button class="papel" id="iniPapel">Balcão</button>
+    </div>
+  </div>
+  <div id="iniBotoes"></div>
+  <div class="card" id="iniRetBox" style="display:none;margin-top:12px">
+    <label style="margin-top:0">📅 Clientes para lembrar da revisão</label>
+    <div id="iniRet"></div>
+  </div>
+  <div class="status" id="avisoCfg"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="lista-cab"><b id="iniListaTit">Orçamentos</b>
+      <div class="filtro"><button class="on" data-f="abertas">Abertos</button><button data-f="todas">Todos</button></div>
+    </div>
+    <input id="iniBusca" placeholder="🔍 Buscar placa, cliente, telefone ou nº" style="margin:6px 0 8px">
+    <div id="listaOS"></div>
+  </div>
+  <div class="status" style="font-size:12px;opacity:.7;text-align:center">HeGu Diagnósticos · versão 1.2<br>HeGu Apps · Aplicativos para festas, família e seu negócio</div>
+</section>
+
+<!-- RECEBER -->
+<section class="tela" id="tRec">
+  <h2 id="recTit">Receber do WhatsApp</h2>
+  <div class="card">
+    <ol class="passo-a-passo">
+      <li>No WhatsApp, <b>segure a mensagem</b> com o orçamento.</li>
+      <li>Toque em <b>Copiar</b> (ícone de duas folhas).</li>
+      <li>Volte aqui e toque no botão abaixo.</li>
+    </ol>
+    <button class="btn pri" id="recColar">📋 Colar a mensagem copiada</button>
+    <div class="status" id="stRec"></div>
+    <label>Ou cole aqui manualmente</label>
+    <textarea id="recTexto" placeholder="Segure aqui e toque em Colar"></textarea>
+    <button class="btn lin" id="recAbrir">Abrir</button>
+  </div>
+  <div class="card" id="recDigBox" style="display:none">
+    <label style="margin-top:0">Mecânico sem celular?</label>
+    <small class="nota" style="margin:0 0 6px">O balcão digita (ou fala) os itens, a mão de obra e as explicações que o mecânico passar.</small>
+    <button class="btn sec" id="recDigitar">⌨ Digitar o diagnóstico aqui</button>
+  </div>
+</section>
+
+<!-- HUB DA OS -->
+<section class="tela" id="tOS">
+  <div class="os-cab card">
+    <div class="os-placa" id="osPlaca">---</div>
+    <div class="os-info">
+      <b id="osVeic"></b>
+      <span id="osCli"></span>
+      <span id="osEnt"></span>
+      <button class="lnk" id="osTrocaPlaca">✎ Trocar placa</button>
+    </div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0" id="osFluxoTit">Fluxo do orçamento</label>
+    <div id="osFluxo"></div>
+    <button class="btn pri mec-env" id="osMecEnv" style="display:none">📤 Enviar ao balcão</button>
+  </div>
+  <div class="card">
+    <details id="osResumoBox"><summary><b>Resumo do orçamento</b></summary><div class="msg" id="osResumo" style="margin-top:10px"></div></details>
+  </div>
+  <div id="osHistBox" class="card" style="display:none">
+    <label style="margin-top:0">🕘 Visitas anteriores deste carro</label>
+    <div id="osHist"></div>
+  </div>
+  <div id="osFotosBox" class="card" style="display:none">
+    <label style="margin-top:0">Fotos de avarias</label>
+    <div class="fotos" id="osFotos"></div>
+    <button class="btn sec" id="osFotosEnv">📤 Enviar as fotos pelo WhatsApp</button>
+  </div>
+  <button class="btn lin" id="osExcluir" style="color:var(--erro)">🗑 Excluir este orçamento</button>
+</section>
+
+<!-- DADOS INICIAIS -->
+<section class="tela" id="tDados">
+  <span class="tag">PRÉ-ATENDIMENTO · 3 de 4</span>
+  <h2>Dados iniciais</h2>
+  <div class="card">
+    <div class="linha">
+      <div><label style="margin-top:0">Data de entrada</label><input id="inDataEnt" class="data" data-titulo="Data de entrada" readonly></div>
+      <div><label style="margin-top:0">Hora de entrada</label><input id="inHoraEnt" type="time"></div>
+    </div>
+    <label>Nome do cliente</label>
+    <div class="linha" style="align-items:center"><input id="inCliente" placeholder="(sem nome)" autocapitalize="words"><button class="btn lin" id="btnSemNome" style="flex:0 0 104px;margin:0;padding:12px 6px;font-size:14px">Sem nome</button></div>
+    <label>Telefone / WhatsApp do cliente</label>
+    <input id="inTel" inputmode="tel" placeholder="Ex.: 11 99999-9999">
+    <label>1ª visita?</label>
+    <div class="chips" data-campo="primeira"><button>Sim</button><button>Não</button></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Demandas do cliente</label>
+    <small class="nota" style="margin:0 0 6px">Barulhos, falhas, desempenho, serviços pedidos etc.</small>
+    <div class="campo-voz"><textarea id="inDemandas" placeholder="Toque no 🎤 ou digite"></textarea><button class="mic-p" data-alvo="inDemandas" data-prompt="Fale as demandas do cliente">🎤</button></div>
+    <div class="so-bal"><label>Obs. do histórico</label>
+    <div class="campo-voz"><textarea id="inHist" style="min-height:80px" placeholder="Serviços anteriores, garantias, recomendações..."></textarea><button class="mic-p" data-alvo="inHist" data-prompt="Fale as observações do histórico">🎤</button></div>
+    <label>⚠️ Observações importantes</label>
+    <div class="campo-voz"><textarea id="inObsImp" style="min-height:80px" placeholder="Ex.: cliente tem pressa, carro não pode ficar na rua, chave reserva..."></textarea><button class="mic-p" data-alvo="inObsImp" data-prompt="Fale as observações importantes">🎤</button></div></div>
+  </div>
+  <button class="btn pri" id="dadosOk">Continuar ➜</button>
+</section>
+
+<!-- CHECKLIST -->
+<section class="tela" id="tCheck">
+  <span class="tag">PRÉ-ATENDIMENTO · 4 de 4</span>
+  <h2>Checklist do veículo</h2>
+  <div class="card ck">
+    <label style="margin-top:0">Alarme / bloqueador</label><div class="chips" data-campo="alarme"><button>Sim</button><button>Não</button></div>
+    <input id="inAlarmeQual" placeholder="Qual alarme / bloqueador? (marca, onde fica o botão...)" style="display:none;margin-top:6px">
+    <label>Tipo de direção</label><div class="chips" data-campo="direcao"><button>Elétrica</button><button>Hidráulica</button><button>Normal</button></div>
+    <label>Tipo de câmbio</label><div class="chips" data-campo="cambio"><button>Manual</button><button>Automático</button></div>
+    <label>Freio</label><div class="chips" data-campo="freio"><button>Normal</button><button>ABS</button></div>
+    <label>Ar-condicionado</label><div class="chips" data-campo="ar"><button>Com</button><button>Sem</button></div>
+  </div>
+  <div class="card ck">
+    <label style="margin-top:0">Rodas</label><div class="chips" data-campo="rodas"><button>Liga leve</button><button>Ferro</button></div>
+    <label>Tem calotas?</label><div class="chips" data-campo="calotas"><button>Sim</button><button>Não</button></div>
+    <label>Tem capas de parafuso?</label><div class="chips" data-campo="capas"><button>Sim</button><button>Não</button></div>
+    <label>Tem segredo de roda?</label><div class="chips" data-campo="segredo"><button>Sim</button><button>Não</button></div>
+    <label>Aro</label><div class="chips miud" data-campo="aro"><button>13</button><button>14</button><button>15</button><button>16</button><button>17</button><button>18</button><button>19</button><button>20</button><button>21</button><button>22</button></div>
+  </div>
+  <div class="card ck">
+    <label style="margin-top:0">Nível de combustível</label>
+    <div class="chips tanque" data-campo="nivel"><button>Reserva</button><button>1/4</button><button>1/2</button><button>3/4</button><button>Cheio</button></div>
+    <label>Km atual (painel)</label>
+    <div class="linha" style="align-items:center"><input id="inKmAtual" inputmode="numeric" placeholder="Ex.: 52.340"><button class="btn sec" id="micKm" style="flex:0 0 64px;margin:0">🎤</button></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Pertences no veículo</label>
+    <div class="campo-voz"><textarea id="inPertences" style="min-height:80px" placeholder="Ex.: óculos no porta-luvas, cadeirinha, estepe..."></textarea><button class="mic-p" data-alvo="inPertences" data-prompt="Fale os pertences deixados no carro">🎤</button></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Fotos de avarias na lataria</label>
+    <div id="avCamBox" style="display:none">
+      <div class="cam"><video id="vidAv" playsinline muted></video><div class="dica">Enquadre o amassado / risco</div></div>
+      <div class="linha"><button class="btn lin" id="avCancela">Cancelar</button><button class="btn pri" id="avCap">⬤ Tirar foto</button></div>
+    </div>
+    <div class="fotos" id="avFotos"></div>
+    <button class="btn sec" id="avAbrir">📷 Fotografar avaria</button>
+    <button class="btn lin" id="avNenhuma" style="font-size:14px;padding:11px">Sem avarias</button>
+  </div>
+  <button class="btn pri" id="checkOk">✔ Concluir pré-atendimento</button>
+</section>
+
+<!-- 1 PLACA -->
+<section class="tela" id="t1">
+  <span class="tag">PRÉ-ATENDIMENTO · 1 de 4</span>
+  <h2>Foto da placa</h2>
+  <p class="sub">Toque na câmera e enquadre a placa dentro do retângulo.</p>
+  <div id="placaCamBox" class="card" style="padding:10px;display:none">
+    <div class="cam"><video id="vid1" playsinline muted></video><div class="guia"></div><div class="dica">Placa dentro do retângulo</div></div>
+    <button class="btn pri" id="btnCapPlaca">⬤ Tirar foto</button>
+  </div>
+  <div class="centro" id="placaBtnBox"><button class="grande" id="btnCamPlaca">📷</button><div class="status">Abrir câmera</div></div>
+  <div class="card" id="placaRes" style="display:none">
+    <canvas id="cvPlaca" style="width:100%;border-radius:10px;display:none"></canvas>
+    <label>Placa do veículo</label>
+    <input class="placa" id="inPlaca" maxlength="8" autocomplete="off" autocapitalize="characters">
+    <div class="status" id="stPlaca"></div>
+    <div class="linha"><button class="btn lin" id="btnPlacaDeNovo">↺ Outra foto</button><button class="btn pri" id="btnPlacaOk">✔ OK</button></div>
+  </div>
+  <button class="btn lin" id="btnPlacaManual">⌨ Digitar a placa</button>
+</section>
+
+<!-- 2 FIPE -->
+<section class="tela" id="t2">
+  <span class="tag">PRÉ-ATENDIMENTO · 2 de 4</span>
+  <h2>Dados do veículo</h2>
+  <p class="sub">Consulta pela placa <b id="lbPlaca2"></b>.</p>
+  <div class="card">
+    <div class="status" id="stFipe"></div>
+    <label>Montadora</label><input id="inMarca" placeholder="Ex.: Volkswagen">
+    <label>Modelo completo</label><input id="inModelo" placeholder="Ex.: Gol 1.0 MPI Flex 4p">
+    <div id="fipeOpcoes" style="display:none">
+      <label>Versão na Tabela FIPE <span style="text-transform:none;font-weight:600">(toque na certa)</span></label>
+      <div id="fipeLista"></div>
+    </div>
+    <label>Ano</label><input id="inAno" inputmode="numeric" placeholder="Ex.: 2019/2020">
+    <label>Outras informações do veículo</label><textarea id="inExtras" style="min-height:90px" placeholder="Cor, combustível, motor, potência, cidade/UF, valor FIPE... (preenchido ao importar)"></textarea>
+    <button class="btn sec" id="btnFipeDeNovo">🔄 Importar dados do veículo</button>
+    <button class="btn lin" id="btnFipeSite" style="font-size:14px;padding:11px">🔎 Abrir a página do site (se a importação falhar)</button>
+  </div>
+  <button class="btn pri" id="btnFipeOk">Continuar ➜</button>
+</section>
+
+<!-- 4 SERVICOS -->
+<section class="tela" id="t4">
+  <span class="tag">DIAGNÓSTICO · 1 de 3</span>
+  <h2>Itens do diagnóstico</h2>
+  <p class="sub">Fale a quantidade antes de cada peça. Ex.: “1 pastilha dianteira esquerda, 1 amortecedor, 2 kit traseiro da bandeja”.</p>
+  <div class="centro"><button class="grande" id="micServ">🎤</button><div class="status">Falar</div></div>
+  <button class="btn lin" id="servDigitar">⌨ Digitar a lista</button>
+  <div class="card" id="servDigBox" style="display:none">
+    <label>Novo item</label>
+    <div class="item entrada"><input class="q" id="digQ" inputmode="numeric" value="1" aria-label="Quantidade"><input class="d" id="digD" placeholder="Descrição da peça/serviço" enterkeyhint="next" aria-label="Descrição"><button id="digAdd" class="add" aria-label="Incluir">＋</button></div>
+    <small class="nota">Quantidade primeiro, depois a descrição. Toque em ＋ (ou Enter) e já digite o próximo.</small>
+    <button class="btn lin" id="servDigFim">✔ Terminei de digitar</button>
+  </div>
+  <div class="card" id="servBox" style="display:none">
+    <label>Lista de itens</label>
+    <div id="listaServ"></div>
+    <button class="btn lin" id="servLinha">＋ Linha em branco</button>
+    <div class="pergunta">Confira a lista. Pode corrigir direto nos campos.</div>
+    <div class="linha" style="display:none"><button class="btn sec" id="servAdd">🎤 Falar mais</button><button class="btn sec" id="servAddDig">⌨ Digitar mais</button></div>
+    <button class="btn lin" id="servLimpa">↺ Refazer a lista</button>
+    <button class="btn pri" id="servOk">✔ Continuar</button>
+  </div>
+</section>
+
+<!-- 9 MAO DE OBRA -->
+<section class="tela" id="t9">
+  <span class="tag">DIAGNÓSTICO · 2 de 3</span>
+  <h2>Valor da mão de obra</h2>
+  <p class="sub">Toque no 🎤 de cada item e fale o valor (ex.: “150 reais”). Também dá para digitar.</p>
+  <button class="btn sec" id="moTodos" style="margin-top:0">🎤 Falar todos em sequência</button>
+  <div class="card" style="padding:10px 12px;margin-top:12px">
+    <div class="mo-cab"><span>Item</span><span>Mão de obra</span></div>
+    <div id="listaMO"></div>
+    <div class="mo-total"><span>Total</span><b id="moTotal">R$ 0,00</b></div>
+  </div>
+  <button class="btn pri" id="moOk">✔ Continuar</button>
+  <small class="nota" style="text-align:center">Itens sem valor vão para a mensagem sem preço.</small>
+</section>
+
+<!-- EXPLICACOES (MECANICO) -->
+<section class="tela" id="tExpl">
+  <span class="tag">DIAGNÓSTICO · 3 de 3</span>
+  <h2>Explicações</h2>
+  <p class="sub">Explique para o cliente o motivo de cada serviço (o que viu, o risco de não fazer).</p>
+  <div class="card">
+    <div class="campo-voz"><textarea id="inExpl" style="min-height:180px" placeholder="Ex.: Pastilha dianteira esquerda com 2 mm, já riscando o disco..."></textarea><button class="mic-p" data-alvo="inExpl" data-prompt="Fale as explicações do diagnóstico">🎤</button></div>
+    <label>📍 Perigos / riscos para o cliente</label>
+    <div class="campo-voz"><textarea id="inRiscos" style="min-height:90px" placeholder="Ex.: pastilha no metal pode travar a roda; coxim solto pode quebrar o câmbio..."></textarea><button class="mic-p" data-alvo="inRiscos" data-prompt="Fale os perigos e riscos">🎤</button></div>
+  </div>
+  <button class="btn pri" id="explOk">✔ Concluir diagnóstico</button>
+</section>
+
+<!-- PECAS (BALCAO) -->
+<section class="tela" id="tPecas">
+  <span class="tag">ORÇAMENTO · 1 de 4</span>
+  <h2>Orçamento das peças</h2>
+  <p class="sub">1) Envie a lista ao fornecedor. 2) Lance o <b>custo</b> de cada peça; o app aplica o % de lucro e calcula a venda.</p>
+  <div class="card">
+    <label style="margin-top:0">Mensagem para a autopeças (pedir preço)</label>
+    <div class="msg" id="pcMsg" style="max-height:220px;overflow:auto"></div>
+    <button class="btn pri" id="pcForn">📤 Enviar para a autopeças</button>
+    <button class="btn lin" id="pcCopiar" style="padding:11px;font-size:14px">⧉ Copiar mensagem</button>
+  </div>
+  <div class="card lucro-box">
+    <label style="margin-top:0">% de lucro nas peças (todas)</label>
+    <div class="linha" style="align-items:center"><input id="pcLucro" inputmode="decimal" placeholder="30"><button class="btn sec" id="pcAplica" style="margin:0;flex:0 0 120px;padding:12px">Aplicar a todas</button></div>
+    <small class="nota">🔒 Uso interno: custo e % de lucro não vão em nenhuma mensagem.</small>
+  </div>
+  <div class="card" style="padding:10px 12px;margin-top:12px">
+    <div id="listaPC"></div>
+    <div class="tot-linha"><span>Custo das peças</span><b id="pcTotC">R$ 0,00</b></div>
+    <div class="tot-linha"><span>Lucro nas peças 🔒</span><b id="pcTotL" style="color:var(--verde-esc)">R$ 0,00</b></div>
+    <div class="tot-linha"><span>Total peças (venda)</span><b id="pcTotP">R$ 0,00</b></div>
+    <div class="tot-linha"><span>Total mão de obra</span><b id="pcTotM">R$ 0,00</b></div>
+    <div class="mo-total"><span>Total geral</span><b id="pcTot">R$ 0,00</b></div>
+  </div>
+  <button class="btn pri" id="pcOk">✔ Salvar orçamento</button>
+  <small class="nota" style="text-align:center">Item que é só serviço pode ficar sem preço de peça.</small>
+</section>
+
+<!-- ENVIO AO CLIENTE -->
+<section class="tela" id="tCli">
+  <span class="tag">ORÇAMENTO · 2 de 4</span>
+  <h2>Enviar orçamento ao cliente</h2>
+  <p class="sub" id="cliDestino"></p>
+  <div class="msg" id="cliMsg"></div>
+  <textarea id="cliEdit" style="display:none;margin-top:10px;min-height:260px"></textarea>
+  <button class="btn pri" id="cliZap">🟢 Enviar no WhatsApp do cliente</button>
+  <button class="btn sec" id="cliPdf">📄 Enviar em PDF</button>
+  <div class="linha"><button class="btn lin" id="cliCopiar">⧉ Copiar</button><button class="btn sec" id="cliEditar">✎ Editar</button></div>
+  <button class="btn lin" id="cliOk">Ir para a aprovação ➜</button>
+</section>
+
+<!-- APROVACAO -->
+<section class="tela" id="tAprov">
+  <span class="tag">NEGOCIAÇÃO · 3 de 4</span>
+  <h2>Aprovação do cliente</h2>
+  <p class="sub">Marque o que o cliente aprovou. O total é recalculado.</p>
+  <button class="btn sec" id="apTodos" style="margin-top:0">✅ Aprovar todos</button>
+  <div class="card" style="padding:10px 12px;margin-top:12px">
+    <div id="listaAP"></div>
+    <div class="tot-linha"><span>Peças aprovadas</span><b id="apTotP">R$ 0,00</b></div>
+    <div class="tot-linha"><span>Serviços (M.O.) aprovados</span><b id="apTotM">R$ 0,00</b></div>
+    <div class="tot-linha"><span><b style="color:var(--tinta)">Aprovado</b></span><b id="apTot">R$ 0,00</b></div>
+    <div class="tot-linha"><span>Recusado</span><b id="apRec" style="color:var(--erro)">R$ 0,00</b></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Desconto</label><div class="linha" style="align-items:center;gap:8px"><input id="apDesc" inputmode="decimal" placeholder="0,00" style="flex:1"><div class="chips" data-campo="descTipo" style="flex:0 0 auto;margin:0;flex-wrap:nowrap"><button class="on">R$</button><button>%</button></div></div>
+    <label>Forma de pagamento</label>
+    <div class="chips" data-campo="pagamento"><button>Pix</button><button>Dinheiro</button><button>Débito</button><button>Crédito</button><button>Parcelado</button></div>
+    <label>Previsão de entrega</label>
+    <div class="linha"><input id="apPrev" class="data" data-titulo="Previsão de entrega" readonly><input id="apPrevHora" type="time"></div>
+    <label>Observações da negociação</label>
+    <textarea id="apObs" style="min-height:70px"></textarea>
+  </div>
+  <div class="card">
+    <div class="tot-final"><span>TOTAL A PAGAR</span><b id="apFinal">R$ 0,00</b></div>
+  </div>
+  <button class="btn pri" id="apCliente">🟢 Enviar relatório de aprovação ao cliente</button>
+  <button class="btn sec" id="apPdf">📄 Relatório em PDF</button>
+  <button class="btn lin" id="apOk">✔ Concluir negociação</button>
+</section>
+
+<!-- REGISTRO -->
+<section class="tela" id="tReg">
+  <span class="tag">SISTEMA · 4 de 4</span>
+  <h2>Registro no sistema</h2>
+  <p class="sub">Copie o resumo e lance no sistema da loja.</p>
+  <div class="msg" id="regMsg"></div>
+  <div class="linha"><button class="btn sec" id="regCopiar">⧉ Copiar resumo</button><button class="btn pri" id="regZap">📤 Enviar no WhatsApp</button></div>
+  <small class="nota" style="text-align:center">No WhatsApp você escolhe para quem enviar.</small>
+  <div class="card">
+    <label style="margin-top:0">Nº do orçamento no sistema</label><input id="regNum" placeholder="Ex.: 12345">
+    <label class="ck-linha"><input type="checkbox" id="regFeito"> Registrado no sistema</label>
+  </div>
+  <button class="btn pri" id="regOk">✔ Concluir orçamento</button>
+</section>
+
+<!-- BOAS-VINDAS -->
+<section class="tela" id="tBv">
+  <div class="hero" style="padding-top:8px">
+    <img src="logo.png" alt="" class="logo-of" style="width:110px;height:110px">
+    <h1>Bem-vindo ao HeGu Diagnósticos!</h1>
+    <p class="sub">Configure a sua oficina neste aparelho. Leva um minuto.</p>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Nome da oficina</label>
+    <input id="bvLoja" placeholder="Ex.: Auto Center Silva" autocapitalize="words">
+    <small class="nota">Aparece nos orçamentos e mensagens de WhatsApp.</small>
+    <label>Logo da oficina (opcional)</label>
+    <div class="logo-pre"><img id="bvLogoImg" src="logo.png" alt="" class="logo-of"><button class="btn lin" id="bvLogoBtn" style="padding:10px;margin:0">🖼 Escolher imagem</button></div>
+    <label>Cor do app</label>
+    <div class="cores" id="bvCores"></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Este aparelho é do</label>
+    <div class="chips grande-ch" data-campo="bvPapel"><button>Balcão</button><button>Mecânico</button><button>Faço tudo</button></div>
+    <small class="nota" id="bvNotaTudo" style="display:none">Para quem atende e conserta: tudo num celular só, sem mandar nada ao mecânico.</small>
+    <label>Seu nome</label>
+    <input id="bvNome" placeholder="Ex.: João" autocapitalize="words">
+    <div id="bvBalBox" style="display:none">
+      <label>WhatsApp do balcão (com DDD)</label>
+      <input id="bvOutro" inputmode="tel" placeholder="Ex.: 11 99999-9999">
+      <small class="nota">O mecânico sempre envia o orçamento para este número.</small>
+    </div>
+    <div id="bvZapLojaBox">
+      <label>WhatsApp do balcão / oficina (opcional)</label>
+      <input id="bvZapLoja" inputmode="tel" placeholder="Ex.: 11 99999-9999">
+    </div>
+    <small class="nota" id="bvNotaBal">Na próxima tela você cadastra os mecânicos.</small>
+  </div>
+  <button class="btn pri" id="bvOk">Começar ➜</button>
+</section>
+
+<!-- CADASTRO DE MECANICOS -->
+<section class="tela" id="tMecs">
+  <h2>Mecânicos</h2>
+  <p class="sub">Cadastre quem recebe os orçamentos. Na hora de enviar, você escolhe o mecânico.</p>
+  <div class="card">
+    <div id="mcLista"></div>
+    <button class="btn sec" id="mcAdd">＋ Adicionar mecânico</button>
+  </div>
+  <button class="btn pri" id="mcOk">✔ Salvar mecânicos</button>
+  <button class="btn lin" id="mcDepois">Cadastrar depois</button>
+</section>
+
+<!-- CONFIG -->
+<section class="tela" id="tCfg">
+  <h2>Configurações</h2>
+  <div class="card">
+    <label style="margin-top:0">Este aparelho é do</label>
+    <div class="chips grande-ch" data-campo="cfgPapel"><button>Balcão</button><button>Mecânico</button><button>Faço tudo</button></div>
+    <label>Seu nome</label><input id="cfgNome" autocapitalize="words">
+    <small class="nota">Vai nas mensagens (atendente ou mecânico).</small>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">🔠 Tamanho da letra na digitação</label>
+    <div class="chips" data-campo="cfgFonte" style="flex-wrap:nowrap"><button style="flex:1;min-width:0;padding:10px 0;font-size:13px">Normal</button><button style="flex:1;min-width:0;padding:10px 0;font-size:15px">Grande</button><button style="flex:1;min-width:0;padding:10px 0;font-size:16px">Maior</button><button style="flex:1;min-width:0;padding:10px 0;font-size:17px">Enorme</button></div>
+    <textarea id="cfgFonteEx" style="min-height:70px;margin-top:10px">1 pastilha dianteira
+2 amortecedor traseiro</textarea>
+    <small class="nota">Vale para os campos onde se digita (lista de itens, demandas, explicações…).</small>
+  </div>
+  <div class="card">
+    <div id="cfgMecBox">
+      <label style="margin-top:0">Mecânicos</label>
+      <div id="cfgMecsRes" class="nota" style="font-size:14px"></div>
+      <button class="btn lin" id="cfgMecs" style="padding:10px">👨‍🔧 Cadastrar / editar mecânicos</button>
+    </div>
+    <label>WhatsApp do balcão / loja</label><input id="cfgZapBal" inputmode="tel" placeholder="Usado pelo mecânico e relatórios">
+    <label>% de lucro padrão nas peças</label><input id="cfgLucro" inputmode="decimal" placeholder="Ex.: 30">
+    <small class="nota">Só aparece para o balcão. Não vai em nenhuma mensagem.</small>
+    <label class="so-bal">WhatsApp da autopeças principal</label><input class="so-bal" id="cfgZapForn" inputmode="tel" placeholder="Vazio = escolher o contato no WhatsApp">
+    <label class="so-bal">Outras autopeças para cotar (uma por linha: Nome - WhatsApp)</label><textarea class="so-bal" id="cfgForns" style="min-height:70px" placeholder="Ex.: Peças Centro - 11 98888-1111"></textarea>
+    <small class="nota so-bal">Com 2 ou mais lojas, cada peça ganha um campo de preço por loja e o app usa o menor.</small>
+    <label>Nome da oficina</label><input id="cfgLoja" placeholder="Nome da sua oficina" autocapitalize="words">
+    <label>Logo da oficina</label>
+    <div class="logo-pre"><img id="cfgLogoImg" src="logo.png" alt="" class="logo-of"><button class="btn lin" id="cfgLogoBtn" style="padding:10px;margin:0">🖼 Trocar</button><button class="btn lin" id="cfgLogoTira" style="padding:10px;margin:0">Remover</button></div>
+    <label>Cor do app</label>
+    <div class="cores" id="cfgCores"></div>
+  </div>
+  <div class="card so-bal">
+    <label style="margin-top:0">Mensagem ao fornecedor</label>
+    <label>Título</label><input id="cfgTitOrc">
+    <label>Agradecimento</label><textarea id="cfgAgrOrc" style="min-height:70px"></textarea>
+    <label>Agradecimento ao cliente (orçamento e aprovação)</label><textarea id="cfgAgrCli" style="min-height:70px"></textarea>
+    <label>🛡️ Garantia dos serviços</label><input id="cfgGarantia" placeholder="Vazio = não mostrar garantia">
+    <small class="nota">Vai no relatório de aprovação e no aviso de carro pronto.</small>
+    <label>📅 Lembrar o cliente da revisão depois de (meses)</label><input id="cfgRetorno" inputmode="numeric" placeholder="6 (0 = não lembrar)">
+  </div>
+  <div class="card so-bal">
+    <label style="margin-top:0">Dados do veículo nas mensagens</label>
+    <small class="nota" style="margin-bottom:8px">Marque o que vai junto (vindo da consulta da placa).</small>
+    <div class="checks" id="cfgCampos"></div>
+    <div class="linha"><button class="btn lin" id="cfgTodos" style="padding:10px">Marcar todos</button><button class="btn lin" id="cfgNenhum" style="padding:10px">Desmarcar todos</button></div>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Token do Plate Recognizer (leitura da placa pela foto)</label>
+    <input id="cfgTokenPR" placeholder="Opcional" autocomplete="off">
+    <label>Token da API de placas (apiplacas / wdapi2)</label>
+    <input id="cfgToken" placeholder="Opcional" autocomplete="off">
+  </div>
+  <div class="card">
+    <label style="margin-top:0">Abrir o orçamento pelo link do WhatsApp</label>
+    <small class="nota">Faça uma vez em cada celular:<br>1) Toque em <b>Autorizar</b> abaixo.<br>2) Entre em <b>Definir como padrão</b> (ou “Abrir por padrão”).<br>3) Ligue <b>Abrir links compatíveis</b>.<br>4) Toque em <b>Links compatíveis</b> / <b>Adicionar link</b> e marque <b>heguapps.github.io</b>.<br>Depois toque em <b>Testar o link</b>: se aparecer “Link funcionando”, está pronto.</small>
+    <div class="linha"><button class="btn sec" id="cfgLinks">🔗 Autorizar</button><button class="btn lin" id="cfgTestar">🧪 Testar o link</button></div>
+    <small class="nota">Se o link não abrir: no WhatsApp segure a mensagem › <b>Copiar</b> › abra o app. Ele encontra o orçamento sozinho.</small>
+  </div>
+  <div class="card">
+    <label style="margin-top:0">💾 Cópia de segurança</label>
+    <small class="nota">Guarda todos os orçamentos, fotos e configurações deste aparelho num arquivo. Salve no Google Drive ou mande para você mesmo no WhatsApp. No celular novo, toque em Restaurar.</small>
+    <div class="linha"><button class="btn sec" id="cfgBackup">💾 Fazer cópia</button><button class="btn lin" id="cfgRestaura">📂 Restaurar</button></div>
+    <small class="nota" id="cfgBackupInfo"></small>
+  </div>
+  <button class="btn pri" id="cfgSalvar">Salvar</button>
+  <button class="btn lin" id="cfgVoltar">Voltar</button>
+</section>
+
+<!-- RELATORIO DO MES -->
+<section class="tela" id="tRel">
+  <h2>Relatório do mês</h2>
+  <div class="linha" style="align-items:center"><button class="btn lin" id="relAnt" style="flex:0 0 60px;margin:0">‹</button><b id="relMes" style="flex:1;text-align:center;font-size:18px"></b><button class="btn lin" id="relProx" style="flex:0 0 60px;margin:0">›</button></div>
+  <div class="card" id="relCorpo"></div>
+  <button class="btn pri" id="relZap">📤 Enviar no WhatsApp</button>
+  <button class="btn lin" id="relCopiar">⧉ Copiar</button>
+  <small class="nota" style="text-align:center">🔒 O lucro nas peças só aparece aqui na tela, não vai na mensagem.</small>
+</section>
+
+<!-- JUNTAR ORCAMENTOS (BALCAO) -->
+<section class="tela" id="tJuntar">
+  <span class="tag">JUNTAR ORÇAMENTOS</span>
+  <h2>Mesmo carro, dois orçamentos</h2>
+  <p class="sub" id="jnSub"></p>
+  <div class="card" id="jnHora" style="padding:12px 14px"></div>
+  <div id="jnLista"></div>
+  <button class="btn pri" id="jnOk">🔗 Juntar e continuar</button>
+  <button class="btn lin" id="jnSep">Manter separados</button>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+<div class="cal-fundo" id="calFundo"><div class="cal" id="cal">
+  <div class="cal-tit" id="calTit">Escolha a data</div>
+  <div class="cal-cab"><button id="calAnt" aria-label="Mês anterior">‹</button><button class="cal-mes" id="calMes"></button><button id="calProx" aria-label="Próximo mês">›</button></div>
+  <div id="calGrade"><div class="cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="cal-dias" id="calDias"></div></div>
+  <div class="cal-anos" id="calAnos" style="display:none"></div>
+  <div class="cal-rod"><button class="btn lin" id="calLimpar">Limpar</button><button class="btn sec" id="calHoje">Hoje</button><button class="btn lin" id="calFechar">Fechar</button></div>
+</div></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const temAndroid = typeof window.Android !== 'undefined';
+const D = {}; // OS aberta
+
+// ---------- util
+function toast(t, ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||2600)}
+function pad(n){return String(n).padStart(2,'0')}
+function hoje(){const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
+function agoraHora(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function cfg(k,v){try{if(v===undefined)return localStorage.getItem('hegu_diag_'+k)||'';localStorage.setItem('hegu_diag_'+k,v)}catch(e){return ''}}
+function st(el,txt,cls){el.className='status'+(cls?' '+cls:'');el.innerHTML=txt}
+function fmtKm(s){const n=String(s||'').replace(/\D/g,'');if(!n)return '';return Number(n).toLocaleString('pt-BR')}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function papel(){return cfg('papel')||'Balcão'}
+function ehBalcao(){return papel()==='Balcão'||papel()==='Faço tudo'}
+function soEu(){return papel()==='Faço tudo'}
+
+// ---------- ordens de servico (guardadas no aparelho)
+function listaOS(){try{return JSON.parse(cfg('os')||'[]')}catch(e){return []}}
+function gravaLista(l){try{localStorage.setItem('hegu_diag_os',JSON.stringify(l))}catch(e){toast('Memória do app cheia: exclua orçamentos antigos.',4000)}}
+function salvaOS(){
+  if(!D.id)return; D.atualizada=Date.now();
+  const l=listaOS(), i=l.findIndex(o=>o.id===D.id), c=JSON.parse(JSON.stringify(D));
+  if(i>=0)l[i]=c; else l.unshift(c); gravaLista(l);
+}
+function abreOS(id){const o=listaOS().find(x=>x.id===id);zeraD();if(o)Object.assign(D,o);return !!o}
+function novoId(){const d=new Date();return String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+const TELAS_OS=['tOS','tDados','tCheck','t1','t2','t4','t9','tExpl','tPecas','tCli','tAprov','tReg','tJuntar'];
+function limpaForms(){ // apaga tudo que ficou na tela do atendimento anterior
+  TELAS_OS.forEach(id=>{const t=document.getElementById(id);if(!t)return;
+    t.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='checkbox'||e.type==='radio')e.checked=false;else e.value=''});
+    t.querySelectorAll('.chips button.on').forEach(b=>b.classList.remove('on'))});
+  ['listaServ','listaMO','listaPC','listaAP','avFotos','osFotos','jnLista','pcMsg','cliMsg','regMsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=''});
+}
+function zeraD(){for(const k in D)delete D[k];try{limpaForms()}catch(e){}}
+function novaOS(){
+  zeraD();
+  Object.assign(D,{id:novoId(),criada:Date.now(),dataEnt:hoje(),horaEnt:agoraHora(),ck:{},serv:[],fotos:[],origem:papel(),
+    atendente:ehBalcao()?cfg('nome'):'',mecanico:ehBalcao()?'':cfg('nome')});
+}
+function excluiOS(id){gravaLista(listaOS().filter(o=>o.id!==id));(fotosDe(id)).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+function fotosDe(id){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('hegu_diag_foto_'+id+'_'))r.push(k)}}catch(e){}return r.sort()}
+
+// etapas do fluxo (planilha "Fluxo Checklist")
+const ETAPAS=[
+  {k:'preOk', quem:'Balcão', oque:'Pré-atendimento e direcionamento'},
+  {k:'diagOk', quem:'Mecânico', oque:'Avaliação, diagnóstico e valor de M.O.'},
+  {k:'pecasOk', quem:'Balcão', oque:'Orçamento das peças'},
+  {k:'aprovOk', quem:'Cliente', oque:'Negociação e fechamento'},
+  {k:'regOk', quem:'Sistema', oque:'Registro e análise'}];
+function statusOS(o){
+  if(!ehBalcao()){if(o.enviadoBal)return alteradoAposEnvio(o)?{t:'Alterado – reenviar',c:'s1',n:2}:{t:'Enviado ao balcão',c:'s5',n:2};if(o.diagOk)return {t:'Pronto – enviar ao balcão',c:'s2',n:2};return {t:'Diagnóstico a fazer',c:'s1',n:1}}
+  if(o.regOk)return {t:'Concluído',c:'s5',n:5};
+  if(o.aprovOk)return {t:'Aprovado – registrar',c:'s4',n:4};
+  if(o.pecasOk)return {t:'Com o cliente',c:'s3',n:3};
+  if(o.diagOk)return {t:'Diagnóstico pronto',c:'s2',n:2};
+  if(o.enviadaMec)return {t:'Com o mecânico',c:'s1',n:1};
+  if(o.preOk)return {t:soEu()?'Fazer diagnóstico':'Enviar ao mecânico',c:'s1',n:1};
+  return {t:'Pré-atendimento',c:'',n:0};
+}
+
+// ---------- navegacao (pilha de telas)
+const FLUXOS={pre:['t1','t2','tDados','tCheck'],mec:['t4','t9','tExpl'],pec:['tPecas'],neg:['tCli','tAprov'],reg:['tReg']};
+const ETAPA_NOME={pre:'ETAPA 1 · PRÉ-ATENDIMENTO',mec:'ETAPA 2 · DIAGNÓSTICO',pec:'ETAPA 3 · ORÇAMENTO DAS PEÇAS',neg:'ETAPA 4 · NEGOCIAÇÃO',reg:'ETAPA 5 · REGISTRO'};
+function moduloDe(id){for(const [k,f] of Object.entries(FLUXOS)){let l=f;if(k==='pre'&&!ehBalcao())l=f.filter(x=>x!=='tCheck');if(l.includes(id))return {k,l}}return null}
+let telaAtual='tIni', pilha=[];
+function ir(id,semPilha){
+  pararCamera();
+  if(telaAtual==='tCfg'&&id!=='tCfg'&&typeof aplicaFonte==='function')aplicaFonte();
+  if(!semPilha&&telaAtual!==id&&!['tCfg'].includes(telaAtual))pilha.push(telaAtual);
+  document.querySelectorAll('.tela').forEach(s=>s.classList.remove('ativa'));
+  $(id).classList.add('ativa'); telaAtual=id; window.scrollTo(0,0);
+  const p=$('passos'); p.innerHTML='';
+  const md=moduloDe(id);
+  if(md){const i=md.l.indexOf(id);
+    if(md.l.length>1)md.l.forEach((_,k)=>{const b=document.createElement('i');if(k<=i)b.className='on';p.appendChild(b)});
+    const tg=$(id).querySelector('.tag'); if(tg)tg.textContent=ETAPA_NOME[md.k]+(md.l.length>1?' · '+(i+1)+'/'+md.l.length:'');
+    desenhaNavMod(id,md,i);}
+  const sub=$('hdrSub');
+  if(id==='tIni'||id==='tBv')sub.textContent=papel()+(cfg('nome')?' · '+cfg('nome'):'');
+  else if(id==='tCfg')sub.textContent='Configurações';
+  else if(id==='tRec')sub.textContent='Receber do WhatsApp';
+  else if(id==='tMecs')sub.textContent='Cadastro de mecânicos';
+  else if(id==='tJuntar')sub.textContent='Juntar orçamentos';
+  else if(id==='tRel')sub.textContent='Relatório do mês';
+  else sub.textContent=D.placa?('Orçamento '+D.id+' · '+D.placa):'Novo orçamento';
+  if(id==='tIni')desenhaInicio();
+}
+function irHub(){if(typeof trocaPlaca!=='undefined')trocaPlaca=false;pilha=pilha.filter(t=>t==='tIni');ir('tOS',true);pilha=['tIni'];desenhaHub()}
+window.voltar=function(){
+  if($('calFundo').classList.contains('on')){fechaCal();return}
+  if(telaAtual==='tIni'||telaAtual==='tBv'){if(temAndroid)Android.sair();return}
+  const ant=pilha.pop()||'tIni';
+  if(ant==='tOS'){ir('tOS',true);desenhaHub();return}
+  ir(ant,true);
+};
+
+// ---------- voz
+let cbVoz=null, botaoVoz=null;
+function ouvir(prompt, cb, botao){
+  cbVoz=cb; botaoVoz=botao||null; if(botao)botao.classList.add('ouvindo');
+  if(temAndroid){Android.falar(prompt);return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){const r=new SR();r.lang='pt-BR';r.onresult=e=>fimVoz(e.results[0][0].transcript);r.onerror=()=>fimVoz('');r.start();return}
+  fimVoz(window.prompt(prompt)||'');
+}
+function fimVoz(t){if(botaoVoz)botaoVoz.classList.remove('ouvindo');const c=cbVoz;cbVoz=null;if(c)c((t||'').trim())}
+window.aoFalar=function(){let t='';try{t=Android.texto()||''}catch(e){}fimVoz(t)};
+
+// ---------- camera
+let stream=null;
+async function abrirCamera(video){
+  pararCamera();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    video.srcObject=stream; await video.play(); return true;
+  }catch(e){toast('Não consegui abrir a câmera. Libere a permissão de câmera do app nas configurações do celular.',5000);return false}
+}
+function pararCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function capturar(video, canvas, guia){
+  const vw=video.videoWidth, vh=video.videoHeight;
+  // area visivel (object-fit:cover) -> recorte da guia
+  const box=video.getBoundingClientRect(), g=guia.getBoundingClientRect();
+  const esc=Math.max(box.width/vw, box.height/vh);
+  const ox=(vw*esc-box.width)/2, oy=(vh*esc-box.height)/2;
+  const sx=(g.left-box.left+ox)/esc, sy=(g.top-box.top+oy)/esc, sw=g.width/esc, sh=g.height/esc;
+  const alvo=Math.min(1600, Math.max(900, sw));
+  canvas.width=alvo; canvas.height=Math.round(alvo*sh/sw);
+  canvas.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+}
+function apagarImagem(canvas){const c=canvas.getContext&&canvas.getContext('2d');if(c)c.clearRect(0,0,canvas.width,canvas.height);canvas.width=canvas.height=0;canvas.style.display='none'}
+function preparaOCR(canvas, binarizar){
+  const c=document.createElement('canvas'); c.width=canvas.width; c.height=canvas.height;
+  const x=c.getContext('2d'); x.drawImage(canvas,0,0);
+  const im=x.getImageData(0,0,c.width,c.height), d=im.data, hist=new Array(256).fill(0);
+  for(let i=0;i<d.length;i+=4){const g=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;d[i]=d[i+1]=d[i+2]=g;hist[g]++}
+  if(binarizar){ // Otsu
+    const tot=c.width*c.height;let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+    let sB=0,wB=0,max=0,th=127;for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=tot-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>max){max=v;th=i}}
+    for(let i=0;i<d.length;i+=4){const v=d[i]>th?255:0;d[i]=d[i+1]=d[i+2]=v}
+  }
+  x.putImageData(im,0,0); return c;
+}
+
+// ---------- OCR (Tesseract.js, carregado da internet na primeira vez)
+let tessPromessa=null; const workers={};
+function carregaTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(!tessPromessa)tessPromessa=new Promise((ok,err)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{tessPromessa=null;err(new Error('sem internet'))};document.head.appendChild(s)});
+  return tessPromessa;
+}
+async function worker(lang){
+  await carregaTess();
+  if(!workers[lang]) workers[lang]=Tesseract.createWorker(lang,1,{cacheMethod:'none'}).catch(e=>{delete workers[lang];throw e});
+  return workers[lang];
+}
+async function ocr(canvas, lang, params){
+  const w=await worker(lang); await w.setParameters(params||{});
+  const r=await w.recognize(canvas); return r.data.text||'';
+}
+
+// ---------- PLACA
+const L2D={O:'0',Q:'0',D:'0',U:'0',I:'1',L:'1',J:'1',Z:'2',B:'8',S:'5',G:'6',T:'7',A:'4'};
+const D2L={'0':'O','1':'I','2':'Z','8':'B','5':'S','6':'G','7':'T','4':'A'};
+function achaPlaca(txt){
+  const s=(txt||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  let melhor=null;
+  for(let i=0;i+7<=s.length;i++){
+    const c=s.substr(i,7).split(''); let fix=0, ok=true;
+    for(let k=0;k<7;k++){
+      const ch=c[k];
+      if(k<3){if(/[0-9]/.test(ch)){if(D2L[ch]){c[k]=D2L[ch];fix++}else{ok=false;break}}}
+      else if(k===4){/* letra (Mercosul) ou numero */}
+      else{if(/[A-Z]/.test(ch)){if(L2D[ch]){c[k]=L2D[ch];fix++}else{ok=false;break}}}
+    }
+    if(ok&&(!melhor||fix<melhor.fix))melhor={p:c.join(''),fix};
+    if(melhor&&melhor.fix===0)break;
+  }
+  return melhor?melhor.p:'';
+}
+function normPlaca(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7)}
+function placaValida(p){return /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/.test(p)}
+
+$('btnCamPlaca').onclick=async()=>{
+  $('placaRes').style.display='none';$('placaBtnBox').style.display='none';$('placaCamBox').style.display='block';
+  if(!await abrirCamera($('vid1'))){$('placaCamBox').style.display='none';$('placaBtnBox').style.display='block'}
+  carregaTess().catch(()=>{});
+};
+// ---- leitura da placa: (1) Plate Recognizer se tiver token, (2) leitor proprio por caracteres
+function frameInteiro(video){
+  const c=document.createElement('canvas'), k=Math.min(1,1600/video.videoWidth);
+  c.width=Math.round(video.videoWidth*k); c.height=Math.round(video.videoHeight*k);
+  c.getContext('2d').drawImage(video,0,0,c.width,c.height); return c;
+}
+async function placaPorAPI(canvas){
+  const tok=cfg('tokenPR'); if(!tok)return '';
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.88));
+  const fd=new FormData(); fd.append('upload',blob,'placa.jpg'); fd.append('regions','br');
+  const ctl=new AbortController(); setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch('https://api.platerecognizer.com/v1/plate-reader/',{method:'POST',headers:{Authorization:'Token '+tok},body:fd,signal:ctl.signal});
+  const j=await r.json(); const res=(j.results||[])[0]; if(!res)return '';
+  const cands=[res.plate].concat((res.candidates||[]).map(c=>c.plate)).map(p=>normPlaca(p||''));
+  return cands.find(placaValida)||achaPlaca(cands[0])||'';
+}
+function inclinacao(cv){
+  const W=cv.width,H=cv.height,px=cv.getContext('2d').getImageData(0,0,W,H).data,az=(x,y)=>{const i=(y*W+x)*4;return px[i+2]>px[i]+50&&px[i+2]>px[i+1]+15&&px[i+2]>90};
+  const topo=x=>{let n=0;for(let y=0;y<H;y++){if(az(x,y)){if(++n>=3)return y-2}else n=0}return -1};
+  const pts=[];for(let x=Math.round(W*0.05);x<W*0.95;x+=Math.max(1,Math.round(W/80))){const y=topo(x);if(y>=0)pts.push([x,y])}
+  if(pts.length<10)return 0;
+  const ys=pts.map(p=>p[1]).sort((a,b)=>a-b),med=ys[ys.length>>1],ok=pts.filter(p=>Math.abs(p[1]-med)<H*0.15);
+  if(ok.length<8)return 0;
+  const mx=ok.reduce((s,p)=>s+p[0],0)/ok.length,my=ok.reduce((s,p)=>s+p[1],0)/ok.length;
+  let num=0,den=0;ok.forEach(([x,y])=>{num+=(x-mx)*(y-my);den+=(x-mx)*(x-mx)});
+  return den?Math.atan(num/den):0;
+}
+function endireita(cv){
+  const a=inclinacao(cv); if(Math.abs(a)<0.012||Math.abs(a)>0.35)return cv;
+  const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const x=o.getContext('2d');
+  x.fillStyle='#808080';x.fillRect(0,0,o.width,o.height);x.translate(o.width/2,o.height/2);x.rotate(-a);x.drawImage(cv,-cv.width/2,-cv.height/2);return o;
+}
+function segmentaPlaca(cv){
+  const W=cv.width,H=cv.height,px=cv.getContext('2d').getImageData(0,0,W,H).data;
+  // faixa azul do Mercosul
+  const azulLinha=new Int32Array(H);
+  for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++){const i=(y*W+x)*4,r=px[i],g=px[i+1],b=px[i+2];if(b>r+50&&b>g+15&&b>90)n++}azulLinha[y]=n}
+  let best=null,ini=-1;
+  for(let y=0;y<=H;y++){const on=y<H&&azulLinha[y]>W*0.15;if(on&&ini<0)ini=y;if(!on&&ini>=0){if(!best||y-ini>best[1]-best[0])best=[ini,y-1];ini=-1}}
+  let rx0=0,rx1=W-1,ry0=0,ry1=H-1;
+  ehMercosul=false;
+  if(best&&best[1]-best[0]>=3){
+    ehMercosul=true;
+    const [y0,y1]=best,bh=y1-y0+1;let x0=W,x1=0;
+    for(let x=0;x<W;x++){let n=0;for(let y=y0;y<=y1;y++){const i=(y*W+x)*4;if(px[i+2]>px[i]+50&&px[i+2]>px[i+1]+15&&px[i+2]>90)n++}if(n>bh*0.3){x0=Math.min(x0,x);x1=Math.max(x1,x)}}
+    if(x1>x0){const m=Math.round((x1-x0)*0.04);rx0=Math.max(0,x0-m);rx1=Math.min(W-1,x1+m);ry0=y0;ry1=Math.min(H-1,Math.round(y1+bh*3.4))}
+  }
+  const RW=rx1-rx0+1,RH=ry1-ry0+1,g=new Uint8Array(RW*RH),hist=new Array(256).fill(0);
+  for(let y=0;y<RH;y++)for(let x=0;x<RW;x++){const i=((y+ry0)*W+x+rx0)*4,v=(px[i]*.299+px[i+1]*.587+px[i+2]*.114)|0;g[y*RW+x]=v;hist[v]++}
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,mx=0,th=127;const tot=RW*RH;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=tot-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>mx){mx=v;th=i}}
+  const lab=new Int32Array(RW*RH),comps=[],st=[];let n=0;
+  for(let p=0;p<RW*RH;p++){
+    if(g[p]>=th||lab[p])continue; n++;lab[p]=n;st.push(p);let x0=RW,x1=0,y0=RH,y1=0,c=0;
+    while(st.length){const q=st.pop(),x=q%RW,y=(q/RW)|0;c++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+      if(x>0&&!lab[q-1]&&g[q-1]<th){lab[q-1]=n;st.push(q-1)}if(x<RW-1&&!lab[q+1]&&g[q+1]<th){lab[q+1]=n;st.push(q+1)}
+      if(y>0&&!lab[q-RW]&&g[q-RW]<th){lab[q-RW]=n;st.push(q-RW)}if(y<RH-1&&!lab[q+RW]&&g[q+RW]<th){lab[q+RW]=n;st.push(q+RW)}}
+    const w=x1-x0+1,h=y1-y0+1;
+    if(h>=10&&h>RH*0.1&&h<RH*0.95&&w<RW*0.3&&h>w*0.9&&c>=h*1.5)comps.push({id:n,x0,x1,y0,y1,w,h,cy:(y0+y1)/2});
+  }
+  let grupo=[];
+  for(const a of comps){const gr=comps.filter(k=>Math.abs(k.h-a.h)<0.2*a.h&&Math.abs(k.cy-a.cy)<0.35*a.h);
+    if(gr.length>grupo.length||(gr.length===grupo.length&&a.h>(grupo[0]||{h:0}).h))grupo=gr}
+  if(grupo.length<5)return null;
+  grupo.sort((a,b)=>a.x0-b.x0);
+  while(grupo.length>7){const hs=grupo.map(k=>k.h).sort((a,b)=>a-b),med=hs[hs.length>>1];let pior=0;grupo.forEach((k,i)=>{if(Math.abs(k.h-med)>Math.abs(grupo[pior].h-med))pior=i});grupo.splice(pior,1)}
+  return grupo.map(k=>{const c=document.createElement('canvas');c.width=k.w;c.height=k.h;const x=c.getContext('2d'),im=x.createImageData(k.w,k.h);
+    for(let y=0;y<k.h;y++)for(let xx=0;xx<k.w;xx++){const o=(y*k.w+xx)*4,v=lab[(y+k.y0)*RW+xx+k.x0]===k.id?0:255;im.data[o]=im.data[o+1]=im.data[o+2]=v;im.data[o+3]=255}
+    x.putImageData(im,0,0);return c});
+}
+function escalaChar(c,h,grosso,pad){
+  const w=Math.max(1,Math.round(c.width*h/c.height)),p=Math.round(h*pad),o=document.createElement('canvas');o.width=w+2*p;o.height=h+2*p;
+  const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.imageSmoothingEnabled=true;x.globalCompositeOperation='darken';
+  const d=grosso?[[0,0],[1,0],[-1,0],[0,1],[0,-1]]:[[0,0]];d.forEach(([dx,dy])=>x.drawImage(c,p+dx,p+dy,w,h));return o;
+}
+function linhaPlaca(chars,h,gap){
+  const ps=chars.map(c=>escalaChar(c,h,false,0)),o=document.createElement('canvas');
+  o.width=ps.reduce((s,p)=>s+p.width,0)+gap*(ps.length+3);o.height=Math.round(h*1.5);
+  const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);let px=gap*2;ps.forEach(p=>{x.drawImage(p,px,Math.round(h/4));px+=p.width+gap});return o;
+}
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ',DIG='0123456789',WL_QQ=[LET,LET,LET,DIG,LET+DIG,DIG,DIG],WL_MERC=[LET,LET,LET,DIG,LET,DIG,DIG],WL_CINZA=[LET,LET,LET,DIG,DIG,DIG,DIG];
+let WLP=WL_QQ, ehMercosul=null;
+function alinha(s,slot){
+  const n=s.length,NEG=-1e9,best=[],bp=[];
+  for(let i=0;i<=7;i++){best.push(new Array(n+1).fill(NEG));bp.push(new Array(n+1).fill(null))}
+  best[0][0]=0;for(let j=1;j<=n;j++){best[0][j]=-0.6*j;bp[0][j]='s'}
+  for(let i=1;i<=7;i++)for(let j=0;j<=n;j++){
+    let v=best[i-1][j]-0.8,o='g';
+    if(j>0){const ch=s[j-1],sc=best[i-1][j-1]+(WLP[i-1].includes(ch)?1:0.2)+(slot[i-1][ch]?1.5:0);if(sc>v){v=sc;o='m'}
+      if(best[i][j-1]-0.6>v){v=best[i][j-1]-0.6;o='s'}}
+    best[i][j]=v;bp[i][j]=o}
+  const r=[];let i=7,j=n;while(i>0||j>0){const o=bp[i][j];if(o==='m'){r.push([i-1,s[j-1]]);i--;j--}else if(o==='g')i--;else j--}
+  return r;
+}
+function ajustaFormato(p){
+  if(!p||p.length!==7)return p; const c=p.split('');
+  if(WLP===WL_MERC&&/[0-9]/.test(c[4]))c[4]=D2L[c[4]]||c[4];
+  if(WLP===WL_CINZA&&/[A-Z]/.test(c[4]))c[4]=L2D[c[4]]||c[4];
+  return c.join('');
+}
+async function placaLocal(cv){
+  ehMercosul=null; const chars=segmentaPlaca(cv); if(!chars)return {placa:'',linha:null};
+  WLP=ehMercosul===true?WL_MERC:(ehMercosul===false?WL_CINZA:WL_QQ);
+  const w=await worker('eng'), slot=chars.map(()=>({}));
+  const rec=async(c,psm,wl)=>{await w.setParameters({tessedit_pageseg_mode:psm,tessedit_char_whitelist:wl});return ((await w.recognize(c)).data.text||'').toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  const wlPos=i=>chars.length===7?WLP[i]:LET+DIG;
+  for(let i=0;i<chars.length;i++)for(const [h,gr,psm] of [[72,false,'10'],[110,true,'8']]){
+    const t=await rec(escalaChar(chars[i],h,gr,0.35),psm,wlPos(i)); if(t.length===1)slot[i][t]=(slot[i][t]||0)+1}
+  const linha=linhaPlaca(chars,80,20); const tot=slot.map(o=>Object.assign({},o));
+  if(chars.length===7){
+    for(const psm of ['7','8']){
+      const t=await rec(linha,psm,LET+DIG);
+      alinha(t,slot).forEach(([i,ch])=>tot[i][ch]=(tot[i][ch]||0)+1.5);
+      const p=ajustaFormato(achaPlaca(t)); if(t.length===7&&p)p.split('').forEach((ch,i)=>tot[i][ch]=(tot[i][ch]||0)+3);
+    }
+  }
+  let out='';
+  for(let i=0;i<chars.length&&i<7;i++){
+    const c={};for(let [ch,v] of Object.entries(tot[i])){if(!WLP[i].includes(ch))ch=(WLP[i]===LET?D2L:WLP[i]===DIG?L2D:{})[ch]||ch;if(WLP[i].includes(ch))c[ch]=(c[ch]||0)+v}
+    const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);out+=e.length?e[0][0]:'?';
+  }
+  return {placa:placaValida(out)?out:'',parcial:out,linha};
+}
+$('btnCapPlaca').onclick=async()=>{
+  const cv=$('cvPlaca'),vid=$('vid1'); const full=cfg('tokenPR')?frameInteiro(vid):null;
+  capturar(vid,cv,document.querySelector('#placaCamBox .guia'));
+  pararCamera(); $('placaCamBox').style.display='none'; $('placaRes').style.display='block'; cv.style.display='block';
+  $('inPlaca').value=''; let p='';
+  try{
+    if(full){st($('stPlaca'),'<span class="spin"></span> Lendo a placa (Plate Recognizer)...');try{p=await placaPorAPI(full);if(p){ehMercosul=null;segmentaPlaca(cv);WLP=ehMercosul===true?WL_MERC:(ehMercosul===false?WL_CINZA:WL_QQ);p=ajustaFormato(p)}}catch(e){}
+      const c=full.getContext('2d');c.clearRect(0,0,full.width,full.height);full.width=full.height=0}
+    if(!p){
+      st($('stPlaca'),'<span class="spin"></span> Lendo a placa caractere por caractere...');
+      const r=await placaLocal(cv); p=r.placa;
+      if(!p){const prm={tessedit_char_whitelist:LET+DIG,tessedit_pageseg_mode:'7'};p=ajustaFormato(achaPlaca(await ocr(preparaOCR(cv,true),'eng',prm)));if(!p&&r.parcial)$('inPlaca').value=r.parcial.replace(/\?/g,'')}
+    }
+    if(p){$('inPlaca').value=p;st($('stPlaca'),'Placa do veículo: <b>'+p+'</b>. Está certa? Se não, corrija e toque em OK.','ok')}
+    else st($('stPlaca'),'Não consegui ler com segurança. Confira/corrija a placa ou tire outra foto mais de perto.','erro');
+  }catch(e){st($('stPlaca'),'Leitura automática indisponível (precisa de internet). Digite a placa.','erro')}
+};
+$('btnPlacaDeNovo').onclick=()=>{apagarImagem($('cvPlaca'));$('btnCamPlaca').onclick()};
+$('btnPlacaManual').onclick=()=>{pararCamera();$('placaCamBox').style.display='none';$('placaBtnBox').style.display='block';$('placaRes').style.display='block';st($('stPlaca'),'Digite a placa e toque em OK.');$('inPlaca').focus()};
+$('inPlaca').oninput=e=>{e.target.value=normPlaca(e.target.value)};
+$('btnPlacaOk').onclick=()=>{
+  const p=normPlaca($('inPlaca').value);
+  if(!placaValida(p)){st($('stPlaca'),'Placa inválida. Formato: ABC1234 ou ABC1D23.','erro');return}
+  D.placa=p; apagarImagem($('cvPlaca')); toast('Placa '+p+' confirmada. Foto apagada.');
+  $('lbPlaca2').textContent=p; $('inMarca').value=''; $('inModelo').value=''; $('inAno').value=''; $('inExtras').value=''; D.marca=D.modelo=D.ano=D.extras='';
+  const vAnt=visitasDe(p,D.id)[0];
+  if(vAnt&&vAnt.marca){['marca','modelo','ano','extras'].forEach(k=>D[k]=vAnt[k]||'');['cliente','tel','primeira'].forEach(k=>{if(!D[k]&&vAnt[k])D[k]=vAnt[k]});if(D.primeira)D.primeira='Não';
+    salvaOS(); carregaTelaVeic(); ir('t2'); toast('Este carro já veio aqui ('+visitasDe(p,D.id).length+'x). Dados do veículo e do cliente copiados da última visita.',4500); return}
+  salvaOS(); ir('t2'); consultaPlaca();
+};
+
+// ---------- FIPE / dados do veiculo
+// ---- importacao direta do site (sem abrir a pagina)
+function baixaPagina(url){return new Promise((ok,err)=>{const x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=20000;
+  x.onload=()=>x.status>=200&&x.status<300?ok(x.responseText):err(new Error('site respondeu '+x.status));
+  x.onerror=()=>err(new Error('sem conexão com o site'));x.ontimeout=()=>err(new Error('o site demorou demais'));x.send()})}
+function lePlacaFipe(html){
+  const doc=new DOMParser().parseFromString(html,'text/html'), cel=e=>(e.textContent||'').replace(/\s+/g,' ').trim();
+  const det={};
+  (doc.querySelectorAll('table.fipeTablePriceDetail tr')||[]).forEach(tr=>{const td=tr.querySelectorAll('td');if(td.length>=2)det[cel(td[0]).replace(/:$/,'')]=cel(td[1])});
+  doc.querySelectorAll('.pn-field').forEach(f=>{const k=f.querySelector('.pn-k'),v=f.querySelector('.pn-v');if(k&&v){const kk=cel(k).replace(/:$/,'');if(!det[kk])det[kk]=cel(v)}});
+  if(!det['Marca']){const t=(doc.title||'').match(/Placa\s+\w+\s+-\s+(.+?)\s+(\d{4})(?:\s*\(modelo\s*(\d{4})\))?\s+-/i);
+    if(t){const w=t[1].trim().split(/\s+/);det['Marca']=w[0];det['Modelo']=w.slice(1).join(' ');det['Ano']=det['Ano']||t[2];if(t[3])det['Ano Modelo']=t[3]}}
+  const ipva={};doc.querySelectorAll('.ipva-tile').forEach(e=>{const k=e.querySelector('.ipva-tile-k'),v=e.querySelector('.ipva-tile-v');if(k&&v&&/venal/i.test(cel(k)))ipva.venal=cel(v)});
+  {const h=doc.querySelector('.ipva-hero-v');if(h)ipva.valor=cel(h)}
+  const fipe=[];
+  doc.querySelectorAll('table.fipe-desktop tr').forEach(tr=>{const td=tr.querySelectorAll('td');if(td.length>=3&&/\d{6}-\d/.test(cel(td[0])))fipe.push({cod:cel(td[0]),modelo:cel(td[1]),valor:cel(td[2])})});
+  if(!fipe.length)doc.querySelectorAll('.fipe-card').forEach(c=>{const mo=c.querySelector('.fipe-card-modelo'),va=c.querySelector('.fipe-card-val'),co=c.querySelector('.fipe-card-cod');
+    if(mo&&va)fipe.push({cod:co?cel(co).replace(/^c[óo]digo fipe\s*/i,''):'',modelo:cel(mo),valor:cel(va)})});
+  // texto "corrido" como reserva (mesmo leitor do botao Importar)
+  doc.querySelectorAll('script,style,noscript').forEach(e=>e.remove());
+  doc.querySelectorAll('td,th').forEach(e=>e.append('\t'));doc.querySelectorAll('tr,p,div,li,h1,h2,h3,br').forEach(e=>e.append('\n'));
+  return {det,fipe,ipva,texto:(doc.body&&doc.body.textContent)||''};
+}
+let fipeOps=[];
+const TRIM={cl:'comfortline',hl:'highline',tl:'trendline',ab:'aut',at:'aut',aut:'aut',automatico:'aut',automatic:'aut',mec:'mec',sed:'sedan'};
+const TRIMS=['sedan','sportline','comfortline','highline','trendline','gts','gti','track','sense','cross','sport','tsi','mpi','turbo','premier','ltz','lt','ls','lx','ex','exl','touring','titanium','se','sel','freestyle','limited','longitude','sport','rs','gt','vision','attractive','essence','drive','precision','trekking','way','zen','intense','life','authentique','expression','dynamique','privilege','active','feel','allure','griffe','tendance','shine','cvt','aut','mec'];
+function tokens(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.]+/g,' ').split(' ').filter(Boolean).map(w=>TRIM[w.replace(/\.$/,'')]||w.replace(/\.$/,''))}
+function melhorFipe(lista,modelo,cil,comb){
+  if(!lista||!lista.length)return null; if(lista.length===1)return lista[0];
+  const tm=new Set(tokens(modelo)); const cc=parseInt((cil||'').replace(/\D/g,''),10);
+  const mot=cc?(Math.round(cc/100)/10).toFixed(1):''; let best=null,bs=-1e9;
+  lista.forEach((f,i)=>{const tf=tokens(f.modelo);let sc=-i*0.01;
+    tf.forEach(w=>{if(tm.has(w)&&w.length>1)sc+=3;else if(w==='aut'||w==='mec')return;else if(/^(tsi|mpi|turbo|cvt)$/.test(w))sc-=0.5;else if(TRIMS.includes(w))sc-=1.5});
+    if(mot&&tf.includes(mot))sc+=2; else if(mot&&tf.some(w=>/^\d\.\d$/.test(w)))sc-=2;
+    if(tm.has('aut')!==tf.includes('aut'))sc-=1.5;
+    if(/flex|alcool.*gasolina/i.test(comb)&&tf.some(w=>/flex/.test(w)))sc+=0.5;
+    if(sc>bs){bs=sc;best=f}});
+  return best;
+}
+function mostraFipe(lista){
+  fipeOps=lista||[]; const box=$('fipeLista'); box.innerHTML='';
+  $('fipeOpcoes').style.display=fipeOps.length?'block':'none';
+  fipeOps.forEach((f,i)=>{const b=document.createElement('button');b.className='fipe-op';b.innerHTML='<b></b><span></span>';
+    b.querySelector('b').textContent=f.modelo;b.querySelector('span').textContent='FIPE '+f.cod+' · '+f.valor;
+    b.onclick=()=>escolheFipe(i);box.appendChild(b)});
+}
+function escolheFipe(i){
+  const f=fipeOps[i]; if(!f)return;
+  document.querySelectorAll('.fipe-op').forEach((b,k)=>b.classList.toggle('sel',k===i));
+  $('inModelo').value=f.modelo;
+  let ex=$('inExtras').value.split('\n').filter(l=>l.trim()&&!/^(c[óo]digo fipe|valor fipe)\s*:/i.test(l));
+  ex.push('Código FIPE: '+f.cod,'Valor FIPE: '+f.valor); $('inExtras').value=ex.join('\n');
+  D.fipeSel=i; toast('Versão FIPE escolhida.');
+}
+async function importaSite(){
+  const el=$('stFipe'); st(el,'<span class="spin"></span> Importando os dados da placa '+D.placa+'...');
+  $('btnFipeDeNovo').disabled=true;
+  try{
+    const html=await baixaPagina('https://placafipe.com/placa/'+D.placa);
+    const r=lePlacaFipe(html), d=r.det;
+    let marca=d['Marca']||'', modelo=d['Modelo']||'', ano=d['Ano']||'', anoM=d['Ano Modelo']||'';
+    const v=extraiVeiculo(r.texto);
+    marca=marca||v.marca; modelo=modelo||v.modelo;
+    let anoTxt=ano&&anoM&&ano!==anoM?ano+'/'+anoM:(anoM||ano||v.ano);
+    if(!marca&&!modelo&&!anoTxt)throw new Error('placa não encontrada no site');
+    $('inMarca').value=marca; $('inModelo').value=modelo; $('inAno').value=anoTxt;
+    const NOMES={'Importado':'Procedência','Potencia':'Potência','Cilindrada':'Cilindradas'};
+    const ord=['Versão','Cor','Combustível','Câmbio','Motor','Potência','Cilindradas','Portas','Passageiros','Procedência','Município','Chassi','Situação'];
+    const ex={}; for(let [k,val] of Object.entries(d)){if(/^(Marca|Modelo|Ano|Ano Modelo|UF)$/.test(k)||!val)continue;k=NOMES[k]||k;if(k==='Procedência')val=/n[ãa]o/i.test(val)?'Nacional':'Importado';ex[k]=val}
+    if(ex['Município']&&d['UF'])ex['Município']+=' / '+d['UF'];
+    let linhas=ord.filter(k=>ex[k]).map(k=>k+': '+ex[k]).concat(Object.keys(ex).filter(k=>!ord.includes(k)).map(k=>k+': '+ex[k]));
+    if(!linhas.length&&!d['Marca'])linhas=extrasVeiculo(r.texto).filter(l=>!/^(c[óo]digo fipe|valor fipe)/i.test(l));
+    $('inExtras').value=linhas.join('\n');
+    // FIPE: escolhe sozinho a versao que mais combina com o carro (sem lista)
+    mostraFipe([]);
+    const add={}, f=melhorFipe(r.fipe,modelo,d['Cilindrada']||'',d['Combustível']||'');
+    if(f){add['Versão']=f.modelo;add['Código FIPE']=f.cod;add['Valor FIPE']=f.valor+(r.fipe.length>1?' (versão mais provável)':'');
+      if(/\baut/i.test(f.modelo))add['Câmbio']='Automático';else if(/\bmec/i.test(f.modelo))add['Câmbio']='Manual';
+      const pt=f.modelo.match(/\b(\d)p\b/i); if(pt)add['Portas']=pt[1];}
+    const tx=r.texto.replace(/\s+/g,' ');
+    let m=tx.match(/placa no sistema antigo era ([A-Z]{3}-?\d{4})/i); if(m)add['Placa antiga']=m[1].toUpperCase();
+    m=tx.match(/Valor Venal:\s*(R\$\s*[\d.]+,\d{2})/i); if(m)add['Valor venal']=m[1];
+    m=tx.match(/Valor IPVA:\s*(R\$\s*[\d.]+,\d{2})/i); if(m)add['IPVA']=m[1]+(d['UF']?' ('+d['UF']+')':'');
+    if(!add['Valor venal']&&r.ipva.venal)add['Valor venal']=r.ipva.venal; if(!add['IPVA']&&r.ipva.valor)add['IPVA']=r.ipva.valor+(d['UF']?' ('+d['UF']+')':'');
+    const ja=new Set(linhas.map(l=>l.split(':')[0].trim()));
+    const ordem=['Versão','Câmbio','Portas','Placa antiga','Código FIPE','Valor FIPE','Valor venal','IPVA'];
+    const novas=ordem.filter(k=>add[k]&&!ja.has(k)).map(k=>k+': '+add[k]);
+    // Versao/Cambio/Portas logo no comeco; valores no fim
+    const ini=novas.filter(l=>/^(Versão|Câmbio|Portas)/.test(l)), fim=novas.filter(l=>!/^(Versão|Câmbio|Portas)/.test(l));
+    $('inExtras').value=ini.concat(linhas,fim).join('\n');
+    D.marca=$('inMarca').value.trim();D.modelo=$('inModelo').value.trim();D.ano=$('inAno').value.trim();D.extras=$('inExtras').value.trim();salvaOS();
+    st(el,'✔ Dados importados. Confira e continue.','ok');
+  }catch(e){
+    st(el,'Não consegui importar ('+(e.message||'erro')+'). Toque em <b>Importar</b> de novo ou use <b>Abrir a página do site</b>.','erro');
+  }finally{$('btnFipeDeNovo').disabled=false}
+}
+async function consultaPlaca(){
+  const tok=cfg('token'), el=$('stFipe');
+  if(!tok){mostraFipe([]);return importaSite()}
+  st(el,'<span class="spin"></span> Consultando a placa '+D.placa+'...');
+  try{
+    const ctl=new AbortController(); setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch('https://wdapi2.com.br/consulta/'+D.placa+'/'+encodeURIComponent(tok),{signal:ctl.signal});
+    const j=await r.json();
+    if(j.message||j.erro||(!j.MODELO&&!j.modelo))throw new Error(j.message||j.erro||'não encontrada');
+    let marca=j.MARCA||j.marca||'', modelo=j.MODELO||j.modelo||'';
+    if(modelo.includes('/')&&!marca){const k=modelo.split('/');marca=k[0];modelo=k.slice(1).join(' ')}
+    let ano=(j.ano||j.anoFabricacao||'')+((j.anoModelo&&j.anoModelo!=j.ano)?'/'+j.anoModelo:'');
+    const f=j.fipe&&j.fipe.dados&&j.fipe.dados[0];
+    if(f&&f.texto_modelo){modelo=f.texto_modelo;if(f.texto_marca)marca=f.texto_marca}
+    $('inMarca').value=marca; $('inModelo').value=modelo; $('inAno').value=ano||((f&&f.ano_modelo)||'');
+    const g=k=>{for(const x of k){const v=j[x]||(j.extra&&j.extra[x]);if(v&&typeof v!=='object')return String(v)}return ''};
+    const ex=[['Versão',g(['VERSAO','versao'])],['Cor',g(['cor','COR'])],['Combustível',g(['combustivel','COMBUSTIVEL'])],['Potência',g(['potencia','POTENCIA'])],
+      ['Cilindradas',g(['cilindradas','CILINDRADAS'])],['Tipo',g(['tipo_veiculo','TIPO','tipo'])],['Categoria',g(['segmento','SEGMENTO','categoria'])],
+      ['Passageiros',g(['quantidade_passageiro','passageiros'])],['Procedência',g(['procedencia','origem'])],
+      ['Município',[g(['municipio','MUNICIPIO']),g(['uf','UF'])].filter(Boolean).join(' / ')],['Chassi',g(['chassi','CHASSI'])],['Situação',g(['situacao','SITUACAO'])],
+      ['Código FIPE',f&&f.codigo_fipe||''],['Valor FIPE',f&&f.texto_valor||'']].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
+    if(ex.length)$('inExtras').value=ex.join('\n');
+    st(el,'Dados encontrados. Confira e continue.','ok');
+  }catch(e){return importaSite()}
+}
+$('btnFipeDeNovo').onclick=()=>{mostraFipe([]);importaSite()};
+// ---- consulta no site, dentro do app, com botao "Importar dados do veiculo"
+const BARRA_SITE = function(H){
+  if(location.protocol.indexOf('http')!==0||window.__heguDiag)return; window.__heguDiag=1;
+  function volta(){var d=H-history.length; if(d<0)history.go(d); else history.back();}
+  window.voltar=volta;
+  var host=document.createElement('div');
+  host.setAttribute('style','position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2147483647!important;display:block!important;margin:0!important;padding:0!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;width:auto!important;height:auto!important;background:transparent!important;font-size:16px!important;color:#000!important;clip:auto!important;clip-path:none!important;');
+  var raiz=host.attachShadow?host.attachShadow({mode:'open'}):host;
+  raiz.innerHTML='<style>:host{all:initial}*{box-sizing:border-box}'+
+    '.bar{display:flex;gap:8px;padding:10px 10px 14px;background:#1565C0;background:linear-gradient(135deg,#1565C0,#1E88E5);box-shadow:0 -4px 14px rgba(0,0,0,.25);font:700 16px/1.2 system-ui,Roboto,Arial,sans-serif}'+
+    '.b{all:unset;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:14px 10px;font:700 16px/1.2 system-ui,Roboto,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+    '.v{flex:0 0 92px;background:rgba(255,255,255,.22);color:#fff}.i{flex:1;background:#fff;color:#1565C0;box-shadow:0 2px 8px rgba(0,0,0,.2)}.b:active{opacity:.7}</style>'+
+    '<div class="bar"><div class="b v" role="button">← Voltar</div><div class="b i" role="button">⬇︎ Importar dados do veículo</div></div>';
+  var bs=raiz.querySelectorAll('.b');
+  bs[0].addEventListener('click',function(){Android.importar('');volta()});
+  bs[1].addEventListener('click',function(){Android.importar(document.body.innerText.slice(0,30000));volta()});
+  (document.body||document.documentElement).appendChild(host);
+  try{document.body.style.paddingBottom='90px'}catch(e){}
+};
+function abrirConsultaSite(){
+  const url='https://placafipe.com/placa/'+D.placa;
+  if(!temAndroid){abrirUrl(url);return}
+  D.marca=$('inMarca').value.trim(); D.modelo=$('inModelo').value.trim(); D.ano=$('inAno').value.trim(); D.extras=$('inExtras').value.trim();
+  cfg('estado',JSON.stringify({D,tela:2}));
+  Android.importar('');
+  Android.setJs('('+BARRA_SITE.toString()+')('+history.length+')');
+  location.href=url;
+}
+$('btnFipeSite').onclick=abrirConsultaSite;
+
+function extraiVeiculo(txt){
+  const L=(txt||'').split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const r={};
+  const rot=[['marcaModelo',/^marca\s*\/\s*modelo/i],['anoFab',/^ano\s*(de\s*)?fabrica[çc][ãa]o/i],['anoMod',/^ano\s*(do\s*)?modelo/i],['anoFabMod',/^ano\s*fab\.?(rica[çc][ãa]o)?\s*\/\s*(ano\s*)?mod(elo)?\.?/i],
+    ['marca',/^(marca|fabricante)\b/i],['modelo',/^modelo\b/i],['versao',/^vers[ãa]o\b/i],['ano',/^ano\b/i],['comb',/^combust[íi]vel\b/i]];
+  for(let i=0;i<L.length;i++){
+    for(const [k,re] of rot){
+      const m=L[i].match(re); if(!m)continue;
+      let v=L[i].slice(m[0].length).replace(/^[\s:\-–|.]+/,'').trim();
+      if(!v&&L[i+1]&&!rot.some(([,r2])=>r2.test(L[i+1])))v=L[i+1];
+      if(v&&v.length<80&&!r[k])r[k]=v;
+      break;
+    }
+  }
+  let marca=r.marca||'', modelo=r.modelo||'';
+  if(r.marcaModelo){const k=r.marcaModelo.split(/\s*\/\s*/);if(k.length>1){marca=marca||k[0];modelo=modelo||k.slice(1).join(' ')}else modelo=modelo||r.marcaModelo}
+  if(marca&&modelo.toUpperCase().startsWith(marca.toUpperCase()+' '))modelo=modelo.slice(marca.length+1);
+  if(r.versao&&!modelo.toLowerCase().includes(r.versao.toLowerCase()))modelo+=' '+r.versao;
+  const anoOk=v=>v&&/\d{4}/.test(v)?v.match(/\d{4}(\s*\/\s*\d{4})?/)[0].replace(/\s/g,''):'';
+  const fab=anoOk(r.anoFab)||anoOk(r.ano);
+  let ano=anoOk(r.anoFabMod)||(fab&&anoOk(r.anoMod)&&!fab.includes('/')?fab+'/'+anoOk(r.anoMod):'')||anoOk(r.anoMod)||fab;
+  if(ano.includes('/')){const [a,b]=ano.split('/');if(a===b)ano=a}
+  return {marca:marca.trim(),modelo:modelo.trim(),ano,comb:r.comb||''};
+}
+const EXTRAS=[['Versão',/^vers[ãa]o\b/i],['Cor',/^cor\b/i],['Combustível',/^combust[íi]vel\b/i],['Câmbio',/^c[âa]mbio\b/i],
+  ['Motor',/^motor(iza[çc][ãa]o)?\b/i],['Potência',/^pot[êe]ncia\b/i],['Cilindradas',/^cilindradas?\b/i],['Portas',/^(n[ºo°.]*\s*(de\s*)?)?portas?\b/i],
+  ['Carroceria',/^carroceria\b/i],['Tipo',/^(tipo(\s*de\s*ve[íi]culo)?|esp[ée]cie)\b/i],['Categoria',/^(categoria|segmento)\b/i],
+  ['Passageiros',/^(passageiros|lota[çc][ãa]o|capacidade)\b/i],['Procedência',/^(proced[êe]ncia|nacionalidade|origem)\b/i],
+  ['Município',/^(munic[íi]pio|cidade)\b/i],['UF',/^(uf|estado)\b/i],['Chassi',/^chassi\b/i],['Situação',/^situa[çc][ãa]o\b/i],
+  ['Código FIPE',/^c[óo]d(igo|\.)?\s*fipe\b/i],['Valor FIPE',/^(valor\s*(da\s*)?(tabela\s*)?fipe|pre[çc]o\s*(m[ée]dio|fipe)|fipe)\b/i]];
+function extrasVeiculo(txt){
+  const L=(txt||'').split(/\n+/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean), r={};
+  const ehRotulo=l=>EXTRAS.some(([,re])=>re.test(l))||/^(marca|modelo|ano|placa)\b/i.test(l);
+  for(let i=0;i<L.length;i++)for(const [k,re] of EXTRAS){
+    const m=L[i].match(re); if(!m)continue;
+    let v=L[i].slice(m[0].length).replace(/^[\s:\-–|.]+/,'').trim();
+    if(!v&&L[i+1]&&!ehRotulo(L[i+1]))v=L[i+1];
+    v=v.replace(/\s+[A-Za-zÀ-ú][A-Za-zÀ-ú .]{1,25}:\s.*$/,'').trim();
+    if(v&&v.length<=60&&!r[k]&&!/^(n[ãa]o\s*informad|-+$|consultar)/i.test(v))r[k]=v;
+    break;
+  }
+  if(!r['Valor FIPE']){const m=(txt||'').match(/fipe[\s\S]{0,80}?(R\$\s*[\d.]+,\d{2})/i);if(m)r['Valor FIPE']=m[1]}
+  if(!r['Código FIPE']){const m=(txt||'').match(/\b(\d{6}-\d)\b/);if(m)r['Código FIPE']=m[1]}
+  if(r['Município']&&r['UF']&&!r['Município'].includes('/')){r['Município']+=' / '+r['UF'];delete r['UF']}
+  return EXTRAS.map(([k])=>k).filter(k=>r[k]).map(k=>k+': '+r[k]);
+}
+function verificaRetorno(){
+  if(!temAndroid)return;
+  let est=null; try{est=JSON.parse(cfg('estado')||'null')}catch(e){}
+  if(est&&est.D&&est.D.placa&&!D.placa){Object.assign(D,est.D);$('lbPlaca2').textContent=D.placa;$('inMarca').value=D.marca||'';$('inModelo').value=D.modelo||'';$('inAno').value=D.ano||'';$('inExtras').value=D.extras||'';ir('t2')}
+  cfg('estado','');
+  let t=''; try{t=Android.importado()||''}catch(e){}
+  if(!t)return; Android.importar('');
+  const v=extraiVeiculo(t), ex=extrasVeiculo(t);
+  if(v.marca||v.modelo||v.ano||ex.length){
+    if(v.marca)$('inMarca').value=v.marca;
+    if(v.modelo)$('inModelo').value=v.modelo;
+    if(v.ano)$('inAno').value=v.ano;
+    if(ex.length)$('inExtras').value=ex.join('\n');
+    st($('stFipe'),'Dados importados do site. Confira e continue.','ok'); toast('Dados do veículo importados.');
+  }else st($('stFipe'),'Não achei marca/modelo/ano nessa página. Abra de novo, espere o resultado aparecer e toque em Importar.','erro');
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)verificaRetorno()});
+function cresce(el){el.style.height='auto';el.style.height=Math.max(90,el.scrollHeight+4)+'px'}
+$('inExtras').addEventListener('input',e=>cresce(e.target));
+new MutationObserver(()=>{}).observe(document.body,{childList:true});
+setInterval(()=>{const e=$('inExtras');if(e.offsetParent&&e._v!==e.value){e._v=e.value;cresce(e)}},400);
+$('btnFipeOk').onclick=()=>{D.marca=$('inMarca').value.trim();D.modelo=$('inModelo').value.trim();D.ano=$('inAno').value.trim();D.extras=$('inExtras').value.trim();salvaOS();if(trocaPlaca){trocaPlaca=false;irHub();toast('Placa e dados do veículo atualizados.');return}preencheDados();ir('tDados')};
+
+// ---------- SERVICOS
+const NUM={'um':1,'uma':1,'dois':2,'duas':2,'tres':3,'três':3,'quatro':4,'cinco':5,'seis':6,'sete':7,'oito':8,'nove':9,'dez':10,'onze':11,'doze':12,'meia':6,'meio':6};
+function separaServicos(txt){
+  const tk=(txt||'').replace(/([,;.])/g,' , ').split(/\s+/).filter(Boolean);
+  const ehNum=w=>/^\d{1,3}$/.test(w), ehPal=w=>NUM.hasOwnProperty(w.toLowerCase());
+  const itens=[]; let cur=null;
+  for(let i=0;i<tk.length;i++){
+    const w=tk[i], prox=tk[i+1], ant=(tk[i-1]||',').toLowerCase();
+    const proxPalavra=prox&&prox!==','&&!ehNum(prox);
+    const ctx=ant===','||ant==='e'||ant==='mais'||i===0;
+    if(proxPalavra&&(ehNum(w)||(ehPal(w)&&ctx&&!/^mei[ao]$/i.test(w)))){
+      if(cur&&/^(e|mais)$/i.test(cur.d[cur.d.length-1]||''))cur.d.pop();
+      cur={q:ehNum(w)?parseInt(w,10):NUM[w.toLowerCase()],d:[]};itens.push(cur);continue;
+    }
+    if(w===','){continue}
+    if(!cur){cur={q:1,d:[]};itens.push(cur)}
+    cur.d.push(w);
+  }
+  return itens.map(x=>{let d=x.d.join(' ').replace(/^(de|da|do)\s/i,'').trim();if(/\s(e|mais)$/i.test(d))d=d.replace(/\s(e|mais)$/i,'');return {q:x.q,d}}).filter(x=>x.d);
+}
+function linhaServ(q,d){
+  const div=document.createElement('div');div.className='item';
+  div.innerHTML='<input class="q" inputmode="numeric"><input class="d"><button aria-label="Remover">✕</button>';
+  div.querySelector('.q').value=q; div.querySelector('.d').value=d;
+  div.querySelector('button').onclick=()=>div.remove();
+  $('listaServ').appendChild(div); return div;
+}
+function lerServ(){return [...document.querySelectorAll('#listaServ .item')].map(e=>({q:e.querySelector('.q').value.trim(),d:e.querySelector('.d').value.trim()})).filter(x=>x.d)}
+function falaServ(){
+  ouvir('Fale os serviços com as quantidades',t=>{
+    if(!t){toast('Não entendi. Toque no microfone e fale de novo.');return}
+    separaServicos(t).forEach(x=>linhaServ(x.q,x.d)); $('servBox').style.display='block';
+  },$('micServ'));
+}
+$('micServ').onclick=falaServ; $('servAdd').onclick=falaServ;
+$('servLimpa').onclick=()=>{if(confirm('Apagar a lista e começar de novo?'))$('listaServ').innerHTML=''};
+function servicosDigitados(txt){
+  const out=[];
+  (txt||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    l=l.replace(/^[-•*·\u2022]+\s*/,'');
+    let m=l.match(/^(\d{1,3})\s*(x|un\.?|und\.?|unid\.?|p[çc]s?\.?|-|–)?\s+(.+)$/i);
+    if(m){out.push({q:+m[1],d:m[3].trim()});return}
+    m=l.match(/^(.+?)\s*[-–x]\s*(\d{1,3})\s*(un\.?|p[çc]s?\.?)?$/i);
+    if(m){out.push({q:+m[2],d:m[1].trim()});return}
+    const w=l.split(/\s+/), q=NUM[(w[0]||'').toLowerCase()];
+    if(q&&w.length>1&&!/^mei[ao]$/i.test(w[0])){out.push({q,d:w.slice(1).join(' ')});return}
+    out.push({q:1,d:l});
+  });
+  return out;
+}
+function abreDigServ(){$('servDigBox').style.display='block';$('digQ').value='1';$('digD').value='';setTimeout(()=>{$('servDigBox').scrollIntoView({block:'center'});$('digD').focus()},250)}
+function incluiDig(){
+  const d=$('digD').value.trim(); if(!d){toast('Digite a descrição.');$('digD').focus();return}
+  let q=$('digQ').value.replace(/\D/g,'')||'1';
+  // se digitou a quantidade junto na descricao ("2 velas"), separa
+  const it=servicosDigitados(d)[0]; let desc=d; if(it&&/^\s*(\d+|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis)\s/i.test(d)&&q==='1'){q=String(it.q);desc=it.d}
+  linhaServ(q,desc); $('servBox').style.display='block';
+  $('digQ').value='1'; $('digD').value=''; $('digD').focus(); toast('Incluído: '+q+' '+desc,1500);
+}
+$('servDigitar').onclick=abreDigServ; $('servAddDig').onclick=abreDigServ;
+$('digAdd').onclick=incluiDig;
+$('digD').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();incluiDig()}});
+$('digQ').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();$('digD').focus()}});
+$('digQ').addEventListener('focus',e=>setTimeout(()=>e.target.select(),50));
+$('servDigFim').onclick=()=>{if($('digD').value.trim())incluiDig();$('servDigBox').style.display='none';if(lerServ().length)setTimeout(()=>$('servBox').scrollIntoView({block:'start'}),150)};
+$('servLinha').onclick=()=>{$('servBox').style.display='block';linhaServ(1,'').querySelector('.d').focus()};
+$('servOk').onclick=()=>{const l=lerServ();if(!l.length&&ehBalcao()){toast('Inclua pelo menos um item.');return}if(ehBalcao()&&!mecEscolhido()){toast('Escolha o mecânico responsável.');$('mecBalBox').scrollIntoView({block:'center'});return}if(ehBalcao())D.mecanico=mecEscolhido();D.serv=mesclaServ(l);salvaOS();abreMaoDeObra()};
+
+// ---------- MAO DE OBRA
+function moeda(n){return (n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function numBR(v){v=String(v||'').replace(/[^\d,.]/g,'');if(!v)return null;
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/\.\d{3}$/.test(v)||(v.match(/\./g)||[]).length>1)v=v.replace(/\./g,'');
+  const n=parseFloat(v);return isNaN(n)?null:Math.round(n*100)/100}
+const EXT={'zero':0,'um':1,'uma':1,'dois':2,'duas':2,'três':3,'tres':3,'quatro':4,'cinco':5,'seis':6,'sete':7,'oito':8,'nove':9,'dez':10,'onze':11,'doze':12,'treze':13,'catorze':14,'quatorze':14,'quinze':15,'dezesseis':16,'dezessete':17,'dezoito':18,'dezenove':19,'vinte':20,'trinta':30,'quarenta':40,'cinquenta':50,'sessenta':60,'setenta':70,'oitenta':80,'noventa':90,'cem':100,'cento':100,'duzentos':200,'trezentos':300,'quatrocentos':400,'quinhentos':500,'seiscentos':600,'setecentos':700,'oitocentos':800,'novecentos':900};
+function inteiroFalado(t){ // "1 mil e 200", "mil e quinhentos", "350", "duzentos e cinquenta"
+  t=t.trim(); if(!t)return null; let tot=0,cur=0,achou=false;
+  for(const w of t.split(/\s+/)){
+    if(w==='e')continue;
+    if(/^\d+([.,]\d+)?$/.test(w)){cur+=numBR(w);achou=true;continue}
+    if(w==='mil'){tot+=(cur||1)*1000;cur=0;achou=true;continue}
+    if(EXT[w]!==undefined){cur+=EXT[w];achou=true;continue}
+  }
+  return achou?tot+cur:null;
+}
+function valorFalado(t){
+  t=(t||'').toLowerCase().replace(/r\$\s*/g,' ').replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2').replace(/\s+/g,' ').trim();
+  let m=t.match(/(\d+,\d{1,2})/); if(m)return numBR(m[1]);
+  const p=t.split(/\breais?\b|\breal\b/);
+  if(p.length>1){const r=inteiroFalado(p[0]),c=inteiroFalado(p[1].replace(/centavos?/,''));if(r!==null)return r+(c&&c<100?c/100:0)}
+  const so=t.replace(/centavos?/,''); const n=inteiroFalado(so); return n;
+}
+function abreMaoDeObra(){
+  const box=$('listaMO'),ant={}; (D.serv||[]).forEach(s=>{if(s.v!=null)ant[s.q+'|'+s.d]=s.v}); box.innerHTML='';
+  D.serv.forEach((s,i)=>{
+    const v=s.v!=null?s.v:ant[s.q+'|'+s.d];
+    const r=document.createElement('div');r.className='mo-item';
+    r.innerHTML='<div class="desc"><b></b><span></span></div><input inputmode="decimal" placeholder="R$ 0,00"><button aria-label="Falar valor">🎤</button>';
+    r.querySelector('b').textContent=s.q; r.querySelector('span').textContent=s.d;
+    const inp=r.querySelector('input'); if(v!=null){inp.value=moeda(v);inp.classList.add('ok')}
+    inp.addEventListener('focus',()=>{const n=numBR(inp.value);inp.value=n!=null?String(n.toFixed(2)).replace('.',','):''});
+    inp.addEventListener('blur',()=>{const n=numBR(inp.value);inp.value=n!=null?moeda(n):'';inp.classList.toggle('ok',n!=null);somaMO()});
+    r.querySelector('button').onclick=()=>falaValor(i,false);
+    box.appendChild(r);
+  });
+  somaMO(); ir('t9');
+}
+function linhasMO(){return [...document.querySelectorAll('#listaMO .mo-item')]}
+function somaMO(){let t=0;linhasMO().forEach(r=>{const n=numBR(r.querySelector('input').value);if(n)t+=n});$('moTotal').textContent=moeda(t);return t}
+function falaValor(i,seguir){
+  const rs=linhasMO(), r=rs[i]; if(!r)return; rs.forEach(x=>x.classList.remove('atual')); r.classList.add('atual'); r.scrollIntoView({block:'center',behavior:'smooth'});
+  const s=D.serv[i];
+  ouvir('Mão de obra: '+s.q+' '+s.d,t=>{
+    const n=valorFalado(t), inp=r.querySelector('input');
+    if(n!=null){inp.value=moeda(n);inp.classList.add('ok');somaMO()}
+    else if(t)toast('Não entendi o valor: “'+t+'”. Fale de novo ou digite.',3500);
+    r.classList.remove('atual');
+    if(seguir&&t&&i+1<rs.length)setTimeout(()=>falaValor(i+1,true),400);
+  },r.querySelector('button'));
+}
+$('moTodos').onclick=()=>{const rs=linhasMO();let i=rs.findIndex(r=>!numBR(r.querySelector('input').value));falaValor(i<0?0:i,true)};
+$('moOk').onclick=()=>{linhasMO().forEach((r,i)=>{D.serv[i].v=numBR(r.querySelector('input').value)});D.totalMO=somaMO();salvaOS();$('inExpl').value=D.expl||'';$('inRiscos').value=D.riscos||'';ir('tExpl')};
+
+function kmFalado(t){t=(t||'').toLowerCase().replace(/\./g,'');let m=t.match(/(\d+)\s*mil\s*(e\s*)?(\d+)?/);if(m)return (+m[1])*1000+(+(m[3]||0));const d=t.replace(/\D/g,'');return d?+d:0}
+// ---------- CALENDARIO
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let calCampo=null, calAno=0, calMesN=0, calSel=null;
+function normData(v){
+  v=String(v||'').trim(); let m=v.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{2,4})$/);
+  if(!m){const d=v.replace(/\D/g,'');if(d.length===8)m=[0,d.slice(0,2),d.slice(2,4),d.slice(4)];else if(d.length===6)m=[0,d.slice(0,2),d.slice(2,4),d.slice(4)]}
+  if(!m)return v; let a=+m[3]; if(a<100)a+=2000; const dd=+m[1],mm=+m[2];
+  return (dd>=1&&dd<=31&&mm>=1&&mm<=12)?pad(dd)+'/'+pad(mm)+'/'+a:v;
+}
+function dataDe(v){v=normData(v);const m=(v||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+function abreCal(campo){
+  calCampo=campo; calSel=dataDe(campo.value); const base=calSel||new Date();
+  calAno=base.getFullYear(); calMesN=base.getMonth();
+  const lb=campo.closest('.card,section').querySelector('label[for="'+campo.id+'"]')||campo.previousElementSibling||campo.parentElement.previousElementSibling;
+  $('calTit').textContent=campo.dataset.titulo||((lb&&lb.tagName==='LABEL')?lb.textContent:'Escolha a data');
+  $('calAnos').style.display='none';$('calGrade').style.display='block';
+  desenhaCal(); $('calFundo').classList.add('on'); if(document.activeElement)document.activeElement.blur();
+}
+function fechaCal(){$('calFundo').classList.remove('on');calCampo=null}
+function desenhaCal(){
+  $('calMes').textContent=MESES[calMesN]+' '+calAno+' ▾';
+  const dias=$('calDias'); dias.innerHTML='';
+  const ini=new Date(calAno,calMesN,1), dSem=ini.getDay(), hj=new Date();
+  for(let k=0;k<42;k++){
+    const d=new Date(calAno,calMesN,1-dSem+k), b=document.createElement('button');
+    b.textContent=d.getDate();
+    if(d.getMonth()!==calMesN)b.className='fora';
+    if(d.toDateString()===hj.toDateString())b.classList.add('hoje');
+    if(calSel&&d.toDateString()===calSel.toDateString())b.classList.add('sel');
+    b.onclick=()=>escolheData(d);
+    dias.appendChild(b);
+    if(k===34&&new Date(calAno,calMesN,1-dSem+35).getMonth()!==calMesN)break;
+  }
+}
+function escolheData(d){if(calCampo){calCampo.value=pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();calCampo.dispatchEvent(new Event('change'))}fechaCal()}
+$('calAnt').onclick=()=>{if(--calMesN<0){calMesN=11;calAno--}desenhaCal()};
+$('calProx').onclick=()=>{if(++calMesN>11){calMesN=0;calAno++}desenhaCal()};
+$('calMes').onclick=()=>{
+  const a=$('calAnos'); if(a.style.display==='grid'){a.style.display='none';$('calGrade').style.display='block';return}
+  a.innerHTML=''; const fim=new Date().getFullYear()+3;
+  for(let y=fim;y>=fim-25;y--){const b=document.createElement('button');b.textContent=y;if(y===calAno)b.className='sel';b.onclick=()=>{calAno=y;a.style.display='none';$('calGrade').style.display='block';desenhaCal()};a.appendChild(b)}
+  a.style.display='grid';$('calGrade').style.display='none';
+};
+$('calHoje').onclick=()=>escolheData(new Date());
+$('calLimpar').onclick=()=>{if(calCampo)calCampo.value='';fechaCal()};
+$('calFechar').onclick=fechaCal;
+$('calFundo').onclick=e=>{if(e.target.id==='calFundo')fechaCal()};
+document.querySelectorAll('input.data').forEach(i=>{i.addEventListener('change',()=>{i.value=normData(i.value)});i.addEventListener('click',()=>abreCal(i));i.addEventListener('focus',()=>abreCal(i))});
+
+// ================== VERSAO 2: FLUXO DA OS ENTRE BALCAO E MECANICO ==================
+function abrirUrl(u){if(temAndroid)Android.abrir(u);else window.open(u,'_blank')}
+function numZap(n){n=String(n||'').replace(/\D/g,'').replace(/^0+/,'');if(n&&n.length<=11)n='55'+n;return n}
+function enviaZap(txt,num){abrirUrl('https://wa.me/'+(numZap(num)||'')+'?text='+encodeURIComponent(txt))}
+function copia(t){const e=document.createElement('textarea');e.value=t;document.body.appendChild(e);e.select();try{document.execCommand('copy');toast('Copiado.')}catch(x){toast('Selecione e copie.')}e.remove()}
+function loja(){return cfg('loja')||'Oficina'}
+function mecs(){try{return JSON.parse(cfg('mecs')||'[]')}catch(e){return []}}
+function TITULO_ORC(){return 'Orçamento '+loja()} function AGRAD_ORC(){return 'Agradecemos a parceria! Equipe '+loja()+'.'} function AGRAD_CLI(){return 'Obrigado pela confiança! Qualquer dúvida estamos à disposição. '+loja()+'.'}
+
+// ---------- campos do veiculo nas mensagens
+const CAMPOS=[['Versão','Versão'],['Cor','Cor'],['Combustível','Combustível'],['Câmbio','Câmbio'],['Motor','Motor'],['Potência','Potência'],['Cilindradas','Cilindradas'],
+  ['Portas','Portas'],['Passageiros','Passageiros'],['Procedência','Procedência'],['Município','Município / UF'],['Chassi','Chassi'],['Placa antiga','Placa antiga'],
+  ['Código FIPE','Código FIPE'],['Valor FIPE','Valor FIPE'],['Valor venal','Valor venal'],['IPVA','IPVA do ano'],['Carroceria','Carroceria'],['Tipo','Tipo'],['Categoria','Categoria'],['Situação','Situação']];
+function camposCfg(){try{return JSON.parse(cfg('campos')||'{}')}catch(e){return {}}}
+function campoOn(k){return camposCfg()[k]!==false}
+function extraOn(l){const i=l.indexOf(':');if(i<0)return true;let k=l.slice(0,i).trim();if(k==='UF')k='Município';return CAMPOS.some(c=>c[0]===k)?campoOn(k):true}
+function negrito(l){const i=l.indexOf(':');return i>0?'*'+l.slice(0,i).trim()+':* '+l.slice(i+1).trim():l}
+function veicTxt(){return [[D.marca,D.modelo].filter(Boolean).join(' '),D.ano].filter(Boolean).join(' – ')}
+function extrasMsg(){return (D.extras||'').split('\n').filter(x=>x.trim()&&extraOn(x)).map(negrito)}
+
+// ---------- escolhas (chips)
+function chipsVal(campo){const b=document.querySelector('.chips[data-campo="'+campo+'"] button.on');return b?b.textContent:''}
+function chipsSet(campo,v){document.querySelectorAll('.chips[data-campo="'+campo+'"] button').forEach(b=>b.classList.toggle('on',!!v&&b.textContent===v))}
+document.querySelectorAll('.chips[data-campo]').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');
+  g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');
+  if(g.dataset.campo==='bvPapel')ajustaBv();
+  if(g.dataset.campo==='alarme')$('inAlarmeQual').style.display=chipsVal('alarme')==='Sim'?'block':'none';
+}));
+// microfones dos campos de texto
+document.querySelectorAll('.mic-p').forEach(b=>b.addEventListener('click',()=>{
+  const alvo=$(b.dataset.alvo);
+  ouvir(b.dataset.prompt||'Fale',t=>{if(!t){toast('Não entendi. Fale de novo.');return}
+    t=t.charAt(0).toUpperCase()+t.slice(1);alvo.value=alvo.value.trim()?alvo.value.replace(/[.\s]*$/,'. ')+t:t;
+    alvo.dispatchEvent(new Event('input'))},b);
+}));
+function cresceTA(el){el.style.height='auto';el.style.height=Math.max(80,el.scrollHeight+4)+'px'}
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>cresceTA(t)));
+
+// ---------- INICIO
+let filtroOS='abertas';
+document.querySelectorAll('.filtro button').forEach(b=>b.onclick=()=>{filtroOS=b.dataset.f;document.querySelectorAll('.filtro button').forEach(x=>x.classList.toggle('on',x===b));desenhaLista()});
+$('iniBusca').oninput=desenhaLista;
+$('iniPapel').onclick=()=>$('btnCfg').click();
+function desenhaInicio(){
+  const n=cfg('nome'); $('iniOla').textContent=n?'Olá, '+n+'!':'Olá!'; $('iniPapel').textContent=papel()+' ⚙';
+  const bx=$('iniBotoes'); bx.innerHTML='';
+  const bt=(txt,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=fn;bx.appendChild(b)};
+  if(ehBalcao()){
+    bt('＋ Novo orçamento (pré-atendimento)','pri',iniciaNova);
+    bt('📊 Relatório do mês','lin',abreRel);
+    if(!soEu())bt('📋 Colar diagnóstico do mecânico','sec',()=>abreReceber());
+  }else{
+    bt('📋 Colar orçamento recebido do balcão','pri',()=>abreReceber());
+    bt('＋ Novo orçamento','lar',iniciaNova);
+  }
+  $('iniListaTit').textContent=ehBalcao()?'Orçamentos':'Meus atendimentos';
+  document.querySelector('.filtro').style.display=ehBalcao()?'':'none';
+  avisoCfg(); desenhaLista(); desenhaRetornos();
+}
+function desenhaLista(){
+  const q=($('iniBusca').value||'').toUpperCase().trim(), box=$('listaOS'); box.innerHTML='';
+  let l=listaOS().sort((a,b)=>(b.atualizada||b.criada)-(a.atualizada||a.criada));
+  if((filtroOS==='abertas'&&!q)||!ehBalcao())l=l.filter(o=>!o.regOk);
+  const sa=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(), qa=sa(q), qp=qa.replace(/[^A-Z0-9]/g,'');
+  const qd=q.replace(/\D/g,'');
+  if(q)l=l.filter(o=>(qp&&(o.placa||'').includes(qp))||sa(o.cliente).includes(qa)||sa(o.modelo).includes(qa)||sa(o.marca).includes(qa)||(qd.length>=4&&String(o.tel||'').replace(/\D/g,'').includes(qd))||(qp.length>=3&&sa(o.id).replace(/[^A-Z0-9]/g,'').includes(qp))||(qd.length>=2&&String(o.numSistema||'').replace(/\D/g,'')===qd));
+  if(!l.length){box.innerHTML='<div class="vazio">'+(q?'Nada encontrado.':'Nenhum orçamento '+(filtroOS==='abertas'?'aberto':'')+'.')+'</div>';
+    if(!q&&ehBalcao()&&!listaOS().length){const b=document.createElement('button');b.className='btn sec';b.textContent='👀 Ver um orçamento de exemplo';b.onclick=criaDemo;box.appendChild(b)}return}
+  l.forEach(o=>{const s=statusOS(o),b=document.createElement('button');b.className='os-it';
+    b.innerHTML='<span class="pl"></span><span class="tx"><b></b><span></span><br><i class="st-chip '+s.c+'"></i></span>';
+    b.querySelector('.pl').textContent=o.placa||'—';
+    b.querySelector('b').textContent=[o.marca,o.modelo].filter(Boolean).join(' ')||'Veículo';
+    b.querySelector('.tx>span').textContent=(o.cliente||'(sem nome)')+' · '+(o.dataEnt||'');
+    b.querySelector('.st-chip').textContent=(o.demo?'EXEMPLO · ':'')+s.t;
+    b.onclick=()=>{abreOS(o.id);irHub()};box.appendChild(b)});
+}
+function avisoCfg(){
+  let a='';
+  if(ehBalcao()&&!soEu()&&!mecs().length)a='Nenhum mecânico cadastrado. <a href="#" onclick="abreMecs();return false">Cadastrar agora</a>';
+  else if(!ehBalcao()&&!cfg('zapBal'))a='Cadastre o WhatsApp do balcão na ⚙.';
+  if(!a&&ehBalcao()&&listaOS().filter(o=>!o.demo).length>=5&&(!cfg('ultimoBackup')||Date.now()-cfg('ultimoBackup')>30*864e5))a='💾 Faz tempo sem cópia de segurança. <a href="#" onclick="fazBackup();return false">Fazer agora</a>';
+  $('avisoCfg').innerHTML=a?'<span style="color:var(--erro)">'+a+'</span>':'';
+}
+function iniciaNova(){novaOS();limpaCamposV2();ir('t1')}
+function limpaCamposV2(){
+  ['inPlaca','inMarca','inModelo','inAno','inExtras','inCliente','inTel','inDemandas','inHist','inObsImp','inKmAtual','inPertences','inExpl','inRiscos'].forEach(i=>{const e=$(i);if(e)e.value=''});
+  $('listaServ').innerHTML='';['placaRes','servBox','placaCamBox','servDigBox'].forEach(i=>$(i).style.display='none');$('placaBtnBox').style.display='block';
+  document.querySelectorAll('.chips[data-campo] button').forEach(b=>b.classList.remove('on'));
+  $('avFotos').innerHTML=''; mostraFipe&&mostraFipe([]); st($('stFipe'),'');
+}
+
+// ---------- PRE-ATENDIMENTO: dados iniciais e checklist
+function preencheDados(){
+  aplicaPapel();
+  $('inDataEnt').value=D.dataEnt||hoje(); $('inHoraEnt').value=D.horaEnt||agoraHora();
+  $('inCliente').value=D.cliente||''; $('inTel').value=D.tel||''; chipsSet('primeira',D.primeira);
+  $('inDemandas').value=D.demandas||''; $('inHist').value=D.obsHist||''; $('inObsImp').value=D.obsImp||'';
+  setTimeout(()=>document.querySelectorAll('#tDados textarea').forEach(cresceTA),50);
+}
+$('btnSemNome').onclick=()=>{$('inCliente').value='';toast('Vai como (sem nome).')};
+$('dadosOk').onclick=()=>{
+  D.dataEnt=normData($('inDataEnt').value)||hoje(); D.horaEnt=$('inHoraEnt').value; D.cliente=$('inCliente').value.trim(); D.tel=$('inTel').value.trim();
+  D.primeira=chipsVal('primeira'); D.demandas=$('inDemandas').value.trim(); D.obsHist=$('inHist').value.trim(); D.obsImp=$('inObsImp').value.trim();
+  {const dg=D.tel.replace(/\D/g,'').replace(/^0+/,'');if(dg&&dg.length<10){toast('Confira o telefone do cliente: coloque o DDD (ex.: 11 91234-5678).',3500);$('inTel').focus();return}}
+  if(!D.demandas&&ehBalcao()){toast(ehBalcao()?'Informe as demandas do cliente.':'Informe a reclamação / demanda do cliente.');$('inDemandas').focus();return}
+  salvaOS();
+  if(!ehBalcao()){abreItens();return}
+  preencheCheck(); ir('tCheck');
+};
+const CK=['alarme','direcao','cambio','freio','ar','rodas','calotas','capas','segredo','aro','nivel'];
+function preencheCheck(){
+  D.ck=D.ck||{};
+  const ex=D.extras||'';
+  if(!D.ck.cambio){const m=ex.match(/Câmbio:\s*(\S+)/i);if(m)D.ck.cambio=/aut/i.test(m[1])?'Automático':'Manual'}
+  CK.forEach(k=>chipsSet(k,D.ck[k])); $('inAlarmeQual').value=D.ck.alarmeQual||''; $('inAlarmeQual').style.display=D.ck.alarme==='Sim'?'block':'none'; $('inKmAtual').value=D.km||''; $('inPertences').value=D.pertences||'';
+  desenhaFotos('avFotos',true);
+}
+$('micKm').onclick=()=>ouvir('Fale a quilometragem do painel',t=>{const n=kmFalado(t);if(n)$('inKmAtual').value=fmtKm(n);else toast('Não entendi o número.')},$('micKm'));
+$('inKmAtual').addEventListener('blur',e=>{e.target.value=fmtKm(e.target.value)});
+function leCheck(){D.ck=D.ck||{};CK.forEach(k=>D.ck[k]=chipsVal(k));D.ck.alarmeQual=D.ck.alarme==='Sim'?$('inAlarmeQual').value.trim():'';D.km=fmtKm($('inKmAtual').value);D.pertences=$('inPertences').value.trim()}
+$('checkOk').onclick=()=>{
+  leCheck(); const falta=CK.filter(k=>!D.ck[k]);
+  if(!D.km&&!confirm('Continuar sem o km do painel? Use quando o painel estiver apagado ou o carro chegou guinchado.')){$('inKmAtual').focus();return}
+  D.semKm=!D.km;
+  if(falta.length&&!confirm('Faltam '+falta.length+' itens do checklist. Concluir mesmo assim?'))return;
+  D.preOk=true; salvaOS(); toast('Pré-atendimento concluído.'); irHub();
+};
+
+// ---------- fotos de avarias (ficam só neste aparelho)
+let streamAv=false;
+$('avAbrir').onclick=async()=>{$('avCamBox').style.display='block';$('avAbrir').style.display='none';if(!await abrirCamera($('vidAv'))){$('avCamBox').style.display='none';$('avAbrir').style.display='block'}};
+$('avCancela').onclick=()=>{pararCamera();$('avCamBox').style.display='none';$('avAbrir').style.display='block'};
+$('avCap').onclick=()=>{
+  const v=$('vidAv'),c=document.createElement('canvas'),k=Math.min(1,1000/Math.max(v.videoWidth,v.videoHeight));
+  c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  const url=c.toDataURL('image/jpeg',0.6), key='hegu_diag_foto_'+D.id+'_'+Date.now();
+  try{localStorage.setItem(key,url)}catch(e){toast('Sem espaço para mais fotos. Exclua orçamentos antigos.',4000);return}
+  D.fotos=(D.fotos||[]).concat(key); salvaOS(); desenhaFotos('avFotos',true); toast('Foto salva ('+D.fotos.length+').');
+};
+$('avNenhuma').onclick=()=>{D.semAvarias=true;salvaOS();toast('Registrado: sem avarias.')};
+function desenhaFotos(box,apagavel){
+  const el=$(box); el.innerHTML='';
+  (D.fotos||[]).forEach(k=>{let u='';try{u=localStorage.getItem(k)}catch(e){}if(!u)return;
+    const d=document.createElement('div');d.className='ft';d.innerHTML='<img alt="">'+(apagavel?'<button aria-label="Apagar">✕</button>':'');
+    d.querySelector('img').src=u;
+    if(apagavel)d.querySelector('button').onclick=()=>{if(!confirm('Apagar esta foto?'))return;try{localStorage.removeItem(k)}catch(e){}D.fotos=D.fotos.filter(x=>x!==k);salvaOS();desenhaFotos(box,true)};
+    el.appendChild(d)});
+}
+
+// ---------- HUB DA OS
+function desenhaHub(){
+  $('osPlaca').textContent=D.placa||'—'; $('osVeic').textContent=veicTxt()||'Veículo';
+  $('osCli').textContent=(D.cliente||'(sem nome)')+(D.tel?' · '+D.tel:''); $('osEnt').textContent=(D.demo?'EXEMPLO · ':'')+'Orçamento '+D.id+' · entrada '+(D.dataEnt||'')+' '+(D.horaEnt||'');
+  const box=$('osFluxo'); box.innerHTML=''; const s=statusOS(D);
+  const B=ehBalcao(); $('osFluxoTit').textContent=B?'Fluxo do orçamento':'Seu trabalho neste carro';
+  $('osResumoBox').parentElement.style.display=B?'':'none';
+  (B?ETAPAS:ETAPAS_MEC).forEach((e,i)=>{
+    const ok=!!D[e.k], vez=!ok&&(i===0||D[ETAPAS[i-1].k]);
+    const d=document.createElement('div');d.className='fluxo-it'+(ok?' ok':vez?' vez':'');
+    d.innerHTML='<div class="bola">'+(ok?'✔':i+1)+'</div><div class="cont"><div class="quem"></div><div class="oque"></div><div class="det"></div><div class="acoes"></div></div>';
+    d.querySelector('.quem').textContent=B?e.quem:'';d.querySelector('.quem').style.display=B?'':'none'; d.querySelector('.oque').textContent=e.oque; d.querySelector('.det').textContent=detalheEtapa(i);
+    const ac=d.querySelector('.acoes'), bt=(t,fn,pri)=>{const b=document.createElement('button');b.textContent=t;if(pri)b.className='pri';b.onclick=fn;ac.appendChild(b)};
+    acoesEtapa(i,ok,vez,bt); box.appendChild(d);
+  });
+  $('osResumo').innerHTML=fmtWA(resumoZap(ehBalcao()?'registro':''));
+  const mb=$('osMecEnv'); mb.style.display=(!B&&D.diagOk)?'block':'none';
+  mb.textContent=!D.enviadoBal?'📤 Enviar ao balcão':(alteradoAposEnvio(D)?'↻ Reenviar ao balcão (alterado)':'↻ Enviar de novo ao balcão');
+  desenhaFotos('osFotos',false); $('osFotosBox').style.display=(D.fotos||[]).length?'block':'none'; desenhaHist();
+}
+function detalheEtapa(i){
+  if(!ehBalcao()&&i===0)return [D.km?'Km '+D.km:'',D.demandas?'Reclamação: '+D.demandas.slice(0,60):''].filter(Boolean).join(' · ')||'Placa, veículo e reclamação';
+  if(i===0)return D.preOk?('Atendente: '+(D.atendente||'-')+(D.enviadaMec&&D.mecanicoDest?' · enviado a '+D.mecanicoDest:'')):(D.origem==='Mecânico'?'Iniciado pelo mecânico '+(D.mecanico||'')+' – falta checklist e dados do cliente':'Placa, dados iniciais e checklist');
+  if(i===1)return D.diagOk?((D.serv||[]).length+' itens · M.O. '+moeda(totMO())+(D.mecanico?' · '+D.mecanico+(D.diagNoBalcao?' (lançado no balcão)':''):'')):(D.enviadaMec?'Aguardando o mecânico':'');
+  if(i===2)return D.pecasOk?('Peças '+moeda(totPecas())+' · total '+moeda(totMO()+totPecas())):'';
+  if(i===3)return D.aprovOk?('Aprovado '+moeda(totFinal())):[D.resumoBal?'Resumo registrado no balcão':'',D.enviadoCli?'Orçamento enviado ao cliente':''].filter(Boolean).join(' · ');
+  if(i===4)return D.regOk?('Nº no sistema: '+(D.numSistema||'-')):'';
+}
+function acoesEtapa(i,ok,vez,bt){
+  const B=ehBalcao();
+  if(i===0){
+    if(B)bt(ok?'✎ Editar':(D.origem==='Mecânico'?'📝 Completar pré-atendimento':'Continuar'),()=>{limpaCamposV2();carregaTelaVeic();ir('t2')},!ok);
+    else if(D.origem!=='Balcão')bt('✎ Editar dados',()=>{limpaCamposV2();carregaTelaVeic();ir('t2')});
+    if(ok&&B&&!soEu()&&!D.diagOk)bt(D.enviadaMec?'↻ Reenviar ao mecânico':'📤 Enviar ao mecânico',escolheMec,!D.enviadaMec);
+  }
+  if(i===1){
+    if(B&&soEu())bt(ok?'✎ Editar diagnóstico':'🔧 Fazer diagnóstico',abreItens,!ok&&!!D.preOk);
+    else if(B){if(!ok){bt('📋 Colar do mecânico',()=>abreReceber(true),D.enviadaMec);bt('⌨ Digitar diagnóstico',abreItens)}else bt('✎ Ajustar itens',abreItens)}
+    else{bt(ok?'✎ Editar diagnóstico':'🔧 Fazer diagnóstico',abreItens,!ok);}
+  }
+  if(!B)return;
+  if(i===2&&D.diagOk)bt(ok?'✎ Peças':'💲 Orçar peças',abrePecas,!ok);
+  if(i===3&&D.pecasOk){bt('📤 Enviar ao cliente',abreCli,!D.enviadoCli);bt(ok?'✎ Aprovação':'✅ Aprovação',abreAprov,D.enviadoCli&&!ok);if(ok)bt(D.avisoPronto?'↻ Avisar de novo: carro pronto':'🚗 Avisar: carro pronto',avisaPronto)}
+  if(i===4&&D.aprovOk)bt(ok?'✎ Registro':'🗂 Registrar',abreReg,!ok);
+}
+$('osExcluir').onclick=()=>{if(!confirm('Excluir o orçamento '+D.id+' ('+(D.placa||'')+')? Não dá para desfazer.'))return;excluiOS(D.id);zeraD();pilha=[];ir('tIni',true)};
+function carregaTelaVeic(){$('lbPlaca2').textContent=D.placa||'';$('inMarca').value=D.marca||'';$('inModelo').value=D.modelo||'';$('inAno').value=D.ano||'';$('inExtras').value=D.extras||'';st($('stFipe'),'')}
+
+// ---------- DIAGNOSTICO (mecanico)
+function caixaMecBalcao(){
+  let bx=$('mecBalBox');
+  if(!bx){bx=document.createElement('div');bx.id='mecBalBox';bx.className='card';
+    bx.innerHTML='<label style="margin-top:0">🔧 Mecânico responsável pelo diagnóstico</label><div class="chips" id="mecBalChips"></div><input id="mecBalOutro" placeholder="Outro mecânico (digite o nome)" autocapitalize="words" style="margin-top:8px">';
+    const t4=$('t4'), ref=t4.querySelector('.sub')||t4.querySelector('h2'); ref.after(bx);
+    bx.querySelector('#mecBalChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');bx.querySelectorAll('#mecBalChips button').forEach(x=>x.classList.remove('on'));if(on){b.classList.add('on');$('mecBalOutro').value=''}});
+    $('mecBalOutro').addEventListener('input',()=>{if($('mecBalOutro').value.trim())bx.querySelectorAll('#mecBalChips button').forEach(x=>x.classList.remove('on'))});}
+  bx.style.display=ehBalcao()&&!soEu()?'block':'none'; if(!ehBalcao()||soEu())return;
+  const atual=(D.mecanico||'').replace(/\s*\(digitado no balcão\)$/i,'').replace(/^digitado no balcão$/i,'')||D.mecanicoDest||'';
+  const ch=$('mecBalChips'); ch.innerHTML=''; let achou=false;
+  mecs().forEach(m=>{const b=document.createElement('button');b.textContent=m.nome;if(m.nome===atual){b.className='on';achou=true}ch.appendChild(b)});
+  $('mecBalOutro').value=achou?'':atual;
+}
+function mecEscolhido(){if(soEu())return cfg('nome')||loja();const b=document.querySelector('#mecBalChips button.on');return b?b.textContent:($('mecBalOutro')?$('mecBalOutro').value.trim():'')}
+function abreItens(){
+  caixaMecBalcao();
+  $('listaServ').innerHTML='';(D.serv||[]).forEach(s=>linhaServ(s.q,s.d));
+  $('servBox').style.display='block';$('servDigBox').style.display='none';ir('t4');
+}
+function mesclaServ(nova){ // mantem valores ja lancados (M.O., peca, aprovacao) dos itens iguais
+  const ant={};(D.serv||[]).forEach(s=>{ant[(s.q+'|'+s.d).toLowerCase()]=s});
+  return nova.map(s=>Object.assign({},ant[(s.q+'|'+s.d).toLowerCase()]||{},{q:s.q,d:s.d},s.v!==undefined?{v:s.v}:{}));
+}
+$('explOk').onclick=()=>{D.expl=$('inExpl').value.trim();D.riscos=$('inRiscos').value.trim();D.diagOk=true;
+  if(!ehBalcao()){D.mecanico=cfg('nome');salvaOS();toast('Diagnóstico concluído.');irHub();return}
+  D.mecanico=mecEscolhido()||D.mecanico||D.mecanicoDest||''; D.diagNoBalcao=true;
+  salvaOS();pilha=['tIni','tOS'];abrePecas();toast('Diagnóstico salvo. Mensagem para a autopeças pronta.',3500)};
+
+// ---------- totais
+function totMO(){return (D.serv||[]).reduce((t,s)=>t+(s.v||0),0)}
+function totPecas(){return (D.serv||[]).reduce((t,s)=>t+(s.p||0),0)}
+function totItem(s){return (s.v||0)+(s.p||0)}
+function temP(s){return !!s.p}
+function temM(s){return !!s.v||!s.p}
+function normAp(s){const leg=s.ap===undefined?null:s.ap;if(s.apP===undefined)s.apP=leg;if(s.apM===undefined)s.apM=leg}
+function apP(s){normAp(s);return s.apP}
+function apM(s){normAp(s);return s.apM}
+function sincAp(s){const p=temP(s)?apP(s):undefined,m=temM(s)?apM(s):undefined,vs=[p,m].filter(x=>x!==undefined);
+  s.ap=vs.some(x=>x===true)?true:(vs.length&&vs.every(x=>x===false))?false:null}
+function aprP(s){return temP(s)&&apP(s)===true?(s.p||0):0}
+function aprM(s){return temM(s)&&apM(s)===true?(s.v||0):0}
+function recP(s){return temP(s)&&apP(s)===false?(s.p||0):0}
+function recM(s){return temM(s)&&apM(s)===false?(s.v||0):0}
+function totAprov(){return (D.serv||[]).reduce((t,s)=>t+aprP(s)+aprM(s),0)}
+function totFinal(){return Math.max(0,totAprov()-(D.desconto||0))}
+
+// ---------- ORCAMENTO DAS PECAS
+function lucroPadrao(){const n=numBR(cfg('lucro'));return n==null?null:n}
+function calcVenda(s){if(s.c==null)return;const l=s.l!=null?s.l:0;s.p=Math.round(s.c*(1+l/100)*100)/100}
+function pctTxt(n){return n==null?'':String(n).replace('.',',')}
+function abrePecas(){
+  const box=$('listaPC');box.innerHTML=''; const lp=lucroPadrao(); $('pcLucro').value=pctTxt(lp);
+  (D.serv||[]).forEach((s,i)=>{
+    if(s.c==null&&s.p!=null&&s.l==null){s.c=s.p;s.l=0} // versao antiga: preco direto
+    if(s.l==null&&lp!=null)s.l=lp; calcVenda(s);
+    const r=document.createElement('div');r.className='pc2';
+    r.innerHTML='<div class="ed"><input class="eq" inputmode="numeric" aria-label="Quantidade"><input class="edd" aria-label="Descrição"></div><small class="mo"></small><div class="lin2"><div class="cx"><label>Custo</label><input class="c" inputmode="decimal" placeholder="R$ 0,00"></div><div class="px"><label>% lucro</label><input class="l" inputmode="decimal" placeholder="%"></div><div class="vx"><label>Venda</label><input class="vd" inputmode="decimal" placeholder="R$ 0,00"></div><button class="mic" aria-label="Falar custo">🎤</button></div>';
+    const eq=r.querySelector('.eq'),edd=r.querySelector('.edd');eq.value=s.q;edd.value=s.d;r.querySelector('.mo').textContent='M.O. '+(s.v?moeda(s.v):'—');
+    eq.addEventListener('input',()=>{s.q=eq.value.replace(/\D/g,'')||'1';$('pcMsg').innerHTML=fmtWA(msgFornecedor())});
+    edd.addEventListener('input',()=>{s.d=edd.value.trim();$('pcMsg').innerHTML=fmtWA(msgFornecedor())});
+    [eq,edd].forEach(x=>x.addEventListener('blur',()=>{if(!s.d){toast('A descrição não pode ficar vazia.');edd.focus();return}eq.value=s.q;salvaOS()}));
+    const ic=r.querySelector('.c'),il=r.querySelector('.l'),vd=r.querySelector('.vd');
+    const pinta=()=>{ic.value=s.c!=null?moeda(s.c):'';ic.classList.toggle('ok',s.c!=null);il.value=pctTxt(s.l);if(document.activeElement!==vd){vd.value=s.p!=null?moeda(s.p):''};vd.classList.toggle('ok',s.p!=null);somaPC()};
+    vd.addEventListener('focus',()=>{vd.value=s.p!=null?String(s.p.toFixed(2)).replace('.',','):''});
+    vd.addEventListener('blur',()=>{const n=numBR(vd.value);s.p=n;
+      if(n!=null&&s.c)s.l=Math.round((n/s.c-1)*10000)/100; else if(n==null&&s.c!=null)calcVenda(s);
+      vd.value=s.p!=null?moeda(s.p):'';pinta()});
+    ic.addEventListener('focus',()=>{ic.value=s.c!=null?String(s.c.toFixed(2)).replace('.',','):''});
+    ic.addEventListener('blur',()=>{s.c=numBR(ic.value);if(s.c==null)s.p=null;else calcVenda(s);pinta()});
+    il.addEventListener('input',()=>{s.l=numBR(il.value);calcVenda(s);vd.value=s.p!=null?moeda(s.p):'';somaPC()});
+    il.addEventListener('blur',pinta);
+    const mic=r.querySelector('.mic');mic.onclick=()=>ouvir('Custo da peça: '+s.q+' '+s.d,t=>{const n=valorFalado(t);if(n!=null){s.c=n;calcVenda(s);pinta()}else if(t)toast('Não entendi: “'+t+'”')},mic);
+    cotacoes(s,r,pinta); pinta(); box.appendChild(r)});
+  somaPC(); $('pcMsg').innerHTML=fmtWA(msgFornecedor()); ir('tPecas');
+}
+$('pcCopiar').onclick=()=>copia(msgFornecedor());
+$('pcAplica').onclick=()=>{const n=numBR($('pcLucro').value);if(n==null){toast('Informe o % de lucro.');return}(D.serv||[]).forEach(s=>{s.l=n;calcVenda(s)});cfg('lucro',String(n));abrePecas();toast('Lucro de '+pctTxt(n)+'% aplicado.')};
+function totCusto(){return (D.serv||[]).reduce((t,s)=>t+(s.c||0),0)}
+function somaPC(){$('pcTotC').textContent=moeda(totCusto());$('pcTotL').textContent=moeda(totPecas()-totCusto());$('pcTotP').textContent=moeda(totPecas());$('pcTotM').textContent=moeda(totMO());$('pcTot').textContent=moeda(totPecas()+totMO())}
+function msgFornecedor(){
+  let o='*'+(cfg('tituloOrc')||TITULO_ORC())+'*\n\n';
+  o+='*Modelo completo:* '+(D.modelo||'-')+'\n*Montadora:* '+(D.marca||'-')+'\n*Ano:* '+(D.ano||'-')+'\n';
+  const ex=(D.extras||'').split('\n');['Versão','Combustível','Câmbio'].forEach(k=>{const l=ex.find(x=>x.startsWith(k+':'));if(l)o+=negrito(l)+'\n'});
+  o+='\n*Peças / serviços:*\n'+(D.serv||[]).map(s=>s.q+' '+s.d).join('\n');
+  const ag=cfg('agradOrc')||AGRAD_ORC(); if(ag)o+='\n\n'+ag; return o;
+}
+$('pcForn').onclick=()=>{const fs=forns();if(fs.length<2){enviaZap(msgFornecedor(),cfg('zapForn'));D.enviadoForn=true;salvaOS();return}
+  abreFolha('Pedir preço para qual autopeças? (toque em uma de cada vez)',fs.map(f=>({t:f.nome+((D.cotEnv||{})[f.nome]?' ✔':''),s:f.zap||'escolher o contato',fn:()=>{enviaZap(msgFornecedor(),f.zap);D.enviadoForn=true;(D.cotEnv=D.cotEnv||{})[f.nome]=Date.now();salvaOS();toast('Pedido enviado para '+f.nome+'.')}})))};
+$('pcOk').onclick=()=>{if(!okSemValor('Salvar assim mesmo?'))return;D.pecasOk=true;salvaOS();toast('Orçamento salvo.');abreCli()};
+
+// ---------- ENVIO AO CLIENTE
+function blocoItem(s,marcas){
+  const mk=v=>!marcas?'':v===true?' ✅':v===false?' ❌':'';
+  const L=['▪️ *'+s.q+' '+s.d+'*'];
+  if(temP(s))L.push('     Peça: '+moeda(s.p)+mk(apP(s)));
+  if(temM(s))L.push('     Serviço: '+moeda(s.v||0)+mk(apM(s)));
+  L.push('     *Total: '+moeda(totItem(s))+'*');
+  return L.join('\n');
+}
+function linhaItem(s){return blocoItem(s,false)}
+function msgCliente(){
+  let m='*'+loja().toUpperCase()+' – ORÇAMENTO*\n*Nº:* '+D.id+'\n\n';
+  m+='*Cliente:* '+(D.cliente||'(sem nome)')+'\n*Placa:* '+D.placa+'\n';
+  if(veicTxt())m+='*Veículo:* '+veicTxt()+'\n'; if(D.km||D.semKm)m+='*Km:* '+kmTxt()+'\n';
+  const SP='\n\n━━━━━━━━━━━━━━━\n';
+  m+='\n━━━━━━━━━━━━━━━\n🔧 *PEÇAS*\n'+(D.serv||[]).map(linhaItem).join('\n\n');
+  m+='\n\n*Total peças:* '+moeda(totPecas())+'\n*Total mão de obra:* '+moeda(totMO())+'\n💰 *TOTAL GERAL: '+moeda(totPecas()+totMO())+'*';
+  m+=SP+'🗣️ *DEMANDAS DO CLIENTE*\n'+(D.demandas||'-');
+  m+=SP+'💬 *EXPLICAÇÕES DO MECÂNICO*\n'+(D.expl||'-');
+  if(D.riscos)m+=SP+'⚠️ *PERIGOS / RISCOS*\n'+D.riscos;
+  const ag=cfg('agradCli')||AGRAD_CLI(); if(ag)m+='\n\n'+ag; return m;
+}
+function abreCli(){
+  const t=D.msgCli&&D.msgCliEditada?D.msgCli:msgCliente(); D.msgCli=t;
+  $('cliMsg').innerHTML=fmtWA(t);$('cliEdit').value=t;$('cliEdit').style.display='none';
+  $('cliDestino').textContent=D.tel?'Para '+(D.cliente||'o cliente')+' · '+D.tel:'Sem telefone do cliente: o WhatsApp vai pedir o contato.';
+  ir('tCli');
+}
+$('cliEditar').onclick=()=>{const e=$('cliEdit');if(e.style.display==='none'){e.style.display='block';cresceTA(e);e.focus()}else{e.style.display='none'}};
+$('cliEdit').oninput=e=>{D.msgCli=e.target.value;D.msgCliEditada=true;$('cliMsg').innerHTML=fmtWA(e.target.value)};
+$('cliCopiar').onclick=()=>copia(D.msgCli);
+$('cliZap').onclick=()=>{if(!okSemValor('Enviar assim mesmo?'))return;enviaZap(D.msgCli,D.tel);D.enviadoCli=true;salvaOS()};
+$('cliOk').onclick=()=>{salvaOS();abreAprov()};
+
+// ---------- APROVACAO
+function abreAprov(){
+  const box=$('listaAP');box.innerHTML='';
+  chipsSet('descTipo',D.descTipo==='%'?'%':'R$'); $('apDesc').value=D.descTipo==='%'?(D.descPct?pctTxt(D.descPct):''):(D.desconto?moeda(D.desconto):''); chipsSet('pagamento',D.pagamento); $('apPrev').value=D.prevData||''; $('apPrevHora').value=D.prevHora||''; $('apObs').value=D.negObs||'';
+  (D.serv||[]).forEach(s=>{
+    const r=document.createElement('div');r.className='ap2';
+    r.innerHTML='<div class="tit"></div><div class="lns"></div><div class="tot-it"></div>';
+    r.querySelector('.tit').textContent=s.q+' '+s.d;
+    const lns=r.querySelector('.lns');
+    const linha=(nome,val,get,set)=>{const l=document.createElement('div');l.className='ln';
+      l.innerHTML='<span class="nm"></span><span class="vl"></span><button class="sim">✅</button><button class="nao">❌</button>';
+      l.querySelector('.nm').textContent=nome;l.querySelector('.vl').textContent=moeda(val);
+      const si=l.querySelector('.sim'),na=l.querySelector('.nao');
+      const pinta=()=>{const v=get();si.classList.toggle('on',v===true);na.classList.toggle('on',v===false);l.classList.toggle('rec',v===false)};
+      si.onclick=()=>{set(get()===true?null:true);pinta();atual()};na.onclick=()=>{set(get()===false?null:false);pinta();atual()};
+      pinta();lns.appendChild(l)};
+    if(temP(s))linha('Peça',s.p,()=>apP(s),v=>{s.apP=v});
+    if(temM(s))linha('Serviço (M.O.)',s.v||0,()=>apM(s),v=>{s.apM=v});
+    const atual=()=>{sincAp(s);const a=aprP(s)+aprM(s);const t=r.querySelector('.tot-it');
+      t.innerHTML=s.ap===null?'<span>Aguardando o cliente</span>':'<span>Total aprovado do item</span><b>'+moeda(a)+'</b>';
+      r.classList.toggle('rec',s.ap===false);somaAP()};
+    atual(); box.appendChild(r)});
+  somaAP(); ir('tAprov');
+}
+function leAprov(){{const pc=chipsVal('descTipo')==='%'||/%/.test($('apDesc').value),n=numBR($('apDesc').value)||0,tA=totAprov();D.descTipo=pc?'%':'R$';D.descPct=pc?Math.min(n,100):0;D.desconto=Math.min(pc?Math.round(tA*D.descPct)/100:n,tA)}D.pagamento=chipsVal('pagamento');D.prevData=normData($('apPrev').value);D.prevHora=$('apPrevHora').value;D.negObs=$('apObs').value.trim()}
+function somaAP(){leAprov();const L=D.serv||[];
+  $('apTotP').textContent=moeda(L.reduce((t,s)=>t+aprP(s),0));$('apTotM').textContent=moeda(L.reduce((t,s)=>t+aprM(s),0));
+  $('apTot').textContent=moeda(totAprov());$('apRec').textContent=moeda(L.reduce((t,s)=>t+recP(s)+recM(s),0));$('apFinal').textContent=moeda(totFinal())}
+$('apDesc').addEventListener('blur',e=>{let n=numBR(e.target.value);const pc=chipsVal('descTipo')==='%'||/%/.test(e.target.value);if(pc){if(/%/.test(e.target.value))chipsSet('descTipo','%');if(n>100){n=100;toast('O desconto vai até 100%.')}e.target.value=n?pctTxt(n):'';somaAP();return}const tA=totAprov();if(n&&tA>0&&n>tA){n=tA;toast('O desconto não pode passar do total aprovado ('+moeda(tA)+').',3500)}e.target.value=n?moeda(n):'';somaAP()});
+document.querySelector('.chips[data-campo="descTipo"]').addEventListener('click',()=>setTimeout(()=>{if(!chipsVal('descTipo'))chipsSet('descTipo','R$');$('apDesc').value='';somaAP();$('apDesc').focus()},0));
+$('apTodos').onclick=()=>{(D.serv||[]).forEach(s=>{s.apP=true;s.apM=true;sincAp(s)});abreAprov()};
+function relatorioAprov(){
+  const L=D.serv||[]; L.forEach(sincAp);
+  const ap=L.filter(s=>s.ap===true), rc=L.filter(s=>s.ap===false), pend=L.filter(s=>s.ap!==true&&s.ap!==false);
+  const SEPR='━━━━━━━━━━━━━━━';
+  let m='*'+loja().toUpperCase()+'*\n📄 *RELATÓRIO DE APROVAÇÃO*\n*Orçamento nº:* '+D.id+'\n*Data:* '+hoje()+' '+agoraHora()+'\n\n';
+  m+='👤 *Cliente:* '+(D.cliente||'(sem nome)')+'\n🚗 *Placa:* '+D.placa+'\n'; if(veicTxt())m+='*Veículo:* '+veicTxt()+'\n';
+  m+='\n'+SEPR+'\n✅ *APROVADOS*\n';
+  m+=ap.length?ap.map(s=>{const l=['▪️ *'+s.q+' '+s.d+'*'];
+      if(temP(s))l.push(apP(s)===true?'     Peça: '+moeda(s.p):'     Peça: ❌ não incluída');
+      if(temM(s))l.push(apM(s)===true?'     Serviço: '+moeda(s.v||0):'     Serviço: ❌ não incluído');
+      l.push('     *Total: '+moeda(aprP(s)+aprM(s))+'*');return l.join('\n')}).join('\n\n'):'(nenhum)';
+  if(rc.length){m+='\n\n'+SEPR+'\n❌ *NÃO APROVADOS*\n'+rc.map(s=>{const l=['▪️ '+s.q+' '+s.d];if(temP(s))l.push('     Peça: '+moeda(s.p));if(temM(s))l.push('     Serviço: '+moeda(s.v||0));l.push('     Total: '+moeda(totItem(s)));return l.join('\n')}).join('\n\n')}
+  if(pend.length)m+='\n\n'+SEPR+'\n⏳ *EM ABERTO*\n'+pend.map(s=>'▪️ '+s.q+' '+s.d).join('\n');
+  m+='\n\n'+SEPR+'\n💰 *VALORES APROVADOS*\n*Peças:* '+moeda(L.reduce((t,s)=>t+aprP(s),0))+'\n*Serviços:* '+moeda(L.reduce((t,s)=>t+aprM(s),0))+'\n*Subtotal:* '+moeda(totAprov());
+  if(D.desconto)m+='\n*'+descLbl()+':* -'+moeda(D.desconto);
+  m+='\n\n💵 *TOTAL A PAGAR: '+moeda(totFinal())+'*';
+  if(D.pagamento)m+='\n*Pagamento:* '+D.pagamento; if(D.prevData)m+='\n*Previsão de entrega:* '+D.prevData+(D.prevHora?' às '+D.prevHora:'');
+  if(D.negObs)m+='\n\n📍 *Observações:* '+D.negObs;
+  if(cfg('nome'))m+='\n\n🙋 *Atendente:* '+cfg('nome');
+  {const g=garantiaTxt();if(g&&ap.length)m+='\n\n🛡️ *Garantia:* '+g}
+  const ag=cfg('agradCli')||AGRAD_CLI(); if(ag)m+='\n\n'+ag; return m;
+}
+$('apCliente').onclick=()=>{leAprov();salvaOS();enviaZap(relatorioAprov(),D.tel)};
+$('apOk').onclick=()=>{leAprov();(D.serv||[]).forEach(sincAp);if(!(D.serv||[]).some(s=>s.ap===true)&&!confirm('Nenhum item aprovado. Concluir assim mesmo?'))return;D.aprovOk=true;salvaOS();toast('Negociação concluída.');abreReg()};
+
+// ---------- REGISTRO NO SISTEMA
+function resumoOS(){
+  const ck=D.ck||{}, L=[];
+  L.push('Orçamento '+D.id+' – '+loja()); L.push('Entrada: '+(D.dataEnt||'')+' '+(D.horaEnt||'')+(D.atendente?' · Atendente: '+D.atendente:''));
+  L.push('Cliente: '+(D.cliente||'(sem nome)')+(D.tel?' · Tel.: '+D.tel:'')+(D.primeira?' · 1ª visita: '+D.primeira:''));
+  L.push('Placa: '+(D.placa||'')+(veicTxt()?' · '+veicTxt():'')); (D.extras||'').split('\n').filter(x=>x.trim()).forEach(x=>L.push('  '+x));
+  if(D.demandas)L.push('Demandas: '+D.demandas); if(D.obsHist)L.push('Histórico: '+D.obsHist); if(D.obsImp)L.push('OBS. IMPORTANTES: '+D.obsImp);
+  const c=[['Alarme/bloqueador',alarmeTxt(ck)],['Direção',ck.direcao],['Câmbio',ck.cambio],['Freio',ck.freio],['Ar-cond.',ck.ar],['Rodas',ck.rodas],['Calotas',ck.calotas],['Capas parafuso',ck.capas],['Segredo de roda',ck.segredo],['Aro',ck.aro],['Nível de combustível',ck.nivel]].filter(x=>x[1]);
+  if(c.length)L.push('Checklist: '+c.map(x=>x[0]+': '+x[1]).join(' | '));
+  if(D.km||D.semKm)L.push('Km: '+kmTxt()); if(D.pertences)L.push('Pertences: '+D.pertences);
+  L.push('Avarias: '+((D.fotos||[]).length?(D.fotos.length+' foto(s) no aparelho do balcão'):(D.semAvarias?'sem avarias':'—')));
+  if((D.serv||[]).length){L.push('Itens'+(D.mecanico?' (mecânico '+D.mecanico+(D.diagNoBalcao?', lançado no balcão':'')+')':'')+':');D.serv.forEach(s=>L.push('  '+s.q+' '+s.d+' | M.O. '+moeda(s.v||0)+(s.p!=null?' | Peça '+moeda(s.p):'')+(temP(s)&&apP(s)!=null?' | peça '+(apP(s)?'aprovada':'recusada'):'')+(temM(s)&&apM(s)!=null?' | serviço '+(apM(s)?'aprovado':'recusado'):'')))}
+  if(D.expl)L.push('Explicações: '+D.expl);
+  if(D.pecasOk)L.push('Totais: peças '+moeda(totPecas())+' · M.O. '+moeda(totMO())+' · geral '+moeda(totPecas()+totMO()));
+  if(D.pecasOk&&ehBalcao()&&totCusto())L.push('[Interno] custo peças '+moeda(totCusto())+' · lucro peças '+moeda(totPecas()-totCusto()));
+  if(D.aprovOk)L.push('Aprovado: '+moeda(totAprov())+(D.desconto?' – desc. '+moeda(D.desconto):'')+' = '+moeda(totFinal())+(D.pagamento?' · '+D.pagamento:'')+(D.prevData?' · entrega '+D.prevData+' '+(D.prevHora||''):''));
+  if(D.aprovOk&&garantiaTxt())L.push('Garantia: '+garantiaTxt());
+  if(D.negObs)L.push('Negociação: '+D.negObs); if(D.numSistema)L.push('Nº no sistema: '+D.numSistema);
+  return L.join('\n');
+}
+function fmtWA(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g,'$1<i>$2</i>')}
+function resumoZap(tipo){
+  const L=[], B=(t)=>L.push(t), sec=(t)=>{L.push('');L.push(SEP);L.push(t)};
+  B('*'+loja().toUpperCase()+'*'); if(tipo==='registro'){B('🗂️ *REGISTRO – ORÇAMENTO '+D.id+'*');if(D.numSistema)B('*Nº no sistema:* '+D.numSistema)}else{B('📄 *ORÇAMENTO '+D.id+'*')}
+  B(''); B('📅 *Entrada:* '+(D.dataEnt||'')+' '+(D.horaEnt||''));
+  if(D.atendente||cfg('nome'))B('🙋 *Atendente:* '+(D.atendente||cfg('nome')));
+  if(D.mecanico||D.mecanicoDest)B('🔧 *Mecânico:* '+(D.mecanico||D.mecanicoDest));
+  B('👤 *Cliente:* '+(D.cliente||'(sem nome)')); if(D.tel)B('📞 *Tel.:* '+D.tel); if(D.primeira)B('🆕 *1ª visita:* '+D.primeira);
+  sec('🚗 *VEÍCULO*'); if(veicTxt())B('*Modelo:* '+veicTxt()); B('*Placa:* '+(D.placa||'-')); if(D.km||D.semKm)B('*Km:* '+kmTxt());
+  const RES=['Versão','Cor','Combustível','Cilindradas'];
+  (D.extras||'').split('\n').filter(x=>RES.includes(x.split(':')[0].trim())).forEach(l=>B(negrito(l)));
+  const ckl=checklistLinhas(); if(ckl.length){sec('📋 *CHECKLIST*');ckl.forEach(l=>B(l))}
+  sec('🔍 *AVARIAS:* '+((D.fotos||[]).length?D.fotos.length+' foto(s) no app do balcão':(D.semAvarias?'sem avarias':'não registradas')));
+  B('🎒 *PERTENCES:* '+(D.pertences||'nenhum'));
+  if(D.demandas){sec('🗣️ *DEMANDAS DO CLIENTE*');B(D.demandas)}
+  if(D.obsHist){B('');B('📝 *Histórico:* '+D.obsHist)}
+  if(D.obsImp){sec('⚠️ *OBSERVAÇÕES IMPORTANTES*');B(D.obsImp)}
+  if((D.serv||[]).length){
+    sec('🔧 *SERVIÇOS E PEÇAS*');
+    D.serv.forEach((s,i)=>{if(i)B('');B(blocoItem(s,true))});
+    B(''); B('*Total peças:* '+moeda(totPecas())); B('*Total mão de obra:* '+moeda(totMO())); B('💰 *TOTAL: '+moeda(totPecas()+totMO())+'*');
+    if(D.aprovOk){sec('🤝 *NEGOCIAÇÃO*');B('*Peças aprovadas:* '+moeda(D.serv.reduce((t,s)=>t+aprP(s),0)));B('*Serviços aprovados:* '+moeda(D.serv.reduce((t,s)=>t+aprM(s),0)));B('✅ *Aprovado:* '+moeda(totAprov()));if(D.desconto)B('*'+descLbl()+':* -'+moeda(D.desconto));B('💵 *TOTAL A PAGAR: '+moeda(totFinal())+'*');
+      if(D.pagamento)B('*Pagamento:* '+D.pagamento);if(D.prevData)B('*Previsão de entrega:* '+D.prevData+(D.prevHora?' às '+D.prevHora:''))}
+  }
+  if(D.expl){sec('💬 *EXPLICAÇÕES DO MECÂNICO*');B(D.expl)}
+  sec('📍 *OBSERVAÇÕES SOBRE PERIGOS/RISCOS*'); B(D.riscos||'Nenhuma.');
+  sec('📍 *OBSERVAÇÕES SOBRE A NEGOCIAÇÃO*'); B(D.negObs||'Nenhuma.');
+  return L.join('\n');
+}
+function enviaResumoBal(){
+  if(!cfg('zapBal'))toast('Sem WhatsApp do balcão na ⚙: escolha o contato (ou “Você”) no WhatsApp.',4000);
+  enviaZap(resumoZap('orcamento'),cfg('zapBal')); D.resumoBal=true; salvaOS(); desenhaHub();
+}
+function abreReg(){$('regMsg').innerHTML=fmtWA(resumoZap('registro'));$('regNum').value=D.numSistema||'';$('regFeito').checked=!!D.regOk;ir('tReg')}
+$('regCopiar').onclick=()=>{D.numSistema=$('regNum').value.trim();copia(resumoZap('registro'))};
+$('regZap').onclick=()=>{D.numSistema=$('regNum').value.trim();salvaOS();enviaZap(resumoZap('registro'),'')};
+$('regNum').addEventListener('input',()=>{D.numSistema=$('regNum').value.trim();$('regMsg').innerHTML=fmtWA(resumoZap('registro'))});
+$('regOk').onclick=()=>{if(!D.preOk){toast('Complete o pré-atendimento (checklist) antes de concluir.',3500);return}D.numSistema=$('regNum').value.trim();if(!$('regFeito').checked){toast('Marque “Registrado no sistema”.');return}D.regOk=true;salvaOS();toast('Orçamento concluído!');irHub()};
+
+// ---------- ENVIO ENTRE APARELHOS (link no WhatsApp)
+const HOST_LINK='https://heguapps.github.io/diagnosticos/#';
+function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function deB64u(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+async function empacota(obj){
+  let bytes=new TextEncoder().encode(JSON.stringify(obj)),pre='J';
+  if(window.CompressionStream){try{const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();bytes=new Uint8Array(buf);pre='Z'}catch(e){}}
+  return HOST_LINK+pre+b64u(bytes);
+}
+async function desempacota(texto){
+  const m=String(texto||'').match(/(?:heguapps\.example\.com\/os|heguapps\.github\.io\/diagnosticos\/?(?:app\/?)?)#([JZ])([A-Za-z0-9_-]+)/); if(!m)return null;
+  let bytes=deB64u(m[2]);
+  if(m[1]==='Z'){const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();bytes=new Uint8Array(buf)}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const BASE=['id','placa','marca','modelo','ano','extras','cliente','tel','primeira','dataEnt','horaEnt','demandas','obsHist','obsImp','ck','km','pertences','atendente','semAvarias'];
+function pega(ks){const o={};ks.forEach(k=>{if(D[k]!==undefined&&D[k]!==''&&D[k]!==null)o[k]=D[k]});return o}
+function alarmeTxt(ck){return ck.alarme?(ck.alarme+(ck.alarme==='Sim'&&ck.alarmeQual?' – '+ck.alarmeQual:'')):''}
+function checklistLinhas(){const ck=D.ck||{};return [['Alarme/bloqueador',alarmeTxt(ck)],['Direção',ck.direcao],['Câmbio',ck.cambio],['Freio',ck.freio],['Ar-condicionado',ck.ar],
+  ['Rodas',ck.rodas],['Calotas',ck.calotas],['Capas de parafuso',ck.capas],['Segredo de roda',ck.segredo],['Aro',ck.aro],
+  ['Nível de combustível',ck.nivel]].filter(x=>x[1]).map(x=>'• *'+x[0]+':* '+x[1])}
+const SEP='━━━━━━━━━━━━━━━';
+function checklistTxt(){const ck=D.ck||{};return [['Alarme',ck.alarme],['Direção',ck.direcao],['Câmbio',ck.cambio],['Freio',ck.freio],['Ar',ck.ar],['Rodas',ck.rodas],['Aro',ck.aro],['Combustível',ck.nivel]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join(' · ')}
+function escolheMec(){
+  const l=mecs(); if(!l.length){toast('Cadastre os mecânicos na ⚙ primeiro.',3500);$('btnCfg').click();return}
+  abreFolha('Enviar para qual mecânico?',l.map(m=>({t:m.nome,s:m.zap,fn:()=>enviaMec(m)})));
+}
+async function enviaMec(m){
+  const link=await empacota({t:'os',v:2,os:Object.assign(pega(BASE),{serv:D.serv&&D.serv.length?D.serv.map(s=>({q:s.q,d:s.d,v:s.v})):undefined,expl:D.expl,nFotos:(D.fotos||[]).length})});
+  let t='*'+loja().toUpperCase()+' – ORÇAMENTO PARA DIAGNÓSTICO*\n*Orçamento nº:* '+D.id+'\n*Para:* '+m.nome+'\n\n*Placa:* '+D.placa+'\n';
+  if(veicTxt())t+='*Veículo:* '+veicTxt()+'\n'; extrasMsg().forEach(l=>t+=l+'\n');
+  if(D.km||D.semKm)t+='*Km:* '+kmTxt()+'\n'; t+='*Cliente:* '+(D.cliente||'(sem nome)')+'\n';
+  t+='\n*Demandas do cliente:*\n'+(D.demandas||'-')+'\n';
+  if(D.obsHist)t+='\n*Histórico:* '+D.obsHist+'\n';
+  if(D.obsImp)t+='\n⚠️ *OBSERVAÇÕES IMPORTANTES:*\n'+D.obsImp+'\n';
+  const ckl=checklistLinhas(); if(ckl.length)t+='\n📋 *CHECKLIST*\n'+ckl.join('\n')+'\n';
+  if(D.pertences)t+='*Pertences:* '+D.pertences+'\n';
+  if((D.fotos||[]).length)t+='*Avarias:* '+D.fotos.length+' foto(s) no balcão\n';
+  t+='\n👉 *Toque no link para abrir no app HeGu Diagnósticos:*\n'+link;
+  D.enviadaMec=true; D.mecanicoDest=m.nome; salvaOS(); fechaFolha(); enviaZap(t,m.zap); desenhaHub();
+}
+async function enviaBalcao(){
+  if(!cfg('zapBal')){toast('Cadastre o WhatsApp do balcão na ⚙.',3500);$('btnCfg').click();return}
+  guardaTela(telaAtual);
+  if(!confirm(D.enviadoBal?'Reenviar o diagnóstico atualizado ao balcão?':'Enviar o diagnóstico ao balcão?'))return;
+  const link=await empacota({t:'diag',v:2,os:Object.assign(pega(BASE),{serv:(D.serv||[]).map(s=>({q:s.q,d:s.d,v:s.v})),expl:D.expl,riscos:D.riscos,mecanico:cfg('nome'),criada:D.criada})});
+  let t='*'+loja().toUpperCase()+' – DIAGNÓSTICO PRONTO*\n*Orçamento nº:* '+D.id+'\n*Mecânico:* '+(cfg('nome')||'-')+'\n\n*Placa:* '+D.placa+'\n';
+  if(veicTxt())t+='*Veículo:* '+veicTxt()+'\n';
+  t+='\n*Itens e mão de obra:*\n'+(D.serv||[]).map(s=>s.q+' '+s.d+' – '+(s.v?moeda(s.v):'sem valor')).join('\n');
+  t+='\n\n*Total mão de obra: '+moeda(totMO())+'*';
+  if(D.expl)t+='\n\n*Explicações:*\n'+D.expl;
+  t+='\n\n👉 *Toque no link para abrir no app HeGu Diagnósticos:*\n'+link;
+  enviaZap(t,cfg('zapBal'));
+  D.enviadoBal=Date.now(); D.hashEnv=hashDiag(D); salvaOS();
+  setTimeout(()=>{irHub();toast('Diagnóstico enviado. Continua guardado aqui para editar ou reenviar.',4000)},600);
+}
+async function recebe(texto,origem){
+  let p=null; try{p=await desempacota(texto)}catch(e){p=null}
+  if(/(?:heguapps\.example\.com\/os|heguapps\.github\.io\/diagnosticos\/?)#teste/.test(String(texto||''))){cfg('linkOk','1');toast('✔ Link funcionando! O app abre pelas mensagens.',4000);return true}
+  if(!p||!p.os||!p.os.id){if(origem!=='link')st($('stRec'),'Não achei um orçamento nessa mensagem. Copie a mensagem inteira do WhatsApp (com o link) e tente de novo.','erro');return false}
+  try{if(D.placa&&telaAtual)guardaTela(telaAtual)}catch(e){}
+  if((p.t==='os'&&ehBalcao())||(p.t==='diag'&&!ehBalcao())){const ja=listaOS().find(x=>x.id===p.os.id);$('recTexto').value='';try{cfg('ultimoLink',String(texto).slice(-40))}catch(e){}
+    if(ja){abreOS(ja.id);irHub();toast(p.t==='os'?'Esse é o link que você enviou ao mecânico. O orçamento continua aqui.':'Esse é o diagnóstico que você enviou ao balcão. Ele continua aqui para editar ou reenviar.',4500);return true}
+    const q=p.t==='os'?'mecânico':'balcão',m='Esse link é para o aparelho do '+q+'. Se este aparelho é do '+q+', troque a função na ⚙.';toast(m,5000);if(telaAtual==='tRec')st($('stRec'),m,'erro');return false}
+  const o=p.os, l=listaOS(), i=l.findIndex(x=>x.id===o.id||(p.t==='diag'&&x.juntadoDe===o.id)), ant=i>=0?l[i]:null;
+  zeraD();
+  if(p.t==='os'){ // chegou no mecanico
+    Object.assign(D,ant||{},o,{serv:ant&&ant.serv&&ant.serv.length?ant.serv:(o.serv||[]),expl:ant&&ant.expl?ant.expl:(o.expl||''),fotos:ant?ant.fotos||[]:[],preOk:true,enviadaMec:true,origem:'Balcão',recebida:Date.now()});
+    if(!D.criada)D.criada=Date.now(); salvaOS(); toast('Orçamento '+D.id+' recebido do balcão.');
+  }else{ // diagnostico chegou no balcao
+    if(!ant){const g=achaGemeo(o);if(g){$('recTexto').value='';try{cfg('ultimoLink',String(texto).slice(-40))}catch(e){}abreJuntar(g,o);return true}}
+    const base=ant||Object.assign({},o,{criada:Date.now(),preOk:false,origem:'Mecânico',fotos:[],atendente:cfg('nome')});
+    Object.assign(D,base); D.serv=[]; const antS={};((ant&&ant.serv)||[]).forEach(s=>antS[(s.q+'|'+s.d).toLowerCase()]=s);
+    D.serv=(o.serv||[]).map(s=>Object.assign({},antS[(s.q+'|'+s.d).toLowerCase()]||{},s));
+    if(ant)['marca','modelo','ano','extras','cliente','tel','km','demandas','pertences'].forEach(k=>{if(!D[k]&&o[k])D[k]=o[k]});
+    D.expl=o.expl||''; D.riscos=o.riscos||''; D.mecanico=o.mecanico||D.mecanico||''; D.diagOk=true; D.enviadaMec=true; salvaOS();
+    $('recTexto').value=''; try{cfg('ultimoLink',String(texto).slice(-40))}catch(e){}
+    pilha=['tIni','tOS']; abrePecas(); toast((ant&&ant.diagOk?'Diagnóstico atualizado – orçamento ':'Diagnóstico do orçamento ')+D.id+' recebido. Mensagem para a autopeças pronta.',3500); return true;
+  }
+  $('recTexto').value=''; try{cfg('ultimoLink',String(texto).slice(-40))}catch(e){} irHub(); return true;
+}
+let recComOS=false;
+function abreReceber(comOS){recComOS=!!comOS;st($('stRec'),'');$('recTit').textContent=ehBalcao()?'Diagnóstico do mecânico':'Colar orçamento do balcão';$('recDigBox').style.display=ehBalcao()?'block':'none';ir('tRec')}
+$('recDigitar').onclick=()=>{
+  if(recComOS&&D.id){abreItens();return}
+  const l=listaOS().filter(o=>!o.diagOk&&!o.regOk);
+  if(!l.length){toast('Nenhum orçamento aguardando diagnóstico. Crie um novo orçamento primeiro.',3500);return}
+  abreFolha('Digitar o diagnóstico de qual orçamento?',l.map(o=>({t:(o.placa||'—')+' · '+([o.marca,o.modelo].filter(Boolean).join(' ')||'Veículo'),s:(o.cliente||'(sem nome)')+(o.mecanicoDest?' · mecânico '+o.mecanicoDest:''),fn:()=>{fechaFolha();abreOS(o.id);abreItens()}})));
+};
+$('recColar').onclick=async()=>{
+  let t=''; try{t=temAndroid&&Android.colar?(Android.colar()||''):(navigator.clipboard?await navigator.clipboard.readText():'')}catch(e){t=''}
+  if(!t){st($('stRec'),'A área de transferência está vazia. No WhatsApp, segure a mensagem e toque em Copiar.','erro');return}
+  recebe(t,'colar');
+};
+$('recAbrir').onclick=()=>recebe($('recTexto').value,'manual');
+async function checaClipboard(){
+  if(!temAndroid||!Android.colar||!['tIni','tOS','tRec'].includes(telaAtual))return;
+  let t='';try{t=Android.colar()||''}catch(e){}
+  if(!/(?:heguapps\.example\.com\/os|heguapps\.github\.io\/diagnosticos\/?)#[JZ]/.test(t))return;
+  const marca=t.slice(-40); if(cfg('ultimoLink')===marca)return; cfg('ultimoLink',marca);
+  let p=null;try{p=await desempacota(t)}catch(e){}
+  if(!p||!p.os)return;
+  if(confirm('Encontrei '+(p.t==='diag'?'o diagnóstico':'o orçamento')+' '+p.os.id+' (placa '+(p.os.placa||'?')+') copiada do WhatsApp. Abrir agora?'))recebe(t,'auto');
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(checaClipboard,700)});
+window.aoLink=function(){let u='';try{u=Android.link()||'';Android.setLink('')}catch(e){}if(u)recebe(u,'link')};
+
+// ---------- folha de escolha (mecanicos)
+function abreFolha(tit,itens){
+  let f=$('folha'); if(!f){f=document.createElement('div');f.id='folha';f.className='cal-fundo';f.innerHTML='<div class="cal"><div class="cal-tit"></div><div class="fl-itens"></div><button class="btn lin" style="margin-top:12px">Cancelar</button></div>';document.body.appendChild(f);
+    f.onclick=e=>{if(e.target===f)fechaFolha()};f.querySelector('.btn').onclick=fechaFolha}
+  f.querySelector('.cal-tit').textContent=tit; const box=f.querySelector('.fl-itens'); box.innerHTML='';
+  itens.forEach(it=>{const b=document.createElement('button');b.className='os-it';b.innerHTML='<span class="tx"><b></b><span></span></span><span style="font-size:22px">📤</span>';
+    b.querySelector('b').textContent=it.t;b.querySelector('.tx>span').textContent=it.s||'';b.onclick=it.fn;box.appendChild(b)});
+  f.classList.add('on');
+}
+function fechaFolha(){const f=$('folha');if(f)f.classList.remove('on')}
+
+// ---------- CONFIGURACOES
+function desenhaCampos(){const c=camposCfg(),box=$('cfgCampos');box.innerHTML='';
+  CAMPOS.forEach(([k,n])=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox">'+n;const i=l.querySelector('input');i.dataset.k=k;i.checked=c[k]!==false;box.appendChild(l)})}
+$('cfgTodos').onclick=()=>document.querySelectorAll('#cfgCampos input').forEach(i=>i.checked=true);
+$('cfgNenhum').onclick=()=>document.querySelectorAll('#cfgCampos input').forEach(i=>i.checked=false);
+let mecsEd=[];
+function desenhaMecs(){
+  const box=$('mcLista');box.innerHTML='';
+  mecsEd.forEach((m,i)=>{const r=document.createElement('div');r.className='item';r.innerHTML='<input class="d" placeholder="Nome"><input class="d" inputmode="tel" placeholder="WhatsApp"><button aria-label="Remover">✕</button>';
+    const [n,z]=r.querySelectorAll('input');n.value=m.nome;z.value=m.zap;n.oninput=()=>m.nome=n.value;z.oninput=()=>m.zap=z.value;
+    r.querySelector('button').onclick=()=>{mecsEd.splice(i,1);desenhaMecs()};box.appendChild(r)});
+}
+$('cfgMecs').onclick=()=>abreMecs(false);
+$('btnCfg').onclick=()=>{
+  chipsSet('cfgPapel',papel());$('cfgNome').value=cfg('nome');$('cfgZapBal').value=cfg('zapBal');$('cfgZapForn').value=cfg('zapForn');$('cfgForns').value=cfg('forns');$('cfgGarantia').value=garantiaTxt();$('cfgRetorno').value=cfg('retorno')===''?'6':cfg('retorno');$('cfgLoja').value=cfg('loja');desenhaCores('cfgCores');$('cfgLogoImg').src=cfg('logo')||'logo.png';
+  $('cfgTitOrc').value=cfg('tituloOrc')||TITULO_ORC();$('cfgAgrOrc').value=cfg('agradOrc')||AGRAD_ORC();$('cfgAgrCli').value=cfg('agradCli')||AGRAD_CLI();
+  $('cfgToken').value=cfg('token');$('cfgTokenPR').value=cfg('tokenPR'); desenhaCampos(); $('cfgLucro').value=pctTxt(lucroPadrao());
+  const ms=mecs();$('cfgMecsRes').textContent=ms.length?ms.map(m=>m.nome+' ('+m.zap+')').join(' · '):'Nenhum cadastrado.';
+  aplicaPapel(); chipsSet('cfgFonte',FONTES[+cfg('fonte')||0]); $('cfgBackupInfo').textContent=cfg('ultimoBackup')?'Última cópia: '+new Date(+cfg('ultimoBackup')).toLocaleDateString('pt-BR'):'Nenhuma cópia feita ainda.';
+  $('cfgMecBox').style.display=ehBalcao()&&!soEu()?'block':'none'; $('cfgLucro').parentElement&&($('cfgLucro').style.display=$('cfgLucro').previousElementSibling.style.display=$('cfgLucro').nextElementSibling.style.display=ehBalcao()?'':'none');
+  if(telaAtual!=='tCfg')ir('tCfg');
+};
+$('cfgSalvar').onclick=()=>{
+  const p=chipsVal('cfgPapel')||papel(); cfg('papel',p); cfg('nome',$('cfgNome').value.trim());
+  {const n=numBR($('cfgLucro').value);cfg('lucro',n==null?'':String(n))}
+  cfg('zapBal',$('cfgZapBal').value.trim());cfg('zapForn',$('cfgZapForn').value.trim());cfg('forns',$('cfgForns').value.trim());cfg('garantia',$('cfgGarantia').value.trim()||'nenhuma');{const r=$('cfgRetorno').value.replace(/\D/g,'');cfg('retorno',r===''?'6':String(Math.min(+r,60)))}
+  {const pd=(v,f)=>v===f()?'':v;cfg('tituloOrc',pd($('cfgTitOrc').value.trim(),TITULO_ORC));cfg('agradOrc',pd($('cfgAgrOrc').value.trim(),AGRAD_ORC));cfg('agradCli',pd($('cfgAgrCli').value.trim(),AGRAD_CLI))}if($('cfgLoja').value.trim())cfg('loja',$('cfgLoja').value.trim());aplicaMarca();
+  cfg('token',$('cfgToken').value.trim());cfg('tokenPR',$('cfgTokenPR').value.trim().replace(/^Token\s+/i,''));
+  {const i=FONTES.indexOf(chipsVal('cfgFonte'));cfg('fonte',String(i<0?0:i));aplicaFonte()}
+  const c={};document.querySelectorAll('#cfgCampos input').forEach(i=>c[i.dataset.k]=i.checked);cfg('campos',JSON.stringify(c));
+  toast('Configurações salvas.'); voltar();
+};
+$('cfgVoltar').onclick=()=>voltar();
+$('cfgTestar').onclick=()=>abrirUrl('https://heguapps.github.io/diagnosticos/#teste');
+$('cfgLinks').onclick=()=>{
+  const pk='package:com.heguapps.diagnosticos';
+  if(!temAndroid){toast('Só no celular.');return}
+  if(!Android.acao('android.settings.APP_OPEN_BY_DEFAULT_SETTINGS',pk))Android.acao('android.settings.APPLICATION_DETAILS_SETTINGS',pk);
+};
+
+// ---------- BOAS-VINDAS
+function ajustaBv(){const pv=chipsVal('bvPapel')||'Balcão',b=pv!=='Mecânico';$('bvNotaTudo').style.display=pv==='Faço tudo'?'block':'none';$('bvBalBox').style.display=b?'none':'block';$('bvZapLojaBox').style.display=b?'block':'none';$('bvNotaBal').style.display=pv==='Balcão'?'block':'none';if(!$('bvCores').children.length)desenhaCores('bvCores');if(!$('bvLoja').value)$('bvLoja').value=cfg('loja')}
+$('bvOk').onclick=()=>{
+  const p=chipsVal('bvPapel'); if(!p){toast('Escolha: Balcão ou Mecânico.');return}
+  const n=$('bvNome').value.trim(); if(!n){toast('Informe seu nome.');$('bvNome').focus();return}
+  if(p==='Mecânico'&&!$('bvOutro').value.trim()){toast('Informe o WhatsApp do balcão.');$('bvOutro').focus();return}
+  {const zb=p==='Mecânico'?$('bvOutro'):$('bvZapLoja');if(zb.value.trim()&&numZap(zb.value).length<12){toast('Confira o WhatsApp: coloque o DDD (ex.: 11 99999-9999).');zb.focus();return}}
+  const lj=$('bvLoja').value.trim(); if(!lj){toast('Informe o nome da oficina.');$('bvLoja').focus();return}
+  cfg('loja',lj); cfg('papel',p);cfg('nome',n); if(p==='Mecânico')cfg('zapBal',$('bvOutro').value.trim()); else if($('bvZapLoja').value.trim())cfg('zapBal',$('bvZapLoja').value.trim());
+  aplicaMarca();
+  toast('Tudo pronto, '+n+'!'); pilha=[];
+  if(p==='Balcão'){ir('tIni',true);abreMecs(true)} else ir('tIni',true);
+  if(cfg('linkPendente')){const lp=cfg('linkPendente');cfg('linkPendente','');setTimeout(()=>recebe(lp,'link'),600)}
+};
+function abreMecs(primeira){mecsEd=mecs().map(m=>Object.assign({},m));if(!mecsEd.length)mecsEd.push({nome:'',zap:''});desenhaMecs();$('mcDepois').style.display=primeira?'block':'none';ir('tMecs')}
+$('mcAdd').onclick=()=>{mecsEd.push({nome:'',zap:''});desenhaMecs();const ins=$('mcLista').querySelectorAll('input');ins[ins.length-2].focus()};
+$('mcOk').onclick=()=>{
+  const l=mecsEd.filter(m=>m.nome.trim()||m.zap.trim()).map(m=>({nome:m.nome.trim()||'Mecânico',zap:m.zap.trim()}));
+  if(l.some(m=>numZap(m.zap).length<12)){toast('Confira o WhatsApp (com DDD) de cada mecânico.');return}
+  cfg('mecs',JSON.stringify(l));toast(l.length+' mecânico(s) salvo(s).');voltar();
+};
+$('mcDepois').onclick=()=>{pilha=[];ir('tIni',true)};
+
+// ---------- navegacao dentro da etapa (setas + painel)
+const ABRIR={t1:()=>ir('t1'),t2:()=>{carregaTelaVeic();ir('t2')},tDados:()=>{preencheDados();ir('tDados')},tCheck:()=>{preencheCheck();ir('tCheck')},
+  t4:()=>abreItens(),t9:()=>abreMaoDeObra(),tExpl:()=>{$('inExpl').value=D.expl||'';$('inRiscos').value=D.riscos||'';ir('tExpl')},
+  tPecas:()=>abrePecas(),tCli:()=>abreCli(),tAprov:()=>abreAprov(),tReg:()=>abreReg()};
+const ROTULO={t1:'Placa',t2:'Veículo',tDados:'Dados iniciais',tCheck:'Checklist',t4:'Itens',t9:'Mão de obra',tExpl:'Explicações',tPecas:'Peças',tCli:'Enviar ao cliente',tAprov:'Aprovação',tReg:'Registro'};
+function guardaTela(id){ // salva o que estiver na tela, sem exigir preenchimento
+  try{
+    if(id==='t2'){D.marca=$('inMarca').value.trim();D.modelo=$('inModelo').value.trim();D.ano=$('inAno').value.trim();D.extras=$('inExtras').value.trim()}
+    if(id==='tDados'){D.dataEnt=normData($('inDataEnt').value)||D.dataEnt;D.horaEnt=$('inHoraEnt').value;D.cliente=$('inCliente').value.trim();D.tel=$('inTel').value.trim();D.primeira=chipsVal('primeira');D.demandas=$('inDemandas').value.trim();D.obsHist=$('inHist').value.trim();D.obsImp=$('inObsImp').value.trim()}
+    if(id==='tCheck')leCheck();
+    if(id==='t4'){const l=lerServ();if(l.length||!(D.serv||[]).length)D.serv=mesclaServ(l);if(ehBalcao()&&typeof mecEscolhido==='function'&&mecEscolhido())D.mecanico=mecEscolhido()}
+    if(id==='t9')linhasMO().forEach((r,i)=>{if(D.serv[i])D.serv[i].v=numBR(r.querySelector('input').value)});
+    if(id==='tExpl'){D.expl=$('inExpl').value.trim();D.riscos=$('inRiscos').value.trim()}
+    if(id==='tAprov')leAprov();
+    if(id==='tReg')D.numSistema=$('regNum').value.trim();
+  }catch(e){}
+  if(D.placa)salvaOS();
+}
+function vaiPara(dest){const de=telaAtual;guardaTela(de);pilha=pilha.filter(t=>t==='tIni'||t==='tOS');ABRIR[dest]()}
+function painelOS(){
+  guardaTela(telaAtual);
+  if(!D.placa){if(!confirm('Este orçamento ainda não tem placa e não será salvo. Voltar ao início?'))return;pilha=[];ir('tIni',true);return}
+  irHub();
+}
+function desenhaNavMod(id,md,i){
+  const sec=$(id); let nv=sec.querySelector('.nav-mod');
+  if(!nv){nv=document.createElement('div');nv.className='nav-mod';sec.appendChild(nv)}
+  const ant=md.l[i-1], prox=md.l[i+1];
+  nv.innerHTML='<button class="na"'+(ant?'':' disabled')+'>◀ '+(ant?ROTULO[ant]:'')+'</button><button class="np">🏠 Painel</button><button class="nx"'+(prox?'':' disabled')+'>'+(prox?ROTULO[prox]:'')+' ▶</button>';
+  nv.querySelector('.na').onclick=()=>ant&&vaiPara(ant);
+  nv.querySelector('.nx').onclick=()=>{if(!prox)return;if(id==='t1'&&!D.placa){toast('Informe a placa primeiro.');return}vaiPara(prox)};
+  nv.querySelector('.np').onclick=painelOS;
+}
+
+// ---------- JUNTAR: mecanico e balcao abriram orcamento do mesmo carro
+function quando(o){const m=/(\d{2})\/(\d{2})\/(\d{4})/.exec(o.dataEnt||''),h=/(\d{1,2}):(\d{2})/.exec(o.horaEnt||'');
+  if(m)return new Date(+m[3],+m[2]-1,+m[1],h?+h[1]:0,h?+h[2]:0).getTime(); return o.criada||Date.now()}
+function achaGemeo(o){const p=normPlaca(o.placa||'');if(!p)return null;
+  return listaOS().filter(x=>x.id!==o.id&&!x.regOk&&normPlaca(x.placa||'')===p&&(x.dataEnt||'')===(o.dataEnt||'')).sort((a,b)=>(b.criada||0)-(a.criada||0))[0]||null}
+const JN_CAMPOS=[['marca','Montadora'],['modelo','Modelo'],['ano','Ano'],['cliente','Cliente'],['tel','Telefone'],['km','Km'],['demandas','Demandas do cliente'],['obsHist','Obs. do histórico'],['obsImp','Observações importantes'],['pertences','Pertences'],['serv','Itens do diagnóstico'],['expl','Explicações do mecânico'],['riscos','Perigos / riscos']];
+function jnTxt(k,v){if(k==='serv')return (v||[]).map(s=>s.q+' '+s.d+(s.v?' – '+moeda(s.v):'')).join('\n');return String(v==null?'':v)}
+function jnNorm(k,v){if(k==='km')return String(v||'').replace(/\D/g,'');if(k==='serv')return (v||[]).map(s=>(s.q+'|'+s.d+'|'+(s.v||0)).toLowerCase().replace(/\s+/g,' ').trim()).join('\n');return String(v==null?'':v).toLowerCase().replace(/\s+/g,' ').trim()}
+let JN=null;
+function abreJuntar(bal,mec){
+  const conf=[];
+  JN_CAMPOS.forEach(([k,n])=>{const b=jnNorm(k,bal[k]),m=jnNorm(k,mec[k]);if(b&&m&&b!==m)conf.push({k,n,esc:null})});
+  JN={bal,mec,conf};
+  if(!conf.length){juntaFinal();return}
+  const tb=quando(bal),tm=quando(mec),cedo=tm<tb?mec:bal;
+  $('jnSub').innerHTML='O mecânico <b>'+esc(mec.mecanico||'')+'</b> também abriu um orçamento da placa <b>'+esc(bal.placa)+'</b> em '+esc(bal.dataEnt||'')+'. Os dois vão virar <b>um orçamento só</b>, controlado pelo balcão. Escolha o que fica onde as informações são diferentes:';
+  $('jnHora').innerHTML='🕒 <b>Entrada:</b> '+esc(cedo.horaEnt||'')+' <small class="nota">(a mais cedo – '+(cedo===mec?'do mecânico':'do balcão')+')</small>';
+  const box=$('jnLista');box.innerHTML='';
+  conf.forEach(c=>{const d=document.createElement('div');d.className='card jn-it';d.innerHTML='<div class="jn-lab"></div>';d.querySelector('.jn-lab').textContent=c.n;
+    [['bal','🧑‍💼 Balcão'],['mec','🔧 Mecânico'+(mec.mecanico?' '+mec.mecanico:'')]].forEach(([q,r])=>{const b=document.createElement('button');b.className='jn-op';b.innerHTML='<small></small><span></span>';
+      b.querySelector('small').textContent=r;b.querySelector('span').textContent=jnTxt(c.k,JN[q][c.k]);
+      b.onclick=()=>{c.esc=q;d.classList.remove('falta');d.querySelectorAll('.jn-op').forEach(x=>x.classList.toggle('on',x===b))};d.appendChild(b)});
+    c.el=d;box.appendChild(d)});
+  pilha=['tIni']; ir('tJuntar',true);
+}
+$('jnOk').onclick=()=>{const f=JN.conf.filter(c=>!c.esc);if(f.length){f.forEach(c=>c.el.classList.add('falta'));toast('Escolha uma opção em: '+f.map(c=>c.n).join(', '),3500);f[0].el.scrollIntoView({behavior:'smooth',block:'center'});return}juntaFinal()};
+$('jnSep').onclick=()=>{if(!confirm('Manter dois orçamentos separados para o mesmo carro?'))return;const o=JN.mec;JN=null;
+  zeraD();Object.assign(D,o,{criada:o.criada||Date.now(),preOk:false,origem:'Mecânico',fotos:[],atendente:cfg('nome'),serv:o.serv||[],diagOk:true,enviadaMec:true});salvaOS();pilha=['tIni','tOS'];abrePecas()};
+function juntaFinal(){
+  const {bal,mec,conf}=JN, esc_={};conf.forEach(c=>esc_[c.k]=c.esc);
+  zeraD(); Object.assign(D,bal);
+  JN_CAMPOS.forEach(([k])=>{const b=jnNorm(k,bal[k]),m=jnNorm(k,mec[k]);
+    if(!b&&m)D[k]=mec[k]; else if(b&&m&&b!==m&&esc_[k]==='mec')D[k]=mec[k]});
+  if(D.serv===mec.serv){const antS={};(bal.serv||[]).forEach(s=>antS[(s.q+'|'+s.d).toLowerCase()]=s);D.serv=(mec.serv||[]).map(s=>Object.assign({},antS[(s.q+'|'+s.d).toLowerCase()]||{},s))}
+  ['extras'].forEach(k=>{if(!D[k]&&mec[k])D[k]=mec[k]});
+  D.ck=Object.assign({},mec.ck||{},bal.ck||{});
+  if(quando(mec)<quando(bal)){D.dataEnt=mec.dataEnt;D.horaEnt=mec.horaEnt}
+  D.criada=Math.min(bal.criada||Date.now(),mec.criada||Date.now());
+  D.mecanico=mec.mecanico||bal.mecanico||bal.mecanicoDest||''; D.diagOk=true; D.enviadaMec=true; D.juntadoDe=mec.id;
+  JN=null; salvaOS(); pilha=['tIni','tOS']; abrePecas();
+  toast('Orçamentos juntados ('+D.placa+'). Entrada '+D.horaEnt+'. Controle no balcão.',4000);
+}
+
+// ---------- modo mecanico simplificado + tamanho da letra
+const ETAPAS_MEC=[{k:'preOk',oque:'Dados do carro e reclamação'},{k:'diagOk',oque:'Diagnóstico, mão de obra e explicações'}];
+const FONTES=['Normal','Grande','Maior','Enorme'];
+function aplicaFonte(n){document.body.dataset.fz=String(n==null?(+cfg('fonte')||0):n)}
+document.querySelectorAll('.chips[data-campo="cfgFonte"] button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>aplicaFonte(Math.max(0,FONTES.indexOf(chipsVal('cfgFonte')))),0)));
+$('osMecEnv').onclick=enviaBalcao;
+aplicaFonte();
+
+// ---------- v2.14: trocar placa, diagnostico guardado no mecanico
+let trocaPlaca=false;
+function aplicaPapel(){document.querySelectorAll('.so-bal').forEach(x=>x.style.display=ehBalcao()?'':'none')}
+function hashDiag(o){return JSON.stringify([o.placa,o.km,o.demandas,(o.serv||[]).map(s=>[s.q,s.d,s.v]),o.expl,o.riscos,o.marca,o.modelo,o.ano])}
+function alteradoAposEnvio(o){return !!o.enviadoBal&&o.hashEnv!==hashDiag(o)}
+$('osTrocaPlaca').onclick=()=>{
+  trocaPlaca=true; limpaCamposV2(); pilha=['tIni','tOS']; ir('t1',true);
+  $('placaBtnBox').style.display='block'; $('placaRes').style.display='block'; $('inPlaca').value=D.placa||'';
+  st($('stPlaca'),'Corrija a placa (ou tire outra foto) e toque em OK. Os dados do veículo serão importados de novo.');
+  setTimeout(()=>$('inPlaca').focus(),200);
+};
+
+
+// ---------- MARCA DA OFICINA (nome, logo e cor escolhidos no primeiro uso)
+const CORES=[['Azul HeGu','#1E88E5'],['Azul escuro','#0D47A1'],['Vermelho','#D32F2F'],['Verde','#2E9E52'],['Laranja','#EF6C00'],['Roxo','#6A1B9A'],['Grafite','#37474F'],['Amarelo','#F9A825']];
+function hexRgb(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return isNaN(n)||h.length!==6?null:[n>>16&255,n>>8&255,n&255]}
+function mistura(c,alvo,t){return c.map((v,i)=>Math.round(v+(alvo[i]-v)*t))}
+function rgbHex(c){return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function aplicaCor(h){const c=hexRgb(h)||hexRgb('#1E88E5'),e=mistura(c,[0,0,0],0.25),l=mistura(c,[255,255,255],0.88),r=document.documentElement.style;
+  r.setProperty('--verde',rgbHex(c));r.setProperty('--verde-esc',rgbHex(e));r.setProperty('--verde-claro',rgbHex(l));r.setProperty('--cor-rgb',c.join(','));r.setProperty('--cor-esc-rgb',e.join(','))}
+function desenhaCores(box){const el=$(box);el.innerHTML='';const atual=(cfg('cor')||'#1E88E5').toUpperCase();let achou=false;
+  CORES.forEach(([n,h])=>{const b=document.createElement('button');b.style.background=h;b.title=n;b.setAttribute('aria-label',n);if(h.toUpperCase()===atual){b.className='on';achou=true}
+    b.onclick=()=>{cfg('cor',h);aplicaCor(h);desenhaCores(box)};el.appendChild(b)});
+  const i=document.createElement('input');i.type='color';i.value=achou?'#1E88E5':atual;i.title='Outra cor';i.setAttribute('aria-label','Outra cor');
+  i.oninput=()=>{cfg('cor',i.value);aplicaCor(i.value)};i.onchange=()=>desenhaCores(box);el.appendChild(i)}
+function aplicaMarca(){
+  aplicaCor(cfg('cor'));
+  const lg=cfg('logo')||'logo.png'; document.querySelectorAll('img.logo-of').forEach(i=>i.src=lg);
+  const h=$('hdrLoja'); if(h)h.textContent=cfg('loja')?cfg('loja').toUpperCase():'HeGu Diagnósticos';
+  document.title=cfg('loja')?cfg('loja')+' · HeGu Diagnósticos':'HeGu Diagnósticos';
+}
+function escolheLogo(){
+  const f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{const a=f.files&&f.files[0];if(!a)return;const rd=new FileReader();
+    rd.onload=()=>{const im=new Image();im.onload=()=>{const s=256,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');
+      g.fillStyle='#fff';g.fillRect(0,0,s,s);const k=Math.max(s/im.width,s/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(s-w)/2,(s-h)/2,w,h);
+      try{cfg('logo',c.toDataURL('image/jpeg',0.85));aplicaMarca();toast('Logo salva.')}catch(e){toast('Não consegui salvar a imagem.')}};
+      im.onerror=()=>toast('Não consegui abrir essa imagem.');im.src=rd.result};
+    rd.readAsDataURL(a)};
+  f.click();
+}
+$('bvLogoBtn').onclick=escolheLogo; $('cfgLogoBtn').onclick=escolheLogo;
+$('cfgLogoTira').onclick=()=>{cfg('logo','');try{localStorage.removeItem('hegu_diag_logo')}catch(e){}aplicaMarca();toast('Logo removida.')};
+aplicaMarca();
+
+// ================== VERSAO 1.2: melhorias aprovadas (dez/2026) ==================
+const PDF_W={r:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,750,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,537,333,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500],b:[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,750,556,556,278,556,500,1000,556,556,333,1000,667,333,1000,556,611,556,556,278,278,500,500,350,556,1000,333,1000,556,333,944,556,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,556,333,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,549,611,611,611,611,611,556,611,556]};
+// ---------- textos auxiliares
+function kmTxt(){return D.km||'não informado (painel apagado ou guinchado)'}
+function descLbl(){return 'Desconto'+(D.descTipo==='%'&&D.descPct?' ('+pctTxt(D.descPct)+'%)':'')}
+function garantiaTxt(){const g=cfg('garantia');return g==='nenhuma'?'':(g||'90 dias para peças e serviços')}
+function okSemValor(perg){const z=(D.serv||[]).filter(s=>!s.p&&!s.v);if(!z.length)return true;
+  return confirm((z.length>1?z.length+' itens estão':'1 item está')+' sem preço de peça e sem mão de obra ('+z.map(s=>s.d).join(', ')+') e vai'+(z.length>1?'ão':'')+' aparecer como R$ 0,00 para o cliente. '+perg)}
+
+// ---------- arquivos (PDF, fotos, cópia de segurança): WhatsApp no Android, compartilhar no iPhone
+function b64Bytes(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+function deB64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function enviaArquivos(arqs,texto,zap,whats){
+  const lista=arqs.map(a=>({nome:a.nome,mime:a.mime,b64:a.b64||b64Bytes(a.bytes)}));
+  window.__arqs={lista,texto:texto||'',zap:numZap(zap||''),whats:whats!==false};
+  if(temAndroid&&Android.compartilhar){if(Android.compartilhar(JSON.stringify({texto:texto||'',zap:numZap(zap||''),whatsapp:whats!==false,arquivos:lista})))return true;toast('Não consegui preparar o arquivo.');return false}
+  try{const fs=lista.map(a=>new File([deB64(a.b64)],a.nome,{type:a.mime}));
+    if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,text:texto||''});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+  if(!window.URL||!URL.createObjectURL)return false;
+  lista.forEach(a=>{const u=URL.createObjectURL(new Blob([deB64(a.b64)],{type:a.mime})),l=document.createElement('a');l.href=u;l.download=a.nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});
+  toast('Arquivo baixado. Anexe no WhatsApp.',4000); return true;
+}
+
+// ---------- PDF com a logo e a cor da oficina (gerado no próprio aparelho, sem internet)
+const PDF_EX={'€':128,'‚':130,'„':132,'…':133,'‰':137,'Š':138,'‹':139,'Œ':140,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'Ÿ':159};
+function pdfLimpa(t){return String(t||'').replace(/▪️?/g,'•').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}][️‍]*\s?/gu,'').replace(/[️‍]/g,'')}
+function pdfCod(t){const r=[];for(const ch of String(t)){const c=ch.codePointAt(0);if((c>=32&&c<127)||(c>=160&&c<=255))r.push(c);else if(PDF_EX[ch])r.push(PDF_EX[ch]);else if(c===9)r.push(32)}return r}
+function pdfLarg(cs,b,sz){const w=b?PDF_W.b:PDF_W.r;let s=0;for(const c of cs)s+=w[c-32]||500;return s*sz/1000}
+function pdfStr(cs){let s='(';for(const c of cs){if(c===40||c===41||c===92)s+='\\'+String.fromCharCode(c);else if(c>126||c<32)s+='\\'+c.toString(8).padStart(3,'0');else s+=String.fromCharCode(c)}return s+')'}
+function logoJpeg(){return new Promise(ok=>{try{const c=document.createElement('canvas'),g=c.getContext&&c.getContext('2d');if(!g)return ok(null);
+  const im=new Image(),fim=setTimeout(()=>ok(null),2500);
+  im.onload=()=>{try{const s=180;c.width=c.height=s;g.fillStyle='#fff';g.fillRect(0,0,s,s);const k=Math.min(s/im.width,s/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(s-w)/2,(s-h)/2,w,h);
+    const u=c.toDataURL('image/jpeg',0.9);clearTimeout(fim);ok({w:s,h:s,bytes:deB64(u.split(',')[1])})}catch(e){clearTimeout(fim);ok(null)}};
+  im.onerror=()=>{clearTimeout(fim);ok(null)};im.src=cfg('logo')||'logo.png'}catch(e){ok(null)}})}
+async function pdfTexto(texto,titulo,logo){
+  const W=595,H=842,M=42,SZ=10.5,LD=14.6,cor=hexRgb(cfg('cor'))||[30,136,229],lg=logo===undefined?await logoJpeg():logo;
+  const pags=[];let cs='',y=0;
+  const f3=v=>String(Math.round(v*100)/100), c01=c=>c.map(v=>f3(v/255)).join(' ');
+  const tx=(x,yy,s,b,sz,rgb)=>{const c=typeof s==='string'?pdfCod(s):s;cs+='BT '+(rgb||'0.13 0.15 0.18')+' rg /'+(b?'F2':'F1')+' '+sz+' Tf '+f3(x)+' '+f3(yy)+' Td '+pdfStr(c)+' Tj ET\n'};
+  const nova=()=>{if(cs)pags.push(cs);cs='';
+    if(!pags.length){cs+=c01(cor)+' rg 0 '+(H-90)+' '+W+' 90 re f\n';let x=M;
+      if(lg){cs+='1 1 1 rg '+(M-3)+' '+(H-78)+' 66 66 re f\nq 60 0 0 60 '+M+' '+(H-75)+' cm /Im1 Do Q\n';x=M+76}
+      tx(x,H-42,pdfLimpa(loja()),true,19,'1 1 1');tx(x,H-63,pdfLimpa(titulo),false,11,'1 1 1');y=H-122}
+    else{cs+=c01(cor)+' rg 0 '+(H-40)+' '+W+' 40 re f\n';tx(M,H-25,pdfLimpa(loja()+' · '+titulo),true,10,'1 1 1');y=H-70}};
+  nova();
+  let linhas=String(texto||'').split('\n');
+  if((linhas[0]||'').replace(/\*/g,'').trim().toUpperCase().startsWith(loja().toUpperCase()))linhas=linhas.slice(1);
+  while(linhas.length&&!linhas[0].trim())linhas.shift();
+  for(const raw of linhas){
+    if(y<M+40)nova();
+    if(/^\s*━+\s*$/.test(raw)){y-=2;cs+='0.78 0.8 0.84 RG 0.8 w '+M+' '+f3(y+6)+' m '+(W-M)+' '+f3(y+6)+' l S\n';y-=10;continue}
+    const ln=pdfLimpa(raw); if(!ln.trim()){y-=LD*0.55;continue}
+    const ind=ln.match(/^ */)[0].length*2.4, x0=M+ind, pal=[];
+    ln.trim().split(/(\*[^*\n]+\*)/).forEach(seg=>{if(!seg)return;const b=/^\*[^*]+\*$/.test(seg),t=b?seg.slice(1,-1):seg;
+      t.split(/(\s+)/).forEach(w=>{if(w)pal.push({c:pdfCod(/^\s+$/.test(w)?' ':w),b})})});
+    let x=x0,ini=true;
+    for(const p of pal){if(!p.c.length)continue;const esp=p.c.length===1&&p.c[0]===32,w=pdfLarg(p.c,p.b,SZ);
+      if(esp){if(!ini)x+=w;continue}
+      if(x+w>W-M&&!ini){y-=LD;if(y<M+30)nova();x=x0+10}
+      tx(x,y,p.c,p.b,SZ);x+=w;ini=false}
+    y-=LD;
+  }
+  pags.push(cs);
+  const np=pags.length;
+  pags.forEach((p,i)=>{cs='';tx(M,24,'Gerado com o app HeGu Diagnósticos',false,8,'0.55 0.57 0.6');const pg='Página '+(i+1)+' de '+np;tx(W-M-pdfLarg(pdfCod(pg),false,8),24,pg,false,8,'0.55 0.57 0.6');pags[i]=p+cs});
+  const enc=new TextEncoder(),partes=[],offs=[];let tam=0;
+  const add=d=>{const u=typeof d==='string'?enc.encode(d):d;partes.push(u);tam+=u.length};
+  const obj=(n,corpo)=>{offs[n]=tam;add(n+' 0 obj\n');add(corpo);add('\nendobj\n')};
+  add(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));
+  const base=lg?6:5, kids=pags.map((_,i)=>(base+2*i)+' 0 R').join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+np+' >>');
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  if(lg){offs[5]=tam;add('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+lg.w+' /Height '+lg.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+lg.bytes.length+' >>\nstream\n');add(lg.bytes);add('\nendstream\nendobj\n')}
+  pags.forEach((p,i)=>{const id=base+2*i;
+    obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>'+(lg?' /XObject << /Im1 5 0 R >>':'')+' >> /Contents '+(id+1)+' 0 R >>');
+    obj(id+1,'<< /Length '+p.length+' >>\nstream\n'+p+'\nendstream')});
+  const n=base+2*np, xr=tam;
+  let x='xref\n0 '+n+'\n0000000000 65535 f \n';for(let i=1;i<n;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  add(x+'trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(tam);let o=0;partes.forEach(u=>{out.set(u,o);o+=u.length});return out;
+}
+$('cliPdf').onclick=async()=>{if(!okSemValor('Enviar assim mesmo?'))return;const b=await pdfTexto(D.msgCli||msgCliente(),'Orçamento nº '+D.id+' · '+hoje());
+  if(await enviaArquivos([{nome:'Orcamento-'+(D.placa||'')+'-'+D.id+'.pdf',mime:'application/pdf',bytes:b}],'Orçamento '+D.id+' – '+loja(),D.tel)){D.enviadoCli=true;salvaOS()}};
+$('apPdf').onclick=async()=>{leAprov();salvaOS();const b=await pdfTexto(relatorioAprov(),'Relatório de aprovação · Orçamento nº '+D.id);
+  enviaArquivos([{nome:'Aprovacao-'+(D.placa||'')+'-'+D.id+'.pdf',mime:'application/pdf',bytes:b}],'Relatório de aprovação – '+loja(),D.tel)};
+
+// ---------- cópia de segurança
+function dadosBackup(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hegu_diag_')&&!/^hegu_diag_(ultimoLink|linkPendente|estado)$/.test(k))d[k]=localStorage.getItem(k)}
+  return {app:'hegu-diagnosticos',v:1,data:new Date().toISOString(),loja:cfg('loja'),dados:d}}
+async function fazBackup(){const t=JSON.stringify(dadosBackup()),d=new Date(),nome='hegu-diagnosticos-copia-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+  if(await enviaArquivos([{nome,mime:'application/json',bytes:new TextEncoder().encode(t)}],'Cópia de segurança do HeGu Diagnósticos – '+loja()+' – '+hoje(),'',false)){
+    cfg('ultimoBackup',String(Date.now()));toast('Escolha onde guardar a cópia (Google Drive, WhatsApp para você mesmo...).',4500);
+    if($('cfgBackupInfo'))$('cfgBackupInfo').textContent='Última cópia: '+hoje();avisoCfg()}}
+function restaura(txt){let b=null;try{b=JSON.parse(txt)}catch(e){}
+  if(!b||b.app!=='hegu-diagnosticos'||!b.dados||typeof b.dados!=='object'){toast('Esse arquivo não é uma cópia do HeGu Diagnósticos.',4000);return false}
+  let n=0;try{n=JSON.parse(b.dados['hegu_diag_os']||'[]').length}catch(e){}
+  if(!confirm('Restaurar a cópia de '+new Date(b.data).toLocaleDateString('pt-BR')+(b.loja?' ('+b.loja+')':'')+' com '+n+' orçamento(s)? O que está neste aparelho será substituído.'))return false;
+  const meus=()=>{const r=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hegu_diag_'))r.push(k)}return r};
+  const ant={};meus().forEach(k=>ant[k]=localStorage.getItem(k));
+  try{meus().forEach(k=>localStorage.removeItem(k));Object.keys(b.dados).forEach(k=>{if(k.startsWith('hegu_diag_'))localStorage.setItem(k,String(b.dados[k]))})}
+  catch(e){meus().forEach(k=>localStorage.removeItem(k));Object.keys(ant).forEach(k=>{try{localStorage.setItem(k,ant[k])}catch(x){}});toast('Sem espaço no aparelho para restaurar. Nada foi mudado.',4500);return false}
+  toast('Cópia restaurada: '+n+' orçamento(s).',3500); if(!window.__semRecarregar)setTimeout(()=>location.reload(),1200); return true}
+$('cfgBackup').onclick=fazBackup;
+$('cfgRestaura').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='application/json,.json,text/plain';
+  f.onchange=()=>{const a=f.files&&f.files[0];if(!a)return;const rd=new FileReader();rd.onload=()=>restaura(String(rd.result));rd.readAsText(a)};f.click()};
+
+// ---------- várias autopeças: um preço por loja, o app usa o menor
+function forns(){const l=[];if(cfg('zapForn'))l.push({nome:'Principal',zap:cfg('zapForn')});
+  (cfg('forns')||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?)\s*[-–:]\s*(\+?[\d\s().-]{8,})$/);l.push(m?{nome:m[1].trim()||'Autopeças',zap:m[2].trim()}:{nome:x,zap:''})});
+  const v={};return l.filter(f=>{const k=f.nome.toLowerCase();if(v[k])return false;v[k]=1;return true})}
+function melhorCot(s){let b=null;Object.keys(s.cot||{}).forEach(n=>{const v=s.cot[n];if(v!=null&&(b===null||v<b.v))b={n,v}});return b}
+function cotacoes(s,r,pinta){const fs=forns();if(fs.length<2)return;s.cot=s.cot||{};
+  const d=document.createElement('div');d.className='cot';d.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin-top:8px';
+  const marca=()=>{const b=melhorCot(s);d.querySelectorAll('input').forEach(i=>i.classList.toggle('ok',!!b&&i.dataset.n===b.n))};
+  fs.forEach(f=>{const c=document.createElement('label');c.style.cssText='font-size:12px;margin:0;display:block';c.textContent=f.nome;
+    const i=document.createElement('input');i.setAttribute('inputmode','decimal');i.placeholder='R$';i.dataset.n=f.nome;i.style.cssText='margin-top:2px;padding:8px;font-size:15px';
+    i.value=s.cot[f.nome]!=null?moeda(s.cot[f.nome]):'';
+    i.addEventListener('focus',()=>{i.value=s.cot[f.nome]!=null?String(s.cot[f.nome].toFixed(2)).replace('.',','):''});
+    i.addEventListener('blur',()=>{const n=numBR(i.value);if(n==null)delete s.cot[f.nome];else s.cot[f.nome]=n;i.value=n!=null?moeda(n):'';
+      const b=melhorCot(s);if(b){s.c=b.v;s.forn=b.n;calcVenda(s)}else delete s.forn;marca();pinta();salvaOS()});
+    c.appendChild(i);d.appendChild(c)});
+  const l2=r.querySelector('.lin2');if(l2)l2.after(d);else r.appendChild(d);marca()}
+
+// ---------- histórico do carro
+function visitasDe(placa,exceto){const p=normPlaca(placa||'');if(!p)return [];return listaOS().filter(o=>o.id!==exceto&&!o.demo&&normPlaca(o.placa||'')===p).sort((a,b)=>quando(b)-quando(a))}
+function desenhaHist(){const l=D.placa&&!D.demo?visitasDe(D.placa,D.id):[];$('osHistBox').style.display=l.length?'block':'none';const bx=$('osHist');bx.innerHTML='';
+  l.slice(0,5).forEach(o=>{const its=(o.serv||[]).filter(s=>!o.aprovOk||s.ap===true||s.apP===true||s.apM===true).map(s=>s.q+' '+s.d);
+    const b=document.createElement('button');b.className='os-it';b.innerHTML='<span class="tx"><b></b><span></span></span>';
+    b.querySelector('b').textContent=(o.dataEnt||'')+(o.km?' · Km '+o.km:'')+' · '+statusOS(o).t;
+    b.querySelector('.tx>span').textContent=its.length?(o.aprovOk?'Feito: ':'Orçado: ')+its.slice(0,4).join(', ')+(its.length>4?'…':''):(o.demandas||'').slice(0,80);
+    b.onclick=()=>{abreOS(o.id);irHub()};bx.appendChild(b)})}
+
+// ---------- fotos das avarias pelo WhatsApp
+function fotosArqs(){return (D.fotos||[]).map((k,i)=>{let u='';try{u=localStorage.getItem(k)||''}catch(e){}const m=u.match(/^data:image\/(jpeg|png);base64,(.+)$/);
+  return m?{nome:'avaria-'+(D.placa||'carro')+'-'+(i+1)+(m[1]==='png'?'.png':'.jpg'),mime:'image/'+m[1],b64:m[2]}:null}).filter(Boolean)}
+$('osFotosEnv').onclick=()=>{const fs=fotosArqs();if(!fs.length){toast('Este orçamento não tem fotos.');return}
+  const txt='Fotos das avarias – placa '+(D.placa||'')+' – orçamento '+D.id+' – '+loja(),it=[],vai=z=>()=>{fechaFolha();enviaArquivos(fs,txt,z)};
+  if(ehBalcao()&&!soEu())mecs().forEach(m=>it.push({t:'🔧 '+m.nome,s:m.zap,fn:vai(m.zap)}));
+  if(!ehBalcao()&&cfg('zapBal'))it.push({t:'🧑‍💼 Balcão',s:cfg('zapBal'),fn:vai(cfg('zapBal'))});
+  if(D.tel)it.push({t:'👤 '+(D.cliente||'Cliente'),s:D.tel,fn:vai(D.tel)});
+  it.push({t:'Escolher o contato no WhatsApp',s:'',fn:vai('')});
+  abreFolha('Enviar '+fs.length+' foto(s) para',it)};
+
+// ---------- carro pronto e lembrete de revisão
+function msgPronto(){const nome=(D.cliente||'').split(' ')[0];
+  let m='Olá'+(nome?' '+nome:'')+'! Aqui é da *'+loja()+'*.\n\n🚗 Seu '+(veicTxt()?'*'+veicTxt()+'* ':'carro ')+'(placa *'+D.placa+'*) está *pronto* para retirar.';
+  if(D.aprovOk)m+='\n\n💵 *Total a pagar:* '+moeda(totFinal())+(D.pagamento?' ('+D.pagamento+')':'');
+  const g=garantiaTxt();if(g)m+='\n🛡️ *Garantia:* '+g;
+  const ag=cfg('agradCli')||AGRAD_CLI();if(ag)m+='\n\n'+ag;return m}
+function avisaPronto(){enviaZap(msgPronto(),D.tel);D.avisoPronto=Date.now();salvaOS();desenhaHub()}
+function mesesRetorno(){const r=cfg('retorno');return r===''?6:(+r||0)}
+function addMeses(t,m){const d=new Date(t);d.setMonth(d.getMonth()+m);return d.getTime()}
+function retornosPendentes(){const m=mesesRetorno();if(!m||!ehBalcao())return [];const ult={};
+  listaOS().filter(o=>!o.demo).forEach(o=>{const p=normPlaca(o.placa||'');if(p&&(!ult[p]||quando(o)>quando(ult[p])))ult[p]=o});
+  return Object.keys(ult).map(k=>ult[k]).filter(o=>(o.aprovOk||o.regOk)&&o.tel&&!o.retornoEnviado&&addMeses(quando(o),m)<=Date.now()).sort((a,b)=>quando(a)-quando(b))}
+function msgRetorno(o){const nome=(o.cliente||'').split(' ')[0],v=[o.marca,o.modelo].filter(Boolean).join(' '),m=mesesRetorno();
+  return 'Olá'+(nome?' '+nome:'')+'! Aqui é da *'+loja()+'*.\n\nJá faz '+m+' '+(m===1?'mês':'meses')+' que o seu '+(v?'*'+v+'* ':'carro ')+'(placa *'+o.placa+'*) passou por aqui. Que tal agendar uma revisão? 🚗\n\nÉ só responder esta mensagem que a gente combina o melhor dia.'}
+function marcaRetorno(id){const l=listaOS(),o=l.find(x=>x.id===id);if(o){o.retornoEnviado=Date.now();gravaLista(l)}if(D.id===id)D.retornoEnviado=Date.now();desenhaRetornos()}
+function desenhaRetornos(){const l=retornosPendentes(),bx=$('iniRet');$('iniRetBox').style.display=l.length?'block':'none';bx.innerHTML='';
+  l.slice(0,10).forEach(o=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)';
+    r.innerHTML='<span style="flex:1;font-size:14px;line-height:1.3"><b></b><br><small></small></span><button class="btn pri" style="flex:0 0 auto;margin:0;padding:8px 12px;font-size:14px">Enviar</button><button class="btn lin" style="flex:0 0 auto;margin:0;padding:8px 10px;font-size:14px" aria-label="Dispensar">✕</button>';
+    r.querySelector('b').textContent=(o.placa||'')+' · '+(o.cliente||'(sem nome)');
+    r.querySelector('small').textContent='Última visita '+(o.dataEnt||'')+([o.marca,o.modelo].filter(Boolean).length?' · '+[o.marca,o.modelo].filter(Boolean).join(' '):'');
+    const bs=r.querySelectorAll('button');bs[0].onclick=()=>{enviaZap(msgRetorno(o),o.tel);marcaRetorno(o.id)};bs[1].onclick=()=>{if(confirm('Não lembrar '+(o.cliente||'este cliente')+' desta vez?'))marcaRetorno(o.id)};
+    bx.appendChild(r)})}
+
+// ---------- relatório do mês
+let relRef=null;
+function abreRel(){const d=new Date();if(!relRef)relRef={a:d.getFullYear(),m:d.getMonth()};desenhaRel();ir('tRel')}
+$('relAnt').onclick=()=>{relRef.m--;if(relRef.m<0){relRef.m=11;relRef.a--}desenhaRel()};
+$('relProx').onclick=()=>{relRef.m++;if(relRef.m>11){relRef.m=0;relRef.a++}desenhaRel()};
+function totaisOS(o){const L=o.serv||[];let orc=0,ap=0,mo=0,rec=0,custo=0;
+  L.forEach(s=>{orc+=(s.p||0)+(s.v||0);const a1=aprP(s),a2=aprM(s);ap+=a1+a2;mo+=a2;rec+=recP(s)+recM(s);if(a1&&s.c!=null)custo+=s.c});
+  const desc=Math.min(o.desconto||0,ap);return {orc,ap,mo,rec,desc,final:Math.max(0,ap-desc),lucro:L.reduce((t,s)=>t+(aprP(s)&&s.c!=null?aprP(s)-s.c:0),0)}}
+function dadosRel(a,m){const l=listaOS().filter(o=>{if(o.demo)return false;const t=new Date(quando(o));return t.getFullYear()===a&&t.getMonth()===m});
+  const r={n:l.length,env:0,orc:0,apN:0,ap:0,final:0,rec:0,desc:0,lucro:0,concl:0,mec:{}};
+  l.forEach(o=>{const t=totaisOS(o);if(o.pecasOk){r.env++;r.orc+=t.orc}if(o.aprovOk){r.apN++;r.ap+=t.ap;r.final+=t.final;r.rec+=t.rec;r.desc+=t.desc;r.lucro+=t.lucro}if(o.regOk)r.concl++;
+    const mn=o.mecanico||o.mecanicoDest||'';if(mn&&o.diagOk){const x=r.mec[mn]=r.mec[mn]||{n:0,mo:0};x.n++;if(o.aprovOk)x.mo+=t.mo}});
+  return r}
+function textoRel(a,m){const r=dadosRel(a,m),pc=v=>Math.round(v*100)+'%';
+  let t='*'+loja().toUpperCase()+'*\n📊 *RELATÓRIO DE '+MESES[m].toUpperCase()+' '+a+'*\n\n';
+  t+='*Carros atendidos:* '+r.n+'\n*Orçamentos enviados ao cliente:* '+r.env+' · '+moeda(r.orc)+'\n*Aprovados:* '+r.apN+' · '+moeda(r.final)+' a receber\n';
+  if(r.apN)t+='*Ticket médio:* '+moeda(r.final/r.apN)+'\n';
+  if(r.orc)t+='*Aprovação:* '+pc(r.ap/r.orc)+' do valor orçado\n';
+  t+='*Recusado pelos clientes:* '+moeda(r.rec)+'\n';if(r.desc)t+='*Descontos dados:* '+moeda(r.desc)+'\n';
+  t+='*Concluídos:* '+r.concl;
+  const ms=Object.keys(r.mec).sort((x,y)=>r.mec[y].mo-r.mec[x].mo);
+  if(ms.length)t+='\n\n🔧 *POR MECÂNICO*\n'+ms.map(k=>'• '+k+': '+r.mec[k].n+' carro(s) · M.O. aprovada '+moeda(r.mec[k].mo)).join('\n');
+  return {t,r}}
+function desenhaRel(){const {t,r}=textoRel(relRef.a,relRef.m);$('relMes').textContent=MESES[relRef.m]+' '+relRef.a;
+  $('relCorpo').innerHTML='<div class="msg"></div>'+(r.apN?'<div class="tot-linha" style="margin-top:10px"><span>Lucro nas peças aprovadas 🔒</span><b></b></div>':'');
+  $('relCorpo').querySelector('.msg').innerHTML=fmtWA(t);if(r.apN)$('relCorpo').querySelector('b:last-child').textContent=moeda(r.lucro)}
+$('relZap').onclick=()=>enviaZap(textoRel(relRef.a,relRef.m).t,'');
+$('relCopiar').onclick=()=>copia(textoRel(relRef.a,relRef.m).t);
+
+// ---------- orçamento de exemplo
+function criaDemo(){novaOS();
+  Object.assign(D,{demo:true,placa:'EXE1A23',marca:'Volkswagen',modelo:'Gol 1.0',ano:'2018',cliente:'Cliente Exemplo',km:'98.500',
+    demandas:'Barulho ao passar em buraco e freio rangendo',ck:{alarme:'Não',direcao:'Hidráulica',cambio:'Manual',freio:'Normal',ar:'Com',rodas:'Ferro',nivel:'1/2'},
+    preOk:true,atendente:cfg('nome'),mecanico:soEu()?cfg('nome'):'Mecânico Exemplo',enviadaMec:!soEu(),
+    serv:[{q:'2',d:'Bieleta dianteira',v:80,c:45,l:60,p:72},{q:'1',d:'Jogo de pastilhas dianteiras',v:90,c:110,l:50,p:165},{q:'1',d:'Alinhamento e balanceamento',v:120}],
+    expl:'As bieletas estão com folga e fazem o barulho nos buracos. As pastilhas estão no fim e já riscam o disco.',
+    riscos:'Com as pastilhas no fim, o carro demora mais para frear.',diagOk:true,pecasOk:true});
+  salvaOS();pilha=['tIni'];irHub();toast('Orçamento de EXEMPLO. Toque nas etapas para ver como funciona. Depois é só excluir.',6000)}
+
+// ---------- versão web (iPhone): o orçamento chega no endereço da página
+function linkNoEndereco(){if(temAndroid)return;const h=location.hash||'';if(!/^#[JZ][A-Za-z0-9_-]{8,}$/.test(h))return;
+  const u=HOST_LINK+h.slice(1);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(!cfg('papel')||!cfg('loja')){cfg('linkPendente',u);toast('Configure a oficina primeiro. Depois o orçamento abre sozinho.',4500);return}
+  recebe(u,'link')}
+
+// ---------- inicio do app
+document.querySelectorAll('input,textarea').forEach(e=>e.setAttribute('autocomplete','off'));
+if(!cfg('papel')||!cfg('loja')){ir('tBv',true);ajustaBv()} else ir('tIni',true);
+window.addEventListener('load',()=>setTimeout(()=>{verificaRetorno();aoLink();linkNoEndereco();setTimeout(checaClipboard,700)},250));
+setTimeout(()=>{carregaTess().then(()=>worker('eng')).catch(()=>{})},2500);
+
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

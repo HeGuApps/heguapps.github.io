@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeGu Diagnósticos · orçamentos para oficinas</title><meta name="theme-color" content="#1565C0"><link rel="icon" href="icone-192.png">
+<meta property="og:title" content="HeGu Diagnósticos"><meta property="og:description" content="Orçamento da oficina pelo WhatsApp, do balcão ao mecânico e ao cliente."><meta property="og:image" content="icone-192.png">
+<style>body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f4f6fb;color:#16213a}
+.top{background:linear-gradient(135deg,#0d1b3e,#1565C0);color:#fff;padding:28px 20px 34px;text-align:center}
+.top img{width:84px;height:84px;border-radius:20px}h1{margin:12px 0 4px;font-size:24px}.top p{margin:0;opacity:.9}
+main{max-width:520px;margin:-18px auto 30px;padding:0 16px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.08);margin-bottom:14px}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:17px;padding:15px;border-radius:12px;margin:10px 0}
+.p{background:#1565C0;color:#fff}.s{background:#E3F2FD;color:#1565C0}small{color:#66708a;display:block;line-height:1.4}ul{padding-left:20px;line-height:1.6;margin:6px 0}
+#orc{display:none}</style></head><body>
+<div class="top"><img src="icone-192.png" alt=""><h1>HeGu Diagnósticos</h1><p>Orçamento da oficina pelo WhatsApp</p></div>
+<main>
+<div class="card" id="orc"><b>📩 Você recebeu um orçamento</b><small>Toque abaixo para abrir no aplicativo.</small>
+<a class="b p" id="abrirApp" href="#">Abrir no aplicativo</a><a class="b s" id="abrirWeb" href="#">Abrir no navegador (iPhone ou sem o app)</a></div>
+<div class="card"><b>Do balcão ao cliente, sem papel</b><ul>
+<li>Checklist de entrada com fotos das avarias</li><li>Diagnóstico do mecânico por voz</li><li>Orçamento com a logo da oficina, em mensagem ou PDF</li>
+<li>Aprovação item por item e relatório do mês</li><li>Funciona sem internet. Os dados ficam no seu aparelho.</li></ul></div>
+<div class="card"><b>Instalar</b>
+<a class="b p" href="../#hegu-diagnosticos">📱 Baixar para Android</a>
+<a class="b s" href="app/">🍎 Usar no iPhone</a>
+<small>No Android, permita instalar apps desta fonte quando o celular pedir.<br>No iPhone, abra pelo Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".</small></div>
+<small style="text-align:center">HeGu Apps · Aplicativos para festas, família e seu negócio</small>
+</main>
+<script>
+(function(){var h=location.hash||'';if(!/^#[JZ][A-Za-z0-9_-]{8,}$/.test(h))return;var p=h.slice(1);
+ var web=location.origin+location.pathname.replace(/[^\/]*$/,'')+'app/#'+p;
+ var android=/Android/i.test(navigator.userAgent);
+ var intent='intent://abrir/'+p+'#Intent;scheme=hegudiag;package=com.heguapps.diagnosticos;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+ document.getElementById('orc').style.display='block';
+ document.getElementById('abrirApp').href=android?intent:web;document.getElementById('abrirWeb').href=web;
+ if(!android){location.replace(web);return}
+ setTimeout(function(){location.href=intent},300);
+})();
+</script></body></html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HeGu Apps · Aplicativos para festas, família e seu negócio</title>
+<meta name="claude:search" content="Site da HeGu Apps com a vitrine de aplicativos Android para festas, família e negócios. A pessoa filtra por tipo, abre a ficha de cada app e baixa o arquivo de instalação. Fundo azul-marinho, detalhes em azul-claro e vermelho, ícones redondos dos apps.">
+<meta name="description" content="Aplicativos HeGu para Android: DJ e karaokê para a festa, jogos e histórias para as crianças, e ferramentas para o seu negócio e o dia a dia. Baixe direto do site.">
+<meta name="theme-color" content="#06213f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HeGu Apps">
+<meta property="og:description" content="Aplicativos para festas, família e seu negócio.">
+<meta property="og:image" content="https://heguapps.github.io/icones/hegu-dj.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/hegu-dj.png">
+<style>
+@font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--or:#5cc8ff;--verm:#d8122a;--tinta:#06213f;--fundo:#f4f8fc;--cartao:#fff;--texto:#0d1b2a;--suave:#4f6072;--linha:#dde6ef;--raio:18px}
+@media (prefers-color-scheme:dark){:root{--fundo:#041427;--cartao:#0a2341;--texto:#eaf3fb;--suave:#9db2c7;--linha:#173a5e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--tinta);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Unbounded;font-weight:700;font-size:18px}
+.marca svg{width:30px;height:30px}
+.marca b{color:var(--or);font-weight:700}
+nav.menu{margin-left:auto;display:flex;gap:18px;font-size:15px}
+nav.menu a{text-decoration:none;opacity:.9}
+nav.menu a:hover{color:var(--or)}
+@media (max-width:620px){nav.menu{gap:12px;font-size:14px}nav.menu .op{display:none}}
+.hero{background:var(--tinta);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-top:48px;padding-bottom:72px}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero h1 i{font-style:normal;color:#ff5a6e}
+.hero p{font-size:18px;color:#c9daea;max-width:520px;margin:18px 0 26px}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.bt{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.bt.pri{background:var(--verm);color:#fff}
+.bt.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.bt.cla{background:var(--or);color:var(--tinta)}
+.bt:focus-visible,.f button:focus-visible,.card:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.vitrine{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vitrine img{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.vitrine img:nth-child(odd){transform:translateY(14px)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:32px;padding-bottom:56px}.vitrine{grid-template-columns:repeat(6,1fr);gap:10px}.vitrine img:nth-child(n+13){display:none}}
+.onda{position:absolute;left:0;right:0;bottom:-1px;height:40px;width:100%}
+section{padding:56px 0}
+.tit{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tit h2{font-size:clamp(22px,3.4vw,32px)}
+.tit p{margin:6px 0 0;color:var(--suave)}
+.f{display:flex;gap:8px;flex-wrap:wrap}
+.f button{border:1px solid var(--linha);background:var(--cartao);color:var(--texto);border-radius:999px;padding:8px 14px;font:500 14px Figtree;cursor:pointer}
+.f button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+@media (prefers-color-scheme:dark){.f button[aria-pressed=true]{background:var(--or);color:var(--tinta);border-color:var(--or)}}
+.grupo h3{font-size:18px;margin:30px 0 14px;color:var(--suave);font-weight:600}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;cursor:pointer;color:inherit;font:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(6,33,63,.12)}
+.card img{width:58px;height:58px;border-radius:22%;flex:none}
+.card b{display:block;font-size:16px}
+.card span.fr{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.etq{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-top:8px;margin-right:4px;background:rgba(92,200,255,.18);color:#0a6a9c}
+.etq.breve{background:rgba(216,18,42,.12);color:var(--verm)}
+.hero p.promo{display:inline-block;background:var(--verm);color:#fff;font-weight:700;font-size:16px;border-radius:8px;padding:6px 12px;margin:-8px 0 22px}.hero p.promo[hidden]{display:none}
+@media (prefers-color-scheme:dark){.etq{color:var(--or)}.etq.breve{color:#ff7183}}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--cartao);color:var(--texto)}
+dialog::backdrop{background:rgba(2,12,24,.6)}
+.ficha{padding:24px}
+.ficha .cab{display:flex;gap:16px;align-items:center}
+.ficha .cab img{width:76px;height:76px;border-radius:22%}
+.ficha h2{font-size:22px}
+.ficha .plat{color:var(--suave);font-size:14px;margin-top:4px}
+.ficha ul{padding-left:20px}
+.ficha .nota{background:rgba(92,200,255,.12);border-left:4px solid var(--or);padding:10px 12px;border-radius:8px;font-size:14px}
+.ficha .ac{font-size:14px;color:var(--suave)}
+.baixa{margin-top:18px;padding:16px;border-radius:14px;background:var(--fundo);border:1px solid var(--linha)}
+.baixa .bts{margin-bottom:10px}
+.compra{padding-left:20px;margin:10px 0}.compra li{margin:8px 0}.bt.mini{padding:6px 12px;font-size:14px;margin-left:6px}
+.baixa small{display:block;color:var(--suave);font-size:13px;word-break:break-all}
+.fecha{position:sticky;top:0;float:right;margin:10px;border:0;background:var(--fundo);color:var(--texto);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.emp{background:var(--cartao);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.sol{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.sol article{border:1px solid var(--linha);border-radius:var(--raio);padding:18px;background:var(--fundo)}
+.sol .ramo{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--verm)}
+.sol h3{font-size:18px;margin:6px 0}
+.sol p{margin:0 0 10px;color:var(--suave)}
+.tela{background:var(--tinta);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;margin:12px 0}
+.tela b{display:block;color:var(--or);margin-bottom:6px}
+.tela div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.1);padding:5px 0}
+.sol small{display:block;color:var(--suave);font-size:13px;margin-top:8px}
+.sol .lk{font-weight:600;color:#0a6a9c}
+@media (prefers-color-scheme:dark){.sol .lk{color:var(--or)}}
+.pedido{margin-top:28px;display:grid;gap:12px;grid-template-columns:1fr 1fr;background:var(--tinta);color:#fff;border-radius:22px;padding:22px}
+.pedido h3{grid-column:1/-1;font-size:20px}
+.pedido label{display:grid;gap:4px;font-size:14px;color:#c9daea}
+.pedido input,.pedido select,.pedido textarea{font:16px Figtree;border-radius:10px;border:0;padding:10px;width:100%}
+.pedido .full{grid-column:1/-1}
+@media (max-width:620px){.pedido{grid-template-columns:1fr}}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:p}
+.passos div{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px}
+.passos div::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verm);color:#fff;font-weight:700;margin-bottom:8px}
+.regras{margin-top:18px;display:grid;gap:8px}
+.regras p{margin:0;padding:10px 14px;border-radius:10px;background:rgba(92,200,255,.12)}
+footer{background:var(--tinta);color:#c9daea;padding:30px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{color:#fff}
+.aviso-ok{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:50}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="marca" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2b52"/><circle cx="32" cy="32" r="21" fill="none" stroke="#5cc8ff" stroke-width="4" stroke-dasharray="110 22" transform="rotate(-70 32 32)"/><circle cx="32" cy="32" r="11" fill="none" stroke="#5cc8ff" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#d8122a"/></svg><span>HeGu <b>Apps</b></span></a>
+<nav class="menu"><a href="#apps">Apps</a><a href="#empresas">Seu negócio</a><a class="op" href="#baixar">Como baixar</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<h1>Aplicativos para <em>festas</em>, <em>família</em> e <i>seu negócio</i></h1>
+<p>DJ e karaokê para a festa, jogos e histórias para as crianças, e ferramentas para o seu negócio e o dia a dia. Baixe direto daqui, sem cadastro e sem loja.</p>
+<p class="promo" id="promo" hidden></p>
+<div class="bts"><a class="bt pri" href="#apps">Ver os apps</a><a class="bt sec" href="#empresas">App para o meu negócio</a></div>
+</div>
+<div class="vitrine" id="vitrine" aria-hidden="true"></div>
+</div>
+<svg class="onda" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C240 0 480 40 720 22S1200 4 1440 22V40H0Z" fill="var(--fundo)"/></svg>
+</div>
+
+<main>
+<section id="apps"><div class="wrap">
+<div class="tit"><div><h2>Nossos apps</h2><p>Toque num app para ver o que ele faz e baixar.</p></div>
+<div class="f" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
+<div id="lista"></div>
+</div></section>
+
+<section id="empresas" class="emp"><div class="wrap">
+<div class="tit"><div><h2>App para o seu negócio</h2><p>Comércio, serviço, restaurante, delivery, oficina ou obra: a HeGu adapta um app ao jeito do seu negócio. Cada cliente recebe a sua versão, com o próprio nome, logo e cores.</p></div></div>
+<div class="sol" id="sol"></div>
+<form class="pedido" id="pedido">
+<h3>Quero um app para o meu negócio</h3>
+<label>Nome do negócio<input name="empresa" required autocomplete="organization"></label>
+<label>Tipo de negócio<select name="ramo"><option>Comércio e loja</option><option>Restaurante, pizzaria ou delivery</option><option>Salão, clínica ou estética</option><option>Serviços</option><option>Oficina</option><option>Construção</option><option>Outro</option></select></label>
+<label>Ponto de partida<select name="base" id="base"></select></label>
+<label>Quantas pessoas vão usar<input name="pessoas" inputmode="numeric"></label>
+<label class="full">O que o app precisa resolver<textarea name="obs" rows="3"></textarea></label>
+<div class="full bts"><button class="bt cla" type="submit">Montar meu pedido</button></div>
+<p class="full" style="margin:0;font-size:13px;color:#c9daea">O botão copia o pedido e abre o Instagram da HeGu Apps. É só colar na mensagem.</p>
+</form>
+</div></section>
+
+<section id="baixar"><div class="wrap">
+<div class="tit"><div><h2>Como baixar com segurança</h2><p>Os apps HeGu são baixados direto deste site, sem loja no meio. Os grátis baixam na hora; os pagos são liberados depois do Pix.</p></div></div>
+<div class="passos">
+<div><b>Baixe só daqui</b><br>Use sempre o endereço heguapps.github.io. Cada app mostra a versão, o tamanho e o código SHA-256 do arquivo.</div>
+<div><b>Permita a instalação</b><br>No primeiro download, o Android pergunta se o navegador pode instalar apps. Toque em Configurações, ligue a opção e volte.</div>
+<div><b>Deixe o Play Protect analisar</b><br>Se o Android oferecer, toque em Analisar app. Os apps HeGu não pedem para desligar o Play Protect.</div>
+<div><b>Apps pagos</b><br>Pague pelo Pix com a chave mostrada na ficha do app e mande o comprovante por e-mail ou pelo Instagram. Você recebe o link do app assim que o pagamento cair.</div>
+<div><b>Atualize por cima</b><br>Para uma versão nova, baixe e instale por cima. Seus dados continuam no celular.</div>
+</div>
+<div class="regras">
+<p><b>No iPhone:</b> o HeGu Diagnósticos e o HeGu Pagode Bomba funcionam no navegador, e os convidados do HeGu DJ e do HeGuKÊ entram pelo link do convite.</p>
+<p><b>Sem senha e sem cartão por mensagem:</b> a HeGu Apps nunca pede senha, código ou dados de cartão por WhatsApp, Instagram ou e-mail.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© <span id="ano"></span> HeGu Apps</span>
+<span id="redes"></span>
+<span>Apps para Android. Nenhum app tem ligação com as marcas citadas nas descrições.</span>
+</div></footer>
+
+<dialog id="ficha" aria-labelledby="f-nome"><button class="fecha" id="fecha" aria-label="Fechar">×</button><div class="ficha" id="ficha-c"></div></dialog>
+<div class="aviso-ok" id="ok" role="status"></div>
+
+<script src="apps.js"></script>
+<script src="empresas.js"></script>
+<script>
+const REDES={"Instagram @heguapps":"https://www.instagram.com/heguapps/"};
+const IG="https://www.instagram.com/heguapps/";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const APPS=window.APPS||[],SOL=window.SOLUCOES||[],PIX=window.PIX||"",PROMO=window.PROMO||"";
+const GRUPOS=["Festa e música","Família e crianças","Seu negócio","Dia a dia"];
+let filtro="Todos";
+$("#ano").textContent=new Date().getFullYear();
+$("#redes").innerHTML=Object.entries(REDES).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join(" · ");
+$("#vitrine").innerHTML=APPS.filter(a=>a.download).slice(0,16).map(a=>`<img src="${esc(a.icone)}" alt="" loading="lazy">`).join("");
+function filtros(){
+  $("#filtros").innerHTML=["Todos",...GRUPOS].map(g=>`<button type="button" aria-pressed="${g===filtro}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+}
+function etiquetas(a){
+  let t=a.plat.map(p=>`<span class="etq">${esc(p)}</span>`).join("");
+  if(!a.download) t+=`<span class="etq breve">${a.preparo?"Em preparação":"Em breve"}</span>`;
+  if(a.download&&a.download.preco) t+=`<span class="etq">R$ ${Number(a.download.preco).toFixed(2).replace(".",",")}${PROMO?" na estreia":""}</span>`;
+  else if(a.download) t+=`<span class="etq">Grátis</span>`;
+  return t;
+}
+function lista(){
+  const gs=filtro==="Todos"?GRUPOS:[filtro];
+  $("#lista").innerHTML=gs.map(g=>{
+    const it=APPS.filter(a=>a.grupo===g);
+    return `<div class="grupo"><h3>${esc(g)}</h3><div class="grade">${it.map(a=>`<button class="card" type="button" data-id="${esc(a.id)}"><img src="${esc(a.icone)}" alt="" loading="lazy"><span><b>${esc(a.nome)}</b><span class="fr">${esc(a.frase)}</span>${etiquetas(a)}</span></button>`).join("")}</div></div>`;
+  }).join("");
+}
+function tam(b){return b>1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.round(b/1024)+" KB"}
+function baixar(a){
+  const d=a.download;
+  const ex=a.extra?`<a class="bt sec" style="color:inherit;box-shadow:inset 0 0 0 2px var(--linha)" href="${esc(a.extra[1])}">${esc(a.extra[0])}</a>`:"";
+  if(!d) return `<div class="baixa"><b>${a.preparo?"Em preparação":"Em breve"}</b><p style="margin:6px 0">Este app ainda não está disponível para download. Siga o Instagram da HeGu Apps para saber quando sair.</p>${ex?`<div class="bts">${ex}</div>`:""}</div>`;
+  if(d.preco){
+    const v="R$ "+Number(d.preco).toFixed(2).replace(".",",");
+    return `<div class="baixa"><b style="font-size:20px">${v}</b>${PROMO?` <span class="etq breve">${esc(PROMO)}</span>`:""}
+    <ol class="compra"><li>Pague ${v} pelo Pix para a chave <b>${esc(PIX)}</b> <button class="bt cla mini" type="button" data-pix>Copiar chave</button></li>
+    <li>Mande o comprovante com o nome do app (<b>${esc(a.nome)}</b>) para o e-mail <b>${esc(PIX)}</b> ou no Instagram <a href="${IG}" target="_blank" rel="noopener">@heguapps</a>.</li>
+    <li>Assim que o Pix cair, você recebe o link para baixar.</li></ol>${ex?`<div class="bts">${ex}</div>`:""}
+    <small>Versão ${esc(d.versao)} · ${tam(d.tamanho)}</small></div>`;
+  }
+  return `<div class="baixa"><div class="bts"><a class="bt pri" href="${esc(d.url)}" download>Baixar para Android</a>${ex}</div>
+  <small>Versão ${esc(d.versao)} · ${esc(d.data)} · ${tam(d.tamanho)}</small>
+  <small>SHA-256: ${esc(d.sha256)}</small></div>`;
+}
+function abrir(id){
+  const a=APPS.find(x=>x.id===id); if(!a) return;
+  $("#ficha-c").innerHTML=`<div class="cab"><img src="${esc(a.icone)}" alt=""><div><h2 id="f-nome">${esc(a.nome)}</h2><div class="plat">${esc(a.plat.join(" · "))}</div></div></div>
+  <p><b>${esc(a.frase)}</b></p><p>${esc(a.texto)}</p>
+  <ul>${a.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+  ${a.nota?`<p class="nota">${esc(a.nota)}</p>`:""}
+  <p class="ac"><b>O que o app acessa:</b> ${esc(a.acesso||"Nada além do próprio app. Não pede permissões especiais.")}</p>
+  ${baixar(a)}`;
+  const dl=$("#ficha"); if(!dl.open) dl.showModal();
+}
+document.addEventListener("click",e=>{
+  const f=e.target.closest("#filtros button"); if(f){filtro=f.dataset.g;filtros();lista();return}
+  const c=e.target.closest(".card"); if(c){location.hash=c.dataset.id;return}
+  if(e.target.closest("[data-pix]")){navigator.clipboard.writeText(PIX).then(()=>aviso("Chave Pix copiada"),()=>aviso("Chave Pix: "+PIX));return}
+});
+$("#fecha").onclick=()=>{$("#ficha").close()};
+$("#ficha").addEventListener("click",e=>{if(e.target.id==="ficha")$("#ficha").close()});
+$("#ficha").addEventListener("close",()=>{if(APPS.some(a=>a.id===location.hash.slice(1)))history.replaceState(null,"",location.pathname+"#apps")});
+function rota(){const id=decodeURIComponent(location.hash.slice(1));if(APPS.some(a=>a.id===id))abrir(id)}
+window.addEventListener("hashchange",rota);
+$("#sol").innerHTML=SOL.map(s=>{
+  const app=s.app&&APPS.find(a=>a.id===s.app);
+  return `<article><div class="ramo">${esc(s.ramo)}</div><h3>${esc(s.nome)}</h3><p>${esc(s.frase)}</p>
+  <ul>${s.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+  <div class="tela"><b>${esc(s.tela[0])}</b>${s.tela.slice(1).map(([k,v])=>`<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}</div>
+  <small><b>Dá para mudar:</b> ${esc(s.muda.join(", "))}.</small>
+  <small><b>Serve também para:</b> ${esc(s.serve)}.</small>
+  ${s.aviso?`<small>${esc(s.aviso)}</small>`:""}
+  ${app&&app.download?`<small><a class="lk" href="#${esc(app.id)}">Ver a versão padrão: ${esc(app.nome)}</a></small>`:""}</article>`;
+}).join("");
+$("#base").innerHTML=SOL.map(s=>`<option>${esc(s.nome)}</option>`).join("")+"<option>Algo novo</option>";
+$("#pedido").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const txt=`Olá, HeGu Apps! Quero um app para o meu negócio.\nNegócio: ${d.empresa}\nTipo: ${d.ramo}\nPonto de partida: ${d.base}\nPessoas que vão usar: ${d.pessoas||"-"}\nO que precisa resolver: ${d.obs||"-"}`;
+  try{await navigator.clipboard.writeText(txt);aviso("Pedido copiado. Cole na mensagem do Instagram.")}catch(_){aviso("Copie o pedido: "+txt)}
+  setTimeout(()=>window.open(IG,"_blank","noopener"),900);
+});
+function aviso(t){const o=$("#ok");o.textContent=t;o.style.display="block";setTimeout(()=>o.style.display="none",3500)}
+if(PROMO&&APPS.some(a=>a.download&&a.download.preco)){const pr=Math.min(...APPS.filter(a=>a.download&&a.download.preco).map(a=>a.download.preco));$("#promo").textContent=PROMO+": apps por R$ "+pr.toFixed(2).replace(".",",");$("#promo").hidden=false}
+filtros();lista();rota();
+</script>
+</body>
+</html>
