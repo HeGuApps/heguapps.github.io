@@ -20,13 +20,5 @@ window.SOLUCOES=[
  itens:["Lê o grupo da equipe que você escolher","Transcreve os áudios","Separa por tipo de ocorrência","Planilha e painel com a sua marca"],
  muda:["Tipos de ocorrência","Grupo lido","Modelo da planilha"],serve:"qualquer empresa com equipe que relata pelo WhatsApp",
  tela:["Registros do mês",["Problemas","2"],["Avisos","14"],["Sugestões","9"],["A conferir","3"]],bt:"Conferir relatos",
- aviso:"Use num celular da empresa, com a equipe avisada."},
-{id:"medicoes",ramo:"Serviços medidos",nome:"Medição de serviços",frase:"O serviço feito conferido no celular, com foto e assinatura.",
- itens:["Itens do contrato com quantidades","Foto e local de cada serviço","Assinatura de quem aprova","Boletim em PDF"],
- muda:["Planilha do contrato","Modelo do boletim","Quem aprova"],serve:"empreiteiros, manutenção, limpeza, jardinagem e prestadores de serviço",
- tela:["Medição 07",["Contrato","Manutenção predial"],["Medido","1.240 m²"],["Valor","R$ 38.440,00"],["Situação","Para assinar"]],bt:"Assinar medição"},
-{id:"custos",ramo:"Custos e resultados",nome:"Painel de Custos",frase:"Orçado contra realizado, sem abrir a planilha.",
- itens:["Lê a sua planilha de custos","Desvio por etapa, loja ou projeto","Alerta quando passa do orçamento","Resumo do mês para o dono"],
- muda:["Centros de custo","Limite de alerta","Planilha de origem"],serve:"qualquer negócio que controla custos em planilha",
- tela:["Resumo do mês",["Orçado","R$ 240 mil"],["Realizado","R$ 171 mil"],["Avanço","68%"],["Desvio","+3,1%"]],bt:"Ver por etapa"}
+ aviso:"Use num celular da empresa, com a equipe avisada."}
 ];
