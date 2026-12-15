@@ -23,10 +23,10 @@ window.APPS=[
   "acesso": "Microfone, só se você quiser gravar falas nos pads.",
   "icone": "icones/hegu-dj.png",
   "download": {
-   "versao": "2.15",
+   "versao": "2.16",
    "data": "15/12/2026",
-   "tamanho": 611676,
-   "sha256": "c15a8988d7b613b85d5429f0ca55a39564ba8353a0c89e51b8770592ef2995a0",
+   "tamanho": 623690,
+   "sha256": "b9cb75fb8d45456e87d4e8440c2f2e89ca8cac7772d56dcbaa021adb55314e3d",
    "preco": 10
   },
   "video": "videos/hegu-dj.mp4",
@@ -51,10 +51,10 @@ window.APPS=[
   "nota": "Para a tela grande, instale também o HeGuKÊ TV.",
   "icone": "icones/hegu-ke.png",
   "download": {
-   "versao": "1.21",
+   "versao": "1.22",
    "data": "15/12/2026",
-   "tamanho": 163425,
-   "sha256": "aaf064e6d8f55ff8f150a97884d5efe8712a82b3cd4d2e16852609d86b1c23a6",
+   "tamanho": 175545,
+   "sha256": "c0a2e1a9099170dee3cb894ace43ca37f2ed2d70faec177ec100f1959d771222",
    "preco": 10
   },
   "video": "videos/hegu-ke.mp4",
@@ -79,10 +79,10 @@ window.APPS=[
   "acesso": "Microfone e rede Wi-Fi da casa, para os celulares se conectarem.",
   "icone": "icones/hegu-ke-tv.png",
   "download": {
-   "versao": "1.21",
+   "versao": "1.22",
    "data": "15/12/2026",
-   "tamanho": 179483,
-   "sha256": "035ab4a5d05f36a227db5ed0f504b6584b9d0070a326dedd2b7a1876d09eef24",
+   "tamanho": 191673,
+   "sha256": "ce63f0e71d126f109d499dc5133671b5adeca858ddb1e33b5d80231813e7c5a2",
    "preco": 10
   },
   "video": "videos/hegu-ke.mp4",
@@ -105,10 +105,10 @@ window.APPS=[
   ],
   "icone": "icones/hegu-part.png",
   "download": {
-   "versao": "1.7",
+   "versao": "1.8",
    "data": "15/12/2026",
-   "tamanho": 195247,
-   "sha256": "e039d138510bc83e8ca9c506953fb31d3418d75533e8ad75029d1a3fd02bf43e",
+   "tamanho": 207290,
+   "sha256": "6518a1a7cc630f9961e2e90cde80c13ec4b649436a7d7bcc195d6799e445beb5",
    "preco": 10
   },
   "video": "videos/hegu-part.mp4",
@@ -132,10 +132,10 @@ window.APPS=[
   "acesso": "Microfone, para o afinador e para seguir o canto.",
   "icone": "icones/hegu-cifras.png",
   "download": {
-   "versao": "1.18",
+   "versao": "1.19",
    "data": "15/12/2026",
-   "tamanho": 222450,
-   "sha256": "5dd8d1536ad3f3b0c0a3f54ba6fcc555dfc8666094b149e79a92fc824b2f810f",
+   "tamanho": 235623,
+   "sha256": "ab91aeb90d9e82f69981d9790d56aca8c43e4bd1caa1f8f2147c642198e94d9a",
    "preco": 10
   },
   "video": "videos/hegu-cifras.mp4",
@@ -164,10 +164,10 @@ window.APPS=[
   ],
   "icone": "icones/hegu-pagode-bomba.png",
   "download": {
-   "versao": "5.5",
+   "versao": "5.6",
    "data": "15/12/2026",
-   "tamanho": 201959,
-   "sha256": "3f990677ab7c550035b3dabdf66a1cb739aeabe1fcaa5b66c4bd30a2df0e0a9d",
+   "tamanho": 214884,
+   "sha256": "29dc21782f8266fc069f00da7bf81267b3485da75b9105752efe120d4c9861cf",
    "preco": 10
   },
   "video": "videos/hegu-pagode-bomba.mp4",
@@ -191,10 +191,10 @@ window.APPS=[
   "acesso": "Rede Wi-Fi, só para jogar com amigos.",
   "icone": "icones/hegu-pagode-kart.png",
   "download": {
-   "versao": "3.6",
+   "versao": "3.7",
    "data": "15/12/2026",
-   "tamanho": 208471,
-   "sha256": "030c70cefb29e0d530d5d55e8c57d77424811623659f2aec880b5b19e186b707",
+   "tamanho": 221398,
+   "sha256": "ced96fafee0e8fffcb932382c64de654550c9f1e48b3f2f313bcc5bac77aa1b8",
    "preco": 10
   },
   "video": "videos/hegu-pagode-kart.mp4",
@@ -238,10 +238,10 @@ window.APPS=[
   "nota": "Jogo independente. Não é oficial nem tem ligação com o Minecraft ou a Mojang.",
   "icone": "icones/hegu-craft.png",
   "download": {
-   "versao": "2.7",
+   "versao": "2.8",
    "data": "15/12/2026",
-   "tamanho": 514630,
-   "sha256": "bf1259a34e3d1237420e4f7551d70112c142d8ae503ccab84012ed3d22b46173",
+   "tamanho": 523633,
+   "sha256": "cb2e3e66bb9a4fc8ea3a1a27fa2c49fa0d2229a9bfc2018256288c736f88d0f2",
    "preco": 10
   },
   "video": "videos/hegu-craft.mp4",
@@ -265,10 +265,10 @@ window.APPS=[
   "acesso": "Microfone, para a criança responder falando.",
   "icone": "icones/hegu-ingles.png",
   "download": {
-   "versao": "1.4",
+   "versao": "1.5",
    "data": "15/12/2026",
-   "tamanho": 59187,
-   "sha256": "2deb345712e6e7ddb9db9b5ab1753402b63876759014c9ae8ec665e0971b8b88",
+   "tamanho": 68231,
+   "sha256": "67c60a4a2d413c8499163aba5c20f13702a4cbd63756d0ecf630120223aadeb8",
    "preco": 10
   },
   "video": "videos/hegu-ingles.mp4",
@@ -291,10 +291,10 @@ window.APPS=[
   ],
   "icone": "icones/hegu-historinhas.png",
   "download": {
-   "versao": "1.7",
+   "versao": "1.8",
    "data": "15/12/2026",
-   "tamanho": 108550,
-   "sha256": "1a9fb702df8bbf95dbb5f7599ed24eb26a76d9a33700895e11f2b6a48cd2c525",
+   "tamanho": 117616,
+   "sha256": "be475a24084dc1d15b6148bd38f57f202877cdf8f5d09f28c9170754793d0bf0",
    "preco": 10
   },
   "video": "videos/hegu-historinhas.mp4",
@@ -308,20 +308,21 @@ window.APPS=[
    "Android"
   ],
   "frase": "Tarefas da rotina viram estrelas, e estrelas viram prêmio.",
-  "texto": "A criança cumpre a rotina, a família confirma e as estrelas são trocadas por prêmios que vocês escolhem, como tempo de tela.",
+  "texto": "A criança cumpre a rotina, a família confirma e as estrelas são trocadas por prêmios que vocês escolhem, como tempo de tela. Com a Família ao vivo, o mesmo herói aparece no celular do pai e da mãe.",
   "itens": [
    "Tarefas e prêmios editáveis",
    "Confirmação pelos pais",
+   "Família ao vivo: o mesmo herói em dois celulares",
    "Tempo de tela com aviso antes de acabar",
    "Personagem em pixel para cada criança"
   ],
   "acesso": "Uso dos apps do celular, para controlar o tempo de tela combinado. Quem libera são os pais.",
   "icone": "icones/hegu-pequeno-heroi.png",
   "download": {
-   "versao": "2.5",
+   "versao": "2.7",
    "data": "15/12/2026",
-   "tamanho": 170672,
-   "sha256": "319e889e107bdfa0d505d93b94e474eacce2f799b73cc2d8ff899c76d6bdc4cd",
+   "tamanho": 200241,
+   "sha256": "27f237610e3bc0bc14c6e3ef44828d054b5b37f4865e5528aab69913eae91106",
    "preco": 10
   },
   "video": "videos/hegu-pequeno-heroi.mp4",
@@ -413,10 +414,10 @@ window.APPS=[
   "acesso": "Internet e notificações. Pede uma conta com e-mail.",
   "icone": "icones/hegu-agenda.png",
   "download": {
-   "versao": "1.0.6",
+   "versao": "1.0.7",
    "data": "15/12/2026",
-   "tamanho": 383460,
-   "sha256": "a87816f5c38a8610cb97242ae849d76e419298439cb9858fd369e99354b05fd2",
+   "tamanho": 390299,
+   "sha256": "718efd30dd35ec332cc2c4f8d656c30777a8c2d7a97152ab136cf5947388bd5d",
    "preco": 10
   },
   "video": "videos/hegu-agenda.mp4",
@@ -434,6 +435,7 @@ window.APPS=[
   "texto": "Equipe, clima, atividades e fotos entram no RDO ao longo do dia. No fim, o relatório sai em PDF com as assinaturas, e o painel mostra o andamento das obras.",
   "itens": [
    "RDO com equipe, clima, atividades e fotos",
+   "Fotos com legenda e marca d'água no relatório",
    "Assinaturas no próprio celular",
    "PDF pronto para enviar",
    "Usuários por obra e painel de indicadores"
@@ -441,10 +443,10 @@ window.APPS=[
   "acesso": "Internet e câmera. Pede uma conta com e-mail.",
   "icone": "icones/hegu-obra.png",
   "download": {
-   "versao": "1.3.7",
+   "versao": "1.3.9",
    "data": "15/12/2026",
-   "tamanho": 899922,
-   "sha256": "56f4ee8003852dd433112b9906cf75507cf867d1b2bcc875c41ada7dcb3aee4c",
+   "tamanho": 908172,
+   "sha256": "e1593ef81afc7afb65a480728af066258c885520b94d7f2d8c8501abde810600",
    "preco": 10
   },
   "video": "videos/hegu-obra.mp4",
@@ -468,10 +470,10 @@ window.APPS=[
   "nota": "Ferramenta de apoio. O projeto precisa de responsável técnico habilitado.",
   "icone": "icones/hegu-estruturas.png",
   "download": {
-   "versao": "10.6",
+   "versao": "10.7",
    "data": "15/12/2026",
-   "tamanho": 272857,
-   "sha256": "5a9fcf6f00698727d34184ee906a5f4dcf16cbbd81587241c03b14f0593d4b54",
+   "tamanho": 279407,
+   "sha256": "6cf1d20712b7b8e2685d0cadbd3d94d999b3a3bcccf2508bf46321e44938a2d9",
    "preco": 10
   },
   "video": "videos/hegu-estruturas.mp4",
@@ -496,10 +498,10 @@ window.APPS=[
   "nota": "Use num celular da empresa, com a equipe avisada.",
   "icone": "icones/hegu-mandanozap.png",
   "download": {
-   "versao": "2.5",
+   "versao": "2.6",
    "data": "15/12/2026",
-   "tamanho": 243548,
-   "sha256": "932aa01289a9d45c00094ed06fe9ea79870012ee18aa859c62fb2a762abd52f0",
+   "tamanho": 249148,
+   "sha256": "2e1781f72511777e8802cb03ede9ceee50b16e40fe6b6c3a9801571ebccf4854",
    "preco": 10
   },
   "video": "videos/hegu-mandanozap.mp4",
@@ -524,10 +526,10 @@ window.APPS=[
   "acesso": "Internet. Usa a sua conta do Google e um robô do Telegram.",
   "icone": "icones/hegu-metadodia.png",
   "download": {
-   "versao": "2.0",
+   "versao": "2.1",
    "data": "15/12/2026",
-   "tamanho": 383523,
-   "sha256": "22589832f092190cdb0f83216df1a5656d4041af0fb0bb91ccc0702886d17911",
+   "tamanho": 386317,
+   "sha256": "c91a397c5da3ab757e5a532ac60196ab7ee35f28fa44cbb125e707858a86636c",
    "preco": 10
   },
   "video": "videos/hegu-metadodia.mp4",
@@ -551,10 +553,10 @@ window.APPS=[
   "acesso": "Leitura de notificações, só dos apps de banco que você escolher.",
   "icone": "icones/hegu-gastos.png",
   "download": {
-   "versao": "1.2",
+   "versao": "1.3",
    "data": "15/12/2026",
-   "tamanho": 134080,
-   "sha256": "1c9353130b36b1d248a9db8d7a03f50a6145e6531a3016d7ad22ea1aeb852cd4",
+   "tamanho": 146077,
+   "sha256": "655e935e4133411f6b98f6a219a1aa7ec2fab125ae9a54249dd9b25f661e758a",
    "preco": 10
   },
   "video": "videos/hegu-gastos.mp4",
@@ -568,20 +570,20 @@ window.APPS=[
    "Android"
   ],
   "frase": "Listas com quantidade, prontas para ir e voltar do WhatsApp.",
-  "texto": "Viagem, mercado ou churrasco: crie a lista com subgrupos, marque o que já foi e mande para o grupo. Se alguém devolver a lista mudada, é só colar.",
+  "texto": "Viagem, mercado ou churrasco: crie a lista com subgrupos, marque o que já foi e mande para o grupo. Agora a lista também pode ser compartilhada ao vivo: o que um marca aparece no celular do outro.",
   "itens": [
    "Subgrupos e itens com quantidade",
-   "Busca na tela inicial",
+   "Lista compartilhada ao vivo entre celulares",
    "Envio para o WhatsApp",
    "Colar lista recebida"
   ],
   "acesso": "Notificações, para os lembretes que você marcar.",
   "icone": "icones/hegu-listas.png",
   "download": {
-   "versao": "1.2",
+   "versao": "1.4",
    "data": "15/12/2026",
-   "tamanho": 125979,
-   "sha256": "0fbff9199b7bf15756b7dce4923960c6b356fba49aa0e2424a56e280b946f302",
+   "tamanho": 150951,
+   "sha256": "2c43a7594448b45b8813a8e43543de827c9be00b71f05d97b967329b4dccbab3",
    "preco": 10
   },
   "video": "videos/hegu-listas.mp4",
@@ -605,10 +607,10 @@ window.APPS=[
   "acesso": "Arquivos do celular, para analisar e apagar só o que você marcar.",
   "icone": "icones/hegu-limpeza.png",
   "download": {
-   "versao": "1.2",
+   "versao": "1.3",
    "data": "15/12/2026",
-   "tamanho": 181647,
-   "sha256": "baec21933b6ea22a5cf423421f0a801ce519c47ec8775f957e8e203c0067fb95",
+   "tamanho": 197556,
+   "sha256": "936bb0c11ffc8b2e41f546fcf3238276a29dc9be3f41a3343e29548520c1fc70",
    "preco": 10
   },
   "video": "videos/hegu-limpeza.mp4",
@@ -633,10 +635,10 @@ window.APPS=[
   "nota": "Informativo. Não substitui médico, nutricionista ou educador físico.",
   "icone": "icones/hegu-saude.png",
   "download": {
-   "versao": "1.2",
+   "versao": "1.3",
    "data": "15/12/2026",
-   "tamanho": 177861,
-   "sha256": "a192efa3838a573df8de57d3a2c78a290b39922cb910925b0acd4c2d8a878745",
+   "tamanho": 190436,
+   "sha256": "659266154e6ae2d4cf7e45327318af08ec8dc6b185f10c5d35e9c23e21e3775a",
    "preco": 10
   },
   "video": "videos/hegu-saude.mp4",
@@ -661,10 +663,10 @@ window.APPS=[
   "nota": "Ferramenta de estudo. Não é recomendação de investimento.",
   "icone": "icones/hegu-acoes.png",
   "download": {
-   "versao": "1.2",
+   "versao": "1.3",
    "data": "15/12/2026",
-   "tamanho": 145360,
-   "sha256": "f53b3077648591d2058710a6e6471c644cd37b976b12dc27f89b5040f77ca1c7",
+   "tamanho": 157149,
+   "sha256": "7abfb27aa5c0789a11bed8f4cbbe895a5ca70746d0e8a1807c0cae45767940e3",
    "preco": 10
   },
   "video": "videos/hegu-acoes.mp4",
