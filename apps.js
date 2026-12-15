@@ -1,6 +1,7 @@
 /* Gerado automaticamente. Lista dos apps do site HeGu Apps. */
 window.PIX="Heguapps@gmail.com";
 window.PROMO="Promoção de estreia";
+window.WHATS="";
 window.COMBOS=[];
 window.APPS=[
  {
@@ -27,7 +28,9 @@ window.APPS=[
    "tamanho": 611676,
    "sha256": "c15a8988d7b613b85d5429f0ca55a39564ba8353a0c89e51b8770592ef2995a0",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-dj.mp4",
+  "capa": "videos/hegu-dj.jpg"
  },
  {
   "id": "hegu-ke",
@@ -53,7 +56,9 @@ window.APPS=[
    "tamanho": 163425,
    "sha256": "aaf064e6d8f55ff8f150a97884d5efe8712a82b3cd4d2e16852609d86b1c23a6",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-ke.mp4",
+  "capa": "videos/hegu-ke.jpg"
  },
  {
   "id": "hegu-ke-tv",
@@ -79,7 +84,9 @@ window.APPS=[
    "tamanho": 179483,
    "sha256": "035ab4a5d05f36a227db5ed0f504b6584b9d0070a326dedd2b7a1876d09eef24",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-ke.mp4",
+  "capa": "videos/hegu-ke.jpg"
  },
  {
   "id": "hegu-part",
@@ -103,7 +110,9 @@ window.APPS=[
    "tamanho": 195247,
    "sha256": "e039d138510bc83e8ca9c506953fb31d3418d75533e8ad75029d1a3fd02bf43e",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-part.mp4",
+  "capa": "videos/hegu-part.jpg"
  },
  {
   "id": "hegu-cifras",
@@ -128,7 +137,9 @@ window.APPS=[
    "tamanho": 222450,
    "sha256": "5dd8d1536ad3f3b0c0a3f54ba6fcc555dfc8666094b149e79a92fc824b2f810f",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-cifras.mp4",
+  "capa": "videos/hegu-cifras.jpg"
  },
  {
   "id": "hegu-pagode-bomba",
@@ -158,7 +169,9 @@ window.APPS=[
    "tamanho": 201959,
    "sha256": "3f990677ab7c550035b3dabdf66a1cb739aeabe1fcaa5b66c4bd30a2df0e0a9d",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-pagode-bomba.mp4",
+  "capa": "videos/hegu-pagode-bomba.jpg"
  },
  {
   "id": "hegu-pagode-kart",
@@ -183,7 +196,9 @@ window.APPS=[
    "tamanho": 208471,
    "sha256": "030c70cefb29e0d530d5d55e8c57d77424811623659f2aec880b5b19e186b707",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-pagode-kart.mp4",
+  "capa": "videos/hegu-pagode-kart.jpg"
  },
  {
   "id": "hegu-audio",
@@ -228,7 +243,9 @@ window.APPS=[
    "tamanho": 514630,
    "sha256": "bf1259a34e3d1237420e4f7551d70112c142d8ae503ccab84012ed3d22b46173",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-craft.mp4",
+  "capa": "videos/hegu-craft.jpg"
  },
  {
   "id": "hegu-ingles",
@@ -253,7 +270,9 @@ window.APPS=[
    "tamanho": 59187,
    "sha256": "2deb345712e6e7ddb9db9b5ab1753402b63876759014c9ae8ec665e0971b8b88",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-ingles.mp4",
+  "capa": "videos/hegu-ingles.jpg"
  },
  {
   "id": "hegu-historinhas",
@@ -277,7 +296,9 @@ window.APPS=[
    "tamanho": 108550,
    "sha256": "1a9fb702df8bbf95dbb5f7599ed24eb26a76d9a33700895e11f2b6a48cd2c525",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-historinhas.mp4",
+  "capa": "videos/hegu-historinhas.jpg"
  },
  {
   "id": "hegu-pequeno-heroi",
@@ -302,7 +323,9 @@ window.APPS=[
    "tamanho": 170672,
    "sha256": "319e889e107bdfa0d505d93b94e474eacce2f799b73cc2d8ff899c76d6bdc4cd",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-pequeno-heroi.mp4",
+  "capa": "videos/hegu-pequeno-heroi.jpg"
  },
  {
   "id": "hegu-castelo",
@@ -368,7 +391,9 @@ window.APPS=[
    "tamanho": 128543,
    "sha256": "10d86f1cac07df46f71f6093ce7700e7dd06d86fce26e00207b09caf07cebb0d",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-diagnosticos.mp4",
+  "capa": "videos/hegu-diagnosticos.jpg"
  },
  {
   "id": "hegu-agenda",
@@ -393,7 +418,9 @@ window.APPS=[
    "tamanho": 383460,
    "sha256": "a87816f5c38a8610cb97242ae849d76e419298439cb9858fd369e99354b05fd2",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-agenda.mp4",
+  "capa": "videos/hegu-agenda.jpg"
  },
  {
   "id": "hegu-obra",
@@ -419,7 +446,9 @@ window.APPS=[
    "tamanho": 899922,
    "sha256": "56f4ee8003852dd433112b9906cf75507cf867d1b2bcc875c41ada7dcb3aee4c",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-obra.mp4",
+  "capa": "videos/hegu-obra.jpg"
  },
  {
   "id": "hegu-estruturas",
@@ -444,7 +473,9 @@ window.APPS=[
    "tamanho": 272857,
    "sha256": "5a9fcf6f00698727d34184ee906a5f4dcf16cbbd81587241c03b14f0593d4b54",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-estruturas.mp4",
+  "capa": "videos/hegu-estruturas.jpg"
  },
  {
   "id": "hegu-mandanozap",
@@ -470,7 +501,9 @@ window.APPS=[
    "tamanho": 243548,
    "sha256": "932aa01289a9d45c00094ed06fe9ea79870012ee18aa859c62fb2a762abd52f0",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-mandanozap.mp4",
+  "capa": "videos/hegu-mandanozap.jpg"
  },
  {
   "id": "hegu-metadodia",
@@ -496,7 +529,9 @@ window.APPS=[
    "tamanho": 383523,
    "sha256": "22589832f092190cdb0f83216df1a5656d4041af0fb0bb91ccc0702886d17911",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-metadodia.mp4",
+  "capa": "videos/hegu-metadodia.jpg"
  },
  {
   "id": "hegu-gastos",
@@ -521,7 +556,9 @@ window.APPS=[
    "tamanho": 134080,
    "sha256": "1c9353130b36b1d248a9db8d7a03f50a6145e6531a3016d7ad22ea1aeb852cd4",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-gastos.mp4",
+  "capa": "videos/hegu-gastos.jpg"
  },
  {
   "id": "hegu-listas",
@@ -546,7 +583,9 @@ window.APPS=[
    "tamanho": 125979,
    "sha256": "0fbff9199b7bf15756b7dce4923960c6b356fba49aa0e2424a56e280b946f302",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-listas.mp4",
+  "capa": "videos/hegu-listas.jpg"
  },
  {
   "id": "hegu-limpeza",
@@ -571,7 +610,9 @@ window.APPS=[
    "tamanho": 181647,
    "sha256": "baec21933b6ea22a5cf423421f0a801ce519c47ec8775f957e8e203c0067fb95",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-limpeza.mp4",
+  "capa": "videos/hegu-limpeza.jpg"
  },
  {
   "id": "hegu-saude",
@@ -597,7 +638,9 @@ window.APPS=[
    "tamanho": 177861,
    "sha256": "a192efa3838a573df8de57d3a2c78a290b39922cb910925b0acd4c2d8a878745",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-saude.mp4",
+  "capa": "videos/hegu-saude.jpg"
  },
  {
   "id": "hegu-acoes",
@@ -623,7 +666,9 @@ window.APPS=[
    "tamanho": 145360,
    "sha256": "f53b3077648591d2058710a6e6471c644cd37b976b12dc27f89b5040f77ca1c7",
    "preco": 10
-  }
+  },
+  "video": "videos/hegu-acoes.mp4",
+  "capa": "videos/hegu-acoes.jpg"
  },
  {
   "id": "hegu-retro",
@@ -650,6 +695,8 @@ window.APPS=[
    "sha256": "05435b1fdfc6e447aee6cb468619aaf3e62cbf32930273e8c407356815464f77",
    "url": "baixar/HeGuRetro-1.1.apk"
   },
+  "video": "videos/hegu-retro.mp4",
+  "capa": "videos/hegu-retro.jpg",
   "gratis": true
  }
 ];

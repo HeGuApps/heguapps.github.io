@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HeGu Apps · Aplicativos para festas, família e seu negócio</title>
+<title>HeGu Apps · Apps prontos e apps sob medida para o seu negócio</title>
 <meta name="claude:search" content="Site da HeGu Apps com a vitrine de aplicativos Android para festas, família e negócios. A pessoa filtra por tipo, abre a ficha de cada app e baixa o arquivo de instalação. Fundo azul-marinho, detalhes em azul-claro e vermelho, ícones redondos dos apps.">
 <meta name="description" content="Aplicativos HeGu para Android: DJ e karaokê para a festa, jogos e histórias para as crianças, e ferramentas para o seu negócio e o dia a dia. Baixe direto do site.">
 <meta name="theme-color" content="#06213f">
@@ -113,20 +113,53 @@ footer{background:var(--tinta);color:#c9daea;padding:30px 0 40px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer a{color:#fff}
 .aviso-ok{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:50}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.porta{display:block;text-decoration:none;border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.porta b{display:block;font-family:Unbounded;font-size:16px;color:var(--or)}
+.porta.biz b{color:#ff7183}
+.porta span{display:block;font-size:14px;color:#c9daea;margin-top:4px}
+.porta:hover{background:rgba(255,255,255,.14)}
+@media (max-width:620px){.portas{grid-template-columns:1fr}}
+.selo{display:inline-block;font:700 12px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--verm);margin-bottom:6px}
+.etq.vid{background:rgba(216,18,42,.12);color:var(--verm)}
+.ficha video{width:100%;max-height:62vh;border-radius:16px;background:#000;margin:14px 0 4px;display:block}
+.biz{background:var(--tinta);color:#fff}
+.biz .tit p,.biz .sol p,.biz .sol small{color:#c9daea}
+.biz .sol article{background:#0a2b52;border-color:#173a5e}
+.biz .sol .lk{color:var(--or)}
+.biz .tela{background:#041427}
+.etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 26px;counter-reset:e}
+.etapas div{border-radius:16px;padding:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.etapas div::before{counter-increment:e;content:counter(e);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:var(--tinta);font-weight:700;margin-bottom:8px}
+.etapas b{display:block}
+.etapas span{color:#c9daea;font-size:14px}
+.segs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.segs span{border-radius:999px;padding:6px 12px;font-size:14px;background:rgba(92,200,255,.14);color:var(--or)}
+.bt.vid{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--or);padding:8px 14px;font-size:14px}
+.biz .pedido{background:#0a2b52}
+.biz .pedido .bts .bt{flex:1 1 auto;justify-content:center}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:0 16px}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--verm);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;color:var(--suave)}
+.play{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px dashed var(--linha);color:var(--suave)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="marca" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2b52"/><circle cx="32" cy="32" r="21" fill="none" stroke="#5cc8ff" stroke-width="4" stroke-dasharray="110 22" transform="rotate(-70 32 32)"/><circle cx="32" cy="32" r="11" fill="none" stroke="#5cc8ff" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#d8122a"/></svg><span>HeGu <b>Apps</b></span></a>
-<nav class="menu"><a href="#apps">Apps</a><a href="#empresas">Seu negócio</a><a class="op" href="#baixar">Como baixar</a></nav>
+<nav class="menu"><a href="#apps">HeGu Apps</a><a href="#business">HeGu Business</a><a class="op" href="#perguntas">Perguntas</a><a class="op" href="#baixar">Como baixar</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
 <div>
-<h1>Aplicativos para <em>festas</em>, <em>família</em> e <i>seu negócio</i></h1>
-<p>DJ e karaokê para a festa, jogos e histórias para as crianças, e ferramentas para o seu negócio e o dia a dia. Baixe direto daqui, sem cadastro e sem loja.</p>
+<h1>Apps <em>prontos</em> para usar e apps <i>sob medida</i> para o seu negócio</h1>
+<p>Escolha um app pronto, veja o vídeo e baixe direto daqui. Ou peça um app com o nome, a logo e as cores da sua empresa.</p>
 <p class="promo" id="promo" hidden></p>
-<div class="bts"><a class="bt pri" href="#apps">Ver os apps</a><a class="bt sec" href="#empresas">App para o meu negócio</a></div>
+<div class="portas"><a class="porta" href="#apps"><b>HeGu Apps</b><span>Apps prontos para a festa, a família, o trabalho e o dia a dia.</span></a><a class="porta biz" href="#business"><b>HeGu Business</b><span>O app da sua empresa, com a sua marca e do seu jeito.</span></a></div>
 </div>
 <div class="vitrine" id="vitrine" aria-hidden="true"></div>
 </div>
@@ -135,14 +168,20 @@ footer a{color:#fff}
 
 <main>
 <section id="apps"><div class="wrap">
-<div class="tit"><div><h2>Nossos apps</h2><p>Toque num app para ver o que ele faz e baixar.</p></div>
+<div class="tit"><div><span class="selo">HeGu Apps</span><h2>Apps prontos para usar</h2><p>Toque num app para ver o vídeo, o que ele faz e como baixar.</p></div>
 <div class="f" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
 <div class="grade" id="combos" hidden></div>
 <div id="lista"></div>
 </div></section>
 
-<section id="empresas" class="emp"><div class="wrap">
-<div class="tit"><div><h2>App para o seu negócio</h2><p>Comércio, serviço, restaurante, delivery, oficina ou obra: a HeGu adapta um app ao jeito do seu negócio. Cada cliente recebe a sua versão, com o próprio nome, logo e cores.</p></div></div>
+<section id="business" class="biz"><span id="empresas"></span><div class="wrap">
+<div class="tit"><div><span class="selo" style="color:#ff7183">HeGu Business</span><h2>O app da sua empresa, com a sua marca</h2><p>A HeGu parte de um app que já funciona e adapta ao jeito do seu negócio. Cada cliente recebe a sua versão, com o próprio nome, logo e cores.</p></div></div>
+<div class="etapas">
+<div><b>Você conta o que precisa</b><span>Pelo formulário abaixo, por e-mail ou pelo Instagram.</span></div>
+<div><b>A HeGu escolhe a base</b><span>Um dos apps abaixo, ajustado às etapas, aos nomes e aos relatórios do seu negócio.</span></div>
+<div><b>Você recebe com a sua marca</b><span>O app sai com o nome, a logo e as cores da sua empresa.</span></div>
+</div>
+<div class="segs" aria-label="Segmentos atendidos"><span>Comércio e loja</span><span>Restaurante e delivery</span><span>Salão, clínica e estética</span><span>Serviços</span><span>Oficina</span><span>Construção</span></div>
 <div class="sol" id="sol"></div>
 <form class="pedido" id="pedido">
 <h3>Quero um app para o meu negócio</h3>
@@ -151,15 +190,20 @@ footer a{color:#fff}
 <label>Ponto de partida<select name="base" id="base"></select></label>
 <label>Quantas pessoas vão usar<input name="pessoas" inputmode="numeric"></label>
 <label class="full">O que o app precisa resolver<textarea name="obs" rows="3"></textarea></label>
-<div class="full bts"><button class="bt cla" type="submit">Montar meu pedido</button></div>
-<p class="full" style="margin:0;font-size:13px;color:#c9daea">O botão copia o pedido e abre o Instagram da HeGu Apps. É só colar na mensagem.</p>
+<div class="full bts"><button class="bt cla" type="submit" data-via="email">Enviar por e-mail</button><button class="bt cla" type="submit" data-via="whats" id="via-whats" hidden>Enviar pelo WhatsApp</button><button class="bt sec" type="submit" data-via="insta">Enviar pelo Instagram</button></div>
+<p class="full" style="margin:0;font-size:13px;color:#c9daea">O e-mail abre já preenchido. Pelo Instagram, o pedido é copiado e é só colar na mensagem.</p>
 </form>
+</div></section>
+
+<section id="perguntas"><div class="wrap">
+<div class="tit"><div><h2>Perguntas frequentes</h2><p>O que as pessoas mais perguntam antes de baixar ou de pedir um app.</p></div></div>
+<div class="faq" id="faq"></div>
 </div></section>
 
 <section id="baixar"><div class="wrap">
 <div class="tit"><div><h2>Como baixar com segurança</h2><p>Os apps HeGu são baixados direto deste site, sem loja no meio. Os grátis baixam na hora; os pagos são liberados depois do Pix.</p></div></div>
 <div class="passos">
-<div><b>Baixe só daqui</b><br>Use sempre o endereço heguapps.github.io. Cada app mostra a versão, o tamanho e o código SHA-256 do arquivo.</div>
+<div><b>Baixe só daqui</b><br>Use sempre o endereço heguapps.github.io ou o link que a HeGu Apps mandar depois do Pix.</div>
 <div><b>Permita a instalação</b><br>No primeiro download, o Android pergunta se o navegador pode instalar apps. Toque em Configurações, ligue a opção e volte.</div>
 <div><b>Deixe o Play Protect analisar</b><br>Se o Android oferecer, toque em Analisar app. Os apps HeGu não pedem para desligar o Play Protect.</div>
 <div><b>Apps pagos</b><br>Pague pelo Pix com a chave mostrada na ficha do app e mande o comprovante por e-mail ou pelo Instagram. Você recebe o link do app assim que o pagamento cair.</div>
@@ -167,14 +211,17 @@ footer a{color:#fff}
 </div>
 <div class="regras">
 <p><b>No iPhone:</b> o HeGu Diagnósticos e o HeGu Pagode Bomba funcionam no navegador, e os convidados do HeGu DJ e do HeGuKÊ entram pelo link do convite.</p>
+<p><b>O que o código SHA-256 prova:</b> que o arquivo que você baixou é igual ao publicado pela HeGu, sem nenhuma mudança no caminho. Ele não prova sozinho que um app é seguro. Por isso, todas as versões de cada app são assinadas com a mesma chave da HeGu, e o Android só instala uma atualização por cima se a assinatura for a mesma.</p>
 <p><b>Sem senha e sem cartão por mensagem:</b> a HeGu Apps nunca pede senha, código ou dados de cartão por WhatsApp, Instagram ou e-mail.</p>
 </div>
+<p class="play">A HeGu Apps prepara a publicação dos apps na Google Play. Até lá, o download oficial é só por este site.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <span>© <span id="ano"></span> HeGu Apps</span>
 <span id="redes"></span>
+<span><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></span>
 <span>Apps para Android. Nenhum app tem ligação com as marcas citadas nas descrições.</span>
 </div></footer>
 
@@ -183,12 +230,13 @@ footer a{color:#fff}
 
 <script src="apps.js"></script>
 <script src="empresas.js"></script>
+<script src="faq.js"></script>
 <script>
 const REDES={"Instagram @heguapps":"https://www.instagram.com/heguapps/"};
 const IG="https://www.instagram.com/heguapps/";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const APPS=window.APPS||[],SOL=window.SOLUCOES||[],PIX=window.PIX||"",PROMO=window.PROMO||"",COMBOS=(window.COMBOS||[]).filter(c=>c.apps.every(i=>APPS.some(a=>a.id===i&&a.download)));
+const APPS=window.APPS||[],SOL=window.SOLUCOES||[],PIX=window.PIX||"",PROMO=window.PROMO||"",WHATS=window.WHATS||"",FAQ=window.FAQ||[],COMBOS=(window.COMBOS||[]).filter(c=>c.apps.every(i=>APPS.some(a=>a.id===i&&a.download)));
 const reais=n=>"R$ "+Number(n).toFixed(2).replace(".",",");
 function pixPassos(v,nome,fim){return `<ol class="compra"><li>Pague ${v} pelo Pix para a chave <b>${esc(PIX)}</b> <button class="bt cla mini" type="button" data-pix>Copiar chave</button></li>
     <li>Mande o comprovante com o nome <b>${esc(nome)}</b> para o e-mail <b>${esc(PIX)}</b> ou no Instagram <a href="${IG}" target="_blank" rel="noopener">@heguapps</a>.</li>
@@ -203,6 +251,7 @@ function filtros(){
 }
 function etiquetas(a){
   let t=a.plat.map(p=>`<span class="etq">${esc(p)}</span>`).join("");
+  if(a.video) t+=`<span class="etq vid">▶ Vídeo</span>`;
   if(!a.download) t+=`<span class="etq breve">${a.preparo?"Em preparação":"Em breve"}</span>`;
   if(a.download&&a.download.preco) t+=`<span class="etq">R$ ${Number(a.download.preco).toFixed(2).replace(".",",")}${PROMO?" na estreia":""}</span>`;
   else if(a.download) t+=`<span class="etq">Grátis</span>`;
@@ -247,6 +296,7 @@ function abrir(id){
   const c=COMBOS.find(x=>x.id===id); if(c) return abrirCombo(c);
   const a=APPS.find(x=>x.id===id); if(!a) return;
   $("#ficha-c").innerHTML=`<div class="cab"><img src="${esc(a.icone)}" alt=""><div><h2 id="f-nome">${esc(a.nome)}</h2><div class="plat">${esc(a.plat.join(" · "))}</div></div></div>
+  ${a.video?`<video controls playsinline preload="none" poster="${esc(a.capa)}" src="${esc(a.video)}"></video>`:""}
   <p><b>${esc(a.frase)}</b></p><p>${esc(a.texto)}</p>
   <ul>${a.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
   ${a.nota?`<p class="nota">${esc(a.nota)}</p>`:""}
@@ -260,6 +310,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-pix]")){navigator.clipboard.writeText(PIX).then(()=>aviso("Chave Pix copiada"),()=>aviso("Chave Pix: "+PIX));return}
 });
 $("#fecha").onclick=()=>{$("#ficha").close()};
+$("#ficha").addEventListener("close",()=>{const v=$("#ficha video");if(v)v.pause()});
 $("#ficha").addEventListener("click",e=>{if(e.target.id==="ficha")$("#ficha").close()});
 $("#ficha").addEventListener("close",()=>{if([...APPS,...COMBOS].some(a=>a.id===location.hash.slice(1)))history.replaceState(null,"",location.pathname+"#apps")});
 function rota(){const id=decodeURIComponent(location.hash.slice(1));if([...APPS,...COMBOS].some(a=>a.id===id))abrir(id)}
@@ -272,16 +323,21 @@ $("#sol").innerHTML=SOL.map(s=>{
   <small><b>Dá para mudar:</b> ${esc(s.muda.join(", "))}.</small>
   <small><b>Serve também para:</b> ${esc(s.serve)}.</small>
   ${s.aviso?`<small>${esc(s.aviso)}</small>`:""}
-  ${app&&app.download?`<small><a class="lk" href="#${esc(app.id)}">Ver a versão padrão: ${esc(app.nome)}</a></small>`:""}</article>`;
+  ${app&&app.download?`<div class="bts" style="margin-top:12px">${app.video?`<a class="bt vid" href="#${esc(app.id)}">▶ Ver o app em vídeo</a>`:`<a class="lk" href="#${esc(app.id)}">Ver a versão padrão: ${esc(app.nome)}</a>`}</div>`:""}</article>`;
 }).join("");
 $("#base").innerHTML=SOL.map(s=>`<option>${esc(s.nome)}</option>`).join("")+"<option>Algo novo</option>";
+$("#via-whats").hidden=!WHATS;
 $("#pedido").addEventListener("submit",async e=>{
   e.preventDefault();
+  const via=(e.submitter&&e.submitter.dataset.via)||"email";
   const d=Object.fromEntries(new FormData(e.target));
   const txt=`Olá, HeGu Apps! Quero um app para o meu negócio.\nNegócio: ${d.empresa}\nTipo: ${d.ramo}\nPonto de partida: ${d.base}\nPessoas que vão usar: ${d.pessoas||"-"}\nO que precisa resolver: ${d.obs||"-"}`;
+  if(via==="email"){location.href=`mailto:${PIX}?subject=${encodeURIComponent("Pedido de app: "+d.empresa)}&body=${encodeURIComponent(txt)}`;return}
+  if(via==="whats"&&WHATS){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`,"_blank","noopener");return}
   try{await navigator.clipboard.writeText(txt);aviso("Pedido copiado. Cole na mensagem do Instagram.")}catch(_){aviso("Copie o pedido: "+txt)}
   setTimeout(()=>window.open(IG,"_blank","noopener"),900);
 });
+$("#faq").innerHTML=FAQ.map(([q,r])=>`<details><summary>${esc(q)}</summary>${r.split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}</details>`).join("");
 function aviso(t){const o=$("#ok");o.textContent=t;o.style.display="block";setTimeout(()=>o.style.display="none",3500)}
 if(PROMO&&APPS.some(a=>a.download&&a.download.preco)){const pr=Math.min(...APPS.filter(a=>a.download&&a.download.preco).map(a=>a.download.preco));$("#promo").textContent=PROMO+": apps por R$ "+pr.toFixed(2).replace(".",",");$("#promo").hidden=false}
 filtros();combos();lista();rota();
