@@ -1,6 +1,7 @@
 /* Gerado automaticamente. Lista dos apps do site HeGu Apps. */
 window.PIX="Heguapps@gmail.com";
 window.PROMO="Promoção de estreia";
+window.COMBOS=[];
 window.APPS=[
  {
   "id": "hegu-dj",
@@ -22,7 +23,7 @@ window.APPS=[
   "icone": "icones/hegu-dj.png",
   "download": {
    "versao": "2.15",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 611676,
    "sha256": "c15a8988d7b613b85d5429f0ca55a39564ba8353a0c89e51b8770592ef2995a0",
    "preco": 10
@@ -48,7 +49,7 @@ window.APPS=[
   "icone": "icones/hegu-ke.png",
   "download": {
    "versao": "1.21",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 163425,
    "sha256": "aaf064e6d8f55ff8f150a97884d5efe8712a82b3cd4d2e16852609d86b1c23a6",
    "preco": 10
@@ -74,7 +75,7 @@ window.APPS=[
   "icone": "icones/hegu-ke-tv.png",
   "download": {
    "versao": "1.21",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 179483,
    "sha256": "035ab4a5d05f36a227db5ed0f504b6584b9d0070a326dedd2b7a1876d09eef24",
    "preco": 10
@@ -98,7 +99,7 @@ window.APPS=[
   "icone": "icones/hegu-part.png",
   "download": {
    "versao": "1.7",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 195247,
    "sha256": "e039d138510bc83e8ca9c506953fb31d3418d75533e8ad75029d1a3fd02bf43e",
    "preco": 10
@@ -123,7 +124,7 @@ window.APPS=[
   "icone": "icones/hegu-cifras.png",
   "download": {
    "versao": "1.18",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 222450,
    "sha256": "5dd8d1536ad3f3b0c0a3f54ba6fcc555dfc8666094b149e79a92fc824b2f810f",
    "preco": 10
@@ -153,7 +154,7 @@ window.APPS=[
   "icone": "icones/hegu-pagode-bomba.png",
   "download": {
    "versao": "5.5",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 201959,
    "sha256": "3f990677ab7c550035b3dabdf66a1cb739aeabe1fcaa5b66c4bd30a2df0e0a9d",
    "preco": 10
@@ -178,7 +179,7 @@ window.APPS=[
   "icone": "icones/hegu-pagode-kart.png",
   "download": {
    "versao": "3.6",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 208471,
    "sha256": "030c70cefb29e0d530d5d55e8c57d77424811623659f2aec880b5b19e186b707",
    "preco": 10
@@ -223,7 +224,7 @@ window.APPS=[
   "icone": "icones/hegu-craft.png",
   "download": {
    "versao": "2.7",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 514630,
    "sha256": "bf1259a34e3d1237420e4f7551d70112c142d8ae503ccab84012ed3d22b46173",
    "preco": 10
@@ -248,7 +249,7 @@ window.APPS=[
   "icone": "icones/hegu-ingles.png",
   "download": {
    "versao": "1.4",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 59187,
    "sha256": "2deb345712e6e7ddb9db9b5ab1753402b63876759014c9ae8ec665e0971b8b88",
    "preco": 10
@@ -272,7 +273,7 @@ window.APPS=[
   "icone": "icones/hegu-historinhas.png",
   "download": {
    "versao": "1.7",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 108550,
    "sha256": "1a9fb702df8bbf95dbb5f7599ed24eb26a76d9a33700895e11f2b6a48cd2c525",
    "preco": 10
@@ -297,7 +298,7 @@ window.APPS=[
   "icone": "icones/hegu-pequeno-heroi.png",
   "download": {
    "versao": "2.5",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 170672,
    "sha256": "319e889e107bdfa0d505d93b94e474eacce2f799b73cc2d8ff899c76d6bdc4cd",
    "preco": 10
@@ -362,10 +363,10 @@ window.APPS=[
   ],
   "icone": "icones/hegu-diagnosticos.png",
   "download": {
-   "versao": "1.2",
-   "data": "13/12/2026",
-   "tamanho": 116433,
-   "sha256": "b38db44b2ca28967838448f0dbfd5b54a2fc2f0fa4958df27229e3a224a3e3ea",
+   "versao": "1.4",
+   "data": "15/12/2026",
+   "tamanho": 128543,
+   "sha256": "10d86f1cac07df46f71f6093ce7700e7dd06d86fce26e00207b09caf07cebb0d",
    "preco": 10
   }
  },
@@ -388,7 +389,7 @@ window.APPS=[
   "icone": "icones/hegu-agenda.png",
   "download": {
    "versao": "1.0.6",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 383460,
    "sha256": "a87816f5c38a8610cb97242ae849d76e419298439cb9858fd369e99354b05fd2",
    "preco": 10
@@ -414,7 +415,7 @@ window.APPS=[
   "icone": "icones/hegu-obra.png",
   "download": {
    "versao": "1.3.7",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 899922,
    "sha256": "56f4ee8003852dd433112b9906cf75507cf867d1b2bcc875c41ada7dcb3aee4c",
    "preco": 10
@@ -439,7 +440,7 @@ window.APPS=[
   "icone": "icones/hegu-estruturas.png",
   "download": {
    "versao": "10.6",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 272857,
    "sha256": "5a9fcf6f00698727d34184ee906a5f4dcf16cbbd81587241c03b14f0593d4b54",
    "preco": 10
@@ -465,7 +466,7 @@ window.APPS=[
   "icone": "icones/hegu-mandanozap.png",
   "download": {
    "versao": "2.5",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 243548,
    "sha256": "932aa01289a9d45c00094ed06fe9ea79870012ee18aa859c62fb2a762abd52f0",
    "preco": 10
@@ -491,27 +492,11 @@ window.APPS=[
   "icone": "icones/hegu-metadodia.png",
   "download": {
    "versao": "2.0",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 383523,
    "sha256": "22589832f092190cdb0f83216df1a5656d4041af0fb0bb91ccc0702886d17911",
    "preco": 10
   }
- },
- {
-  "id": "hegu-planilhao",
-  "nome": "HeGu Planilhão",
-  "grupo": "Seu negócio",
-  "plat": [
-   "Android"
-  ],
-  "frase": "Relatório do planilhão de contratos por obra e período.",
-  "texto": "Escolha a obra ou o grupo, o indicador e o período e veja o relatório e o painel gerencial do mês.",
-  "itens": [
-   "Filtro por obra, grupo e período",
-   "Painel gerencial"
-  ],
-  "icone": "icones/hegu-planilhao.png",
-  "download": null
  },
  {
   "id": "hegu-gastos",
@@ -532,7 +517,7 @@ window.APPS=[
   "icone": "icones/hegu-gastos.png",
   "download": {
    "versao": "1.2",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 134080,
    "sha256": "1c9353130b36b1d248a9db8d7a03f50a6145e6531a3016d7ad22ea1aeb852cd4",
    "preco": 10
@@ -557,7 +542,7 @@ window.APPS=[
   "icone": "icones/hegu-listas.png",
   "download": {
    "versao": "1.2",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 125979,
    "sha256": "0fbff9199b7bf15756b7dce4923960c6b356fba49aa0e2424a56e280b946f302",
    "preco": 10
@@ -582,7 +567,7 @@ window.APPS=[
   "icone": "icones/hegu-limpeza.png",
   "download": {
    "versao": "1.2",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 181647,
    "sha256": "baec21933b6ea22a5cf423421f0a801ce519c47ec8775f957e8e203c0067fb95",
    "preco": 10
@@ -608,7 +593,7 @@ window.APPS=[
   "icone": "icones/hegu-saude.png",
   "download": {
    "versao": "1.2",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 177861,
    "sha256": "a192efa3838a573df8de57d3a2c78a290b39922cb910925b0acd4c2d8a878745",
    "preco": 10
@@ -634,7 +619,7 @@ window.APPS=[
   "icone": "icones/hegu-acoes.png",
   "download": {
    "versao": "1.2",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 145360,
    "sha256": "f53b3077648591d2058710a6e6471c644cd37b976b12dc27f89b5040f77ca1c7",
    "preco": 10
@@ -660,27 +645,11 @@ window.APPS=[
   "icone": "icones/hegu-retro.png",
   "download": {
    "versao": "1.1",
-   "data": "13/12/2026",
+   "data": "15/12/2026",
    "tamanho": 39094968,
    "sha256": "05435b1fdfc6e447aee6cb468619aaf3e62cbf32930273e8c407356815464f77",
    "url": "baixar/HeGuRetro-1.1.apk"
   },
   "gratis": true
- },
- {
-  "id": "hegu-casa",
-  "nome": "HeGu Casa",
-  "grupo": "Dia a dia",
-  "plat": [
-   "Android"
-  ],
-  "frase": "Os aparelhos inteligentes da casa num lugar só.",
-  "texto": "Lâmpadas, tomadas e câmeras separadas por ambiente, com cenários para ligar várias coisas de uma vez.",
-  "itens": [
-   "Ambientes e cenários",
-   "Aparelhos Tuya, iCSee e Google Home"
-  ],
-  "icone": "icones/hegu-casa.png",
-  "download": null
  }
 ];

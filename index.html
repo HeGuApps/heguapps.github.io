@@ -68,6 +68,7 @@ section{padding:56px 0}
 .card span.fr{display:block;color:var(--suave);font-size:14px;margin-top:2px}
 .etq{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;margin-top:8px;margin-right:4px;background:rgba(92,200,255,.18);color:#0a6a9c}
 .etq.breve{background:rgba(216,18,42,.12);color:var(--verm)}
+#combos{margin-bottom:24px}.card.combo{border:2px solid var(--verm)}.combo-ic{display:flex;flex-shrink:0}.combo-ic img{width:40px;height:40px;border-radius:10px;margin-right:-10px;box-shadow:0 0 0 2px var(--cartao)}.ficha .cab .combo-ic img{width:52px;height:52px}
 .hero p.promo{display:inline-block;background:var(--verm);color:#fff;font-weight:700;font-size:16px;border-radius:8px;padding:6px 12px;margin:-8px 0 22px}.hero p.promo[hidden]{display:none}
 @media (prefers-color-scheme:dark){.etq{color:var(--or)}.etq.breve{color:#ff7183}}
 dialog{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--cartao);color:var(--texto)}
@@ -136,6 +137,7 @@ footer a{color:#fff}
 <section id="apps"><div class="wrap">
 <div class="tit"><div><h2>Nossos apps</h2><p>Toque num app para ver o que ele faz e baixar.</p></div>
 <div class="f" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
+<div class="grade" id="combos" hidden></div>
 <div id="lista"></div>
 </div></section>
 
@@ -186,7 +188,11 @@ const REDES={"Instagram @heguapps":"https://www.instagram.com/heguapps/"};
 const IG="https://www.instagram.com/heguapps/";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const APPS=window.APPS||[],SOL=window.SOLUCOES||[],PIX=window.PIX||"",PROMO=window.PROMO||"";
+const APPS=window.APPS||[],SOL=window.SOLUCOES||[],PIX=window.PIX||"",PROMO=window.PROMO||"",COMBOS=(window.COMBOS||[]).filter(c=>c.apps.every(i=>APPS.some(a=>a.id===i&&a.download)));
+const reais=n=>"R$ "+Number(n).toFixed(2).replace(".",",");
+function pixPassos(v,nome,fim){return `<ol class="compra"><li>Pague ${v} pelo Pix para a chave <b>${esc(PIX)}</b> <button class="bt cla mini" type="button" data-pix>Copiar chave</button></li>
+    <li>Mande o comprovante com o nome <b>${esc(nome)}</b> para o e-mail <b>${esc(PIX)}</b> ou no Instagram <a href="${IG}" target="_blank" rel="noopener">@heguapps</a>.</li>
+    <li>${fim}</li></ol>`}
 const GRUPOS=["Festa e música","Família e crianças","Seu negócio","Dia a dia"];
 let filtro="Todos";
 $("#ano").textContent=new Date().getFullYear();
@@ -217,16 +223,28 @@ function baixar(a){
   if(d.preco){
     const v="R$ "+Number(d.preco).toFixed(2).replace(".",",");
     return `<div class="baixa"><b style="font-size:20px">${v}</b>${PROMO?` <span class="etq breve">${esc(PROMO)}</span>`:""}
-    <ol class="compra"><li>Pague ${v} pelo Pix para a chave <b>${esc(PIX)}</b> <button class="bt cla mini" type="button" data-pix>Copiar chave</button></li>
-    <li>Mande o comprovante com o nome do app (<b>${esc(a.nome)}</b>) para o e-mail <b>${esc(PIX)}</b> ou no Instagram <a href="${IG}" target="_blank" rel="noopener">@heguapps</a>.</li>
-    <li>Assim que o Pix cair, você recebe o link para baixar.</li></ol>${ex?`<div class="bts">${ex}</div>`:""}
+    ${pixPassos(v,a.nome,"Assim que o Pix cair, você recebe o link para baixar.")}${COMBOS.filter(c=>c.apps.includes(a.id)).map(c=>`<p class="nota">Também sai no <a class="lk" href="#${esc(c.id)}">${esc(c.nome)}</a>: ${c.apps.length} apps por ${reais(c.preco)}.</p>`).join("")}${ex?`<div class="bts">${ex}</div>`:""}
     <small>Versão ${esc(d.versao)} · ${tam(d.tamanho)}</small></div>`;
   }
   return `<div class="baixa"><div class="bts"><a class="bt pri" href="${esc(d.url)}" download>Baixar para Android</a>${ex}</div>
   <small>Versão ${esc(d.versao)} · ${esc(d.data)} · ${tam(d.tamanho)}</small>
   <small>SHA-256: ${esc(d.sha256)}</small></div>`;
 }
+function abrirCombo(c){
+  const it=c.apps.map(i=>APPS.find(a=>a.id===i));
+  $("#ficha-c").innerHTML=`<div class="cab"><div class="combo-ic">${it.map(a=>`<img src="${esc(a.icone)}" alt="">`).join("")}</div><div><h2 id="f-nome">${esc(c.nome)}</h2><div class="plat">${it.length} apps por ${reais(c.preco)}</div></div></div>
+  ${c.frase?`<p><b>${esc(c.frase)}</b></p>`:""}
+  <ul>${it.map(a=>`<li><a class="lk" href="#${esc(a.id)}">${esc(a.nome)}</a>: ${esc(a.frase)}</li>`).join("")}</ul>
+  <p class="nota">Separados, os ${it.length} saem por ${reais(it.reduce((s,a)=>s+(a.download.preco||0),0))}.${c.ate?` Combo válido até ${esc(c.ate)}.`:""}</p>
+  <div class="baixa"><b style="font-size:20px">${reais(c.preco)}</b>${pixPassos(reais(c.preco),c.nome,`Assim que o Pix cair, você recebe os links dos ${it.length} apps.`)}</div>`;
+  const dl=$("#ficha"); if(!dl.open) dl.showModal();
+}
+function combos(){
+  $("#combos").innerHTML=COMBOS.map(c=>`<button class="card combo" type="button" data-id="${esc(c.id)}"><span class="combo-ic">${c.apps.map(i=>`<img src="${esc(APPS.find(a=>a.id===i).icone)}" alt="" loading="lazy">`).join("")}</span><span><b>${esc(c.nome)}</b><span class="fr">${c.apps.length} apps por ${reais(c.preco)}${c.ate?` até ${esc(c.ate)}`:""}</span><span class="etq breve">Combo</span></span></button>`).join("");
+  $("#combos").hidden=!COMBOS.length;
+}
 function abrir(id){
+  const c=COMBOS.find(x=>x.id===id); if(c) return abrirCombo(c);
   const a=APPS.find(x=>x.id===id); if(!a) return;
   $("#ficha-c").innerHTML=`<div class="cab"><img src="${esc(a.icone)}" alt=""><div><h2 id="f-nome">${esc(a.nome)}</h2><div class="plat">${esc(a.plat.join(" · "))}</div></div></div>
   <p><b>${esc(a.frase)}</b></p><p>${esc(a.texto)}</p>
@@ -243,8 +261,8 @@ document.addEventListener("click",e=>{
 });
 $("#fecha").onclick=()=>{$("#ficha").close()};
 $("#ficha").addEventListener("click",e=>{if(e.target.id==="ficha")$("#ficha").close()});
-$("#ficha").addEventListener("close",()=>{if(APPS.some(a=>a.id===location.hash.slice(1)))history.replaceState(null,"",location.pathname+"#apps")});
-function rota(){const id=decodeURIComponent(location.hash.slice(1));if(APPS.some(a=>a.id===id))abrir(id)}
+$("#ficha").addEventListener("close",()=>{if([...APPS,...COMBOS].some(a=>a.id===location.hash.slice(1)))history.replaceState(null,"",location.pathname+"#apps")});
+function rota(){const id=decodeURIComponent(location.hash.slice(1));if([...APPS,...COMBOS].some(a=>a.id===id))abrir(id)}
 window.addEventListener("hashchange",rota);
 $("#sol").innerHTML=SOL.map(s=>{
   const app=s.app&&APPS.find(a=>a.id===s.app);
@@ -266,7 +284,7 @@ $("#pedido").addEventListener("submit",async e=>{
 });
 function aviso(t){const o=$("#ok");o.textContent=t;o.style.display="block";setTimeout(()=>o.style.display="none",3500)}
 if(PROMO&&APPS.some(a=>a.download&&a.download.preco)){const pr=Math.min(...APPS.filter(a=>a.download&&a.download.preco).map(a=>a.download.preco));$("#promo").textContent=PROMO+": apps por R$ "+pr.toFixed(2).replace(".",",");$("#promo").hidden=false}
-filtros();lista();rota();
+filtros();combos();lista();rota();
 </script>
 </body>
 </html>
