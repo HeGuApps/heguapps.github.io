@@ -603,13 +603,13 @@ window.APPS=[
    "iPhone"
   ],
   "frase": "O funcionário digita o código e o ponto fica registrado na hora.",
-  "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa, e você acompanha tudo pelo navegador. Vem com o kit da nuvem e um guia passo a passo.",
+  "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa, e no app Android você cadastra os funcionários e tira a folha do mês. Vem com o kit da nuvem e um guia passo a passo.",
   "itens": [
    "Entrada e saída com o código do funcionário",
    "Batida repetida em menos de 2 minutos é recusada",
    "Sem internet, a batida fica guardada e é enviada depois",
    "Várias lojas na mesma planilha",
-   "Painel do mês e folha de ponto em PDF pelo navegador"
+   "Painel do mês, cadastro e folha de ponto em PDF dentro do app Android (no iPhone, pelo navegador)"
   ],
   "acesso": "Internet. Usa uma planilha do Google na conta da sua empresa; os dados ficam com você.",
   "extra": [
@@ -619,10 +619,10 @@ window.APPS=[
   "iphone": "ponto/instalar.html",
   "icone": "icones/hegu-ponto.png",
   "download": {
-   "versao": "1.0.1",
+   "versao": "1.1.0",
    "data": "16/12/2026",
-   "tamanho": 113073,
-   "sha256": "d04a662996d027483c2db6327f1ac4b302dbd48e8dfb2183c9c00ec583252dfd",
+   "tamanho": 139951,
+   "sha256": "5087d0e6bd4465ca807ae8b197816d8f968d02818c5667cbab61d299cc155b76",
    "preco": 10
   },
   "video": "videos/hegu-ponto.mp4",
