@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0b1f3a">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HeGu Ações"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Ações", "produto": "com.heguapps.acoes"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script><script src="ponte-iphone.js"></script>
+
+<title>HeGu Ações</title>
+<style>
+:root{
+  --bg:#0b1220; --panel:#121b2c; --panel2:#18243a; --line:#263652; --txt:#e6edf3; --mut:#8b98a8;
+  --up:#26a69a; --dn:#e53935; --acc:#f0b429; --brand:#4fc3f7; --brand2:#1565c0; --red:#e53935; --blue:#4f9cf9; --pur:#b083f0; --cy:#39c5cf; --or:#ff9f43;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+/* topo */
+#top{display:flex;gap:6px;align-items:center;padding:8px 8px 6px;background:var(--panel);border-bottom:1px solid var(--line)}
+#sym{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 10px;font-size:16px;font-weight:700;text-transform:uppercase}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 11px;font-size:14px;font-weight:600}
+.btn.pri{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:var(--brand2)}
+.btn:active{transform:scale(.96)}
+#bar2{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#bar2::-webkit-scrollbar{display:none}
+.chip{display:inline-block;padding:5px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:12.5px;font-weight:600}
+.chip.on{color:#111;background:var(--txt);border-color:var(--txt)}
+.chip.fav{color:var(--brand);border-color:#1d4f73}
+.sep{width:1px;height:18px;background:var(--line);flex:0 0 auto}
+/* info */
+#info{display:flex;align-items:baseline;gap:10px;padding:6px 10px 2px;flex-wrap:wrap}
+#iname{font-weight:800;font-size:17px}
+#iprice{font-weight:800;font-size:17px}
+#ichg{font-weight:700;font-size:13px}
+#isub{color:var(--mut);font-size:12px;flex-basis:100%}
+/* meio */
+#main{flex:1;display:flex;flex-direction:column;min-height:0}
+#mid{flex:1;display:flex;min-height:0;min-width:0}
+#chartwrap{flex:1;position:relative;min-width:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#side{width:78px;flex:0 0 78px;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:4px;scrollbar-width:none}
+#side::-webkit-scrollbar{display:none}
+.ab{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin:0 0 4px;padding:7px 2px 6px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--txt)}
+.ab b{font-size:13px;letter-spacing:.2px}
+.ab span{font-size:9.5px;color:var(--mut);margin-top:2px;line-height:1.1;text-align:center}
+.ab.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.ab.on b{color:var(--brand)}
+.ab.sum{background:#0f2a44;border-color:#1f5f8f}
+.ab.sum b{color:var(--brand)}
+.grp{font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;text-align:center;margin:8px 0 4px}
+/* painel de interpretação */
+#sheet{background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;height:38%;min-height:46px;transition:height .2s}
+#sheet.min{height:44px}
+#sheet.max{height:72%}
+#shead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#stitle{flex:1;font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{background:none;border:1px solid var(--line);color:var(--mut);border-radius:7px;padding:4px 9px;font-size:13px}
+#sbody{flex:1;overflow-y:auto;padding:10px 12px 18px;line-height:1.5;font-size:13.5px}
+#sbody h4{margin:12px 0 4px;font-size:13px;color:var(--brand);text-transform:uppercase;letter-spacing:.5px}
+#sbody h4:first-child{margin-top:0}
+#sbody p{margin:4px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:6px 0;font-variant-numeric:tabular-nums}
+.kv div:nth-child(odd){color:var(--mut)}
+.kv div:nth-child(even){text-align:right;font-weight:700}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;color:#c9d6e3;white-space:normal;word-break:break-word}
+.ab.clr{background:none;border-style:dashed;padding:5px 2px}.ab.clr b{font-size:11px;color:var(--mut)}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:800;font-size:12px}
+.t-up{background:rgba(38,166,154,.18);color:var(--up)}
+.t-dn{background:rgba(229,57,53,.18);color:var(--dn)}
+.t-nt{background:rgba(139,152,168,.18);color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)} .mut{color:var(--mut)}
+.meter{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--dn),#6b7280 50%,var(--up));position:relative;margin:8px 0 2px}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;background:#fff;border-radius:2px;transform:translateX(-2px)}
+.disc{color:var(--mut);font-size:11.5px;margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:14px}
+#modal.show{display:flex}
+#mbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:520px;max-height:90%;overflow:auto;padding:14px}
+#mbox h3{margin:0 0 8px}
+#mbox textarea,#mbox input{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+#mbox textarea{height:170px;font-family:ui-monospace,monospace}
+#mbox label{display:block;color:var(--mut);font-size:12px;margin:10px 0 4px}
+.row{display:flex;gap:8px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
+#rk{position:fixed;inset:0;background:var(--bg);z-index:8;display:none;flex-direction:column}
+#rk.show{display:flex}
+#rkbox{display:flex;flex-direction:column;height:100%}
+#rkhead{display:flex;align-items:center;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#rkhead b{flex:1;font-size:16px}
+.rkbar{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.rkbar::-webkit-scrollbar{display:none}
+#rkper .chip{font-size:14px;padding:7px 14px}
+#rkstat{padding:8px 12px;font-size:12.5px;color:var(--mut);line-height:1.45}
+#rklists{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;align-content:start;gap:10px;padding:0 10px 20px}
+@media (min-width:640px){#rklists{grid-template-columns:1fr 1fr;align-content:start}}
+.rkcol{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rkcol h5{margin:0;padding:9px 12px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.rkrow{display:grid;grid-template-columns:22px 1fr auto 76px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #1d242e;position:relative}
+.rkrow:last-child{border-bottom:0}
+.rkrow:active{background:var(--panel2)}
+.rkrow .n{color:var(--mut);font-size:12px}
+.rkrow .s{font-weight:800}
+.rkrow .p{color:var(--mut);font-variant-numeric:tabular-nums;font-size:12.5px}
+.rkrow .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.rkrow i{position:absolute;left:0;bottom:0;height:2px;opacity:.7}
+.rkprog{height:3px;background:var(--line);margin:0 12px;border-radius:2px;overflow:hidden}
+.rkprog div{height:100%;background:var(--brand);transition:width .2s}
+#logo{width:34px;height:34px;border-radius:9px;flex:0 0 34px}
+#welcome{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 0%,#14345a,var(--bg) 70%);display:none;overflow-y:auto}
+#welcome.show{display:block}
+#wbox{max-width:520px;margin:0 auto;padding:28px 20px 30px;text-align:center}
+#wbox img{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 30px rgba(79,195,247,.25)}
+#wbox h1{margin:12px 0 2px;font-size:26px}#wbox h1 span{color:var(--brand)}
+#wbox .sl{color:var(--mut);font-size:12.5px;margin-bottom:16px}
+#wbox ul{text-align:left;padding-left:20px;line-height:1.5;font-size:14px;margin:8px 0}
+#wbox .warn{text-align:left;background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.45);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:14px 0}
+#wbox .btn{width:100%;padding:13px;font-size:16px;margin-top:6px}
+.foot{color:var(--mut);font-size:11px;text-align:center;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000c;border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-size:13px;display:none;z-index:10;max-width:90%;text-align:center}
+#loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,18,32,.6);font-weight:700;color:var(--brand)}
+@media (orientation:landscape){
+  #main{flex-direction:row}
+  #sheet{height:auto!important;width:38%;border-top:0;border-left:1px solid var(--line);transition:width .2s}
+  #sheet.min{width:46px} #sheet.min #stitle,#sheet.min #sbody,#sheet.min #smax{display:none}
+  #sheet.max{width:62%}
+  #smin::after{content:""} 
+}
+@media (orientation:landscape) and (max-height:520px){
+  #info{padding:2px 10px 0} #iname,#iprice{font-size:15px} #isub{display:none} #top{padding:4px 8px} #bar2{padding:3px 8px}
+  #sym,.btn{padding:6px 9px;font-size:14px} .ab{padding:5px 2px 4px} .grp{margin:5px 0 3px}
+}
+
+/* 1.2 */
+#fsx,#cmpx{position:absolute;top:6px;left:6px;display:none;background:rgba(11,18,32,.85);z-index:3}
+body.fs #fsx{display:block} body.cmp #cmpx{display:block} body.fs #cmpx{left:auto;right:64px}
+body.fs #top,body.fs #bar2,body.fs #side,body.fs #sheet{display:none!important}
+body.fs #info{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:2;padding:0;pointer-events:none} body.fs #isub{display:none}
+#mbox select{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+.lst{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}
+.lst>div{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.lst>div:last-child{border-bottom:0} .lst>div>span{flex:1;min-width:0}
+.mini{font-size:11.5px;color:var(--mut)} .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+table.tb{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;margin:6px 0}
+table.tb td,table.tb th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right} table.tb td:first-child,table.tb th:first-child{text-align:left}
+table.tb th{color:var(--mut);font-weight:600}
+.ab.modo{background:none;border-style:dashed} .ab.modo b{font-size:11px;color:var(--brand)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <img id="logo" src="data:image/png;base64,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" alt="HeGu Ações">
+    <input id="sym" placeholder="Ticker (ex.: PETR4)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button class="btn pri" id="go">Carregar</button>
+    <button class="btn" id="rankb" title="Maiores altas e quedas" style="color:var(--brand)">▲▼</button>
+    <button class="btn" id="more" title="Mais">⋮</button>
+  </div>
+  <div id="bar2">
+    <span class="chip" data-r="3mo">3M</span><span class="chip" data-r="6mo">6M</span><span class="chip on" data-r="1y">1A</span><span class="chip" data-r="2y">2A</span><span class="chip" data-r="5y">5A</span>
+    <span class="sep"></span>
+    <span class="chip on" data-i="1d">Diário</span><span class="chip" data-i="1wk">Semanal</span>
+    <span class="sep"></span>
+    <span class="chip" id="cmpb">⇄ Comparar</span><span class="chip" id="fsb">⛶ Tela cheia</span>
+    <span class="sep"></span>
+    <span id="favs"></span>
+  </div>
+  <div id="info"><span id="iname">—</span><span id="iprice"></span><span id="ichg"></span><span id="isub">Digite um ticker e toque em Carregar, ou use ⋮ → Dados de demonstração.</span></div>
+  <div id="main">
+  <div id="mid">
+    <div id="chartwrap"><canvas id="cv"></canvas><div id="loading">Carregando...</div><button class="ic" id="fsx">✕ sair da tela cheia</button><button class="ic" id="cmpx">✕ comparação</button></div>
+    <div id="side"></div>
+  </div>
+  <div id="sheet">
+    <div id="shead"><div id="stitle">Interpretação</div><button class="ic" id="shr" title="Compartilhar">⤴</button><button class="ic" id="smin">▾</button><button class="ic" id="smax">▴</button></div>
+    <div id="sbody"></div>
+  </div>
+  </div>
+</div>
+<div id="rk"><div id="rkbox">
+  <div id="rkhead"><b>Maiores altas e quedas</b><button class="ic" id="rkx">✕</button></div>
+  <div class="rkbar" id="rkper"><span class="chip on" data-k="1">Dia</span><span class="chip" data-k="3">3 dias</span><span class="chip" data-k="5">Semana</span><span class="chip" data-k="21">Mês</span></div>
+  <div class="rkbar" id="rkuni"><span class="chip on" data-u="ibov">Ibovespa</span><span class="chip" data-u="fav">Favoritos</span><span class="chip" data-u="custom">Minha lista</span><span class="sep"></span><span class="chip" id="rkrefresh">⟳ Atualizar</span><span class="chip" id="rkedit">✎ Editar lista</span></div>
+  <div id="rkstat"></div>
+  <div id="rklists"></div>
+</div></div>
+<div id="welcome"><div id="wbox">
+  <img src="data:image/png;base64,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" alt="">
+  <h1>HeGu <span>Ações</span></h1>
+  <div class="sl">HeGu Apps — Aplicativos para festas, família e seu negócio</div>
+  <p style="text-align:left;margin:6px 0 4px"><b>O que o app faz</b></p>
+  <ul>
+    <li>Mostra o gráfico de candles de ações, índices, ETFs e cripto.</li>
+    <li>Os botões ao lado do gráfico ligam análises (médias, IFR, MACD, Bollinger, Fibonacci, risco, Monte Carlo...) e explicam a tendência em português simples.</li>
+    <li>O atalho ▲▼ mostra as 10 maiores altas e quedas do dia, 3 dias, semana e mês.</li>
+    <li>No menu ⋮: <b>alertas de preço</b> por notificação, <b>carteira</b> com preço médio e imposto do mês, <b>proventos</b> (dividendos) e comparação de dois ativos.</li>
+    <li>Começa no <b>modo iniciante</b>, com 6 análises. As 17 ficam no modo completo (⋮ → Configurações).</li>
+  </ul>
+  <p style="text-align:left;margin:10px 0 4px"><b>O que você precisa fazer</b></p>
+  <ul>
+    <li>Nada de cadastro: digite um código (ex.: PETR4, VALE3, IBOV, AAPL) e toque em <b>Carregar</b>. Precisa de internet.</li>
+    <li>Sem internet? Use ⋮ → <b>Dados de demonstração</b> ou cole uma planilha (CSV).</li>
+    <li>Opcional, em ⋮ → <b>Configurações</b>: sua taxa CDI/Selic e uma chave grátis da brapi.dev, que passa a ser a fonte principal das ações da B3 (o Yahoo fica de reserva).</li>
+  </ul>
+  <div class="warn"><b>Aviso importante:</b> o HeGu Ações é uma ferramenta de estudo. As análises são cálculos estatísticos sobre o passado e <b>não são recomendação de investimento</b>. Cotações da B3 têm atraso de até 15 minutos. Decida por sua conta ou com um profissional certificado.</div>
+  <button class="btn pri" id="wok">Entendi, começar</button>
+  <div class="foot">HeGu Apps — Aplicativos para festas, família e seu negócio · versão 1.2</div>
+</div></div>
+<div id="modal"><div id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ===================== ESTADO ===================== */
+const S = {
+  sym:"", name:"", data:[], range:"1y", interval:"1d",
+  view:{start:0,count:120}, overlays:new Set(), sub:null, mc:null,
+  cross:null, rf:parseFloat(lsGet("rf","13")), horizon:parseInt(lsGet("hz","21")),
+  current:"sum"
+};
+function lsGet(k,d){try{const v=localStorage.getItem("hgacoes_"+k);return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem("hgacoes_"+k,v)}catch(e){}}
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>v==null||!isFinite(v)?"—":v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=2)=>v==null||!isFinite(v)?"—":(v>=0?"+":"")+fmt(v*100,d)+"%";
+const pctu=(v,d=2)=>v==null||!isFinite(v)?"—":fmt(v*100,d)+"%";
+const per=()=>S.interval==="1wk"?52:252;
+const perName=()=>S.interval==="1wk"?"semana":"pregão";
+function toast(m,t=2600){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",t)}
+
+/* ===================== MATEMÁTICA ===================== */
+const M = {
+  sma(a,n){const o=Array(a.length).fill(null);let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];if(i>=n-1)o[i]=s/n}return o},
+  ema(a,n){const o=Array(a.length).fill(null);if(a.length<n)return o;const k=2/(n+1);let e=0;for(let i=0;i<n;i++)e+=a[i];e/=n;o[n-1]=e;for(let i=n;i<a.length;i++){e=a[i]*k+e*(1-k);o[i]=e}return o},
+  emaN(a,n){ // EMA sobre série com nulls no início
+    const o=Array(a.length).fill(null);let st=a.findIndex(v=>v!=null);if(st<0)return o;const sub=M.ema(a.slice(st),n);for(let i=0;i<sub.length;i++)o[st+i]=sub[i];return o},
+  stdev(a,n){const o=Array(a.length).fill(null);for(let i=n-1;i<a.length;i++){let m=0;for(let j=i-n+1;j<=i;j++)m+=a[j];m/=n;let v=0;for(let j=i-n+1;j<=i;j++)v+=(a[j]-m)**2;o[i]=Math.sqrt(v/n)}return o},
+  mean(a){return a.reduce((s,v)=>s+v,0)/a.length},
+  sd(a){const m=M.mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))},
+  rsi(c,n=14){const o=Array(c.length).fill(null);if(c.length<=n)return o;let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}g/=n;l/=n;o[n]=l===0?100:100-100/(1+g/l);
+    for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o[i]=l===0?100:100-100/(1+g/l)}return o},
+  macd(c,f=12,s=26,g=9){const ef=M.ema(c,f),es=M.ema(c,s);const m=c.map((_,i)=>ef[i]!=null&&es[i]!=null?ef[i]-es[i]:null);const sig=M.emaN(m,g);const h=m.map((v,i)=>v!=null&&sig[i]!=null?v-sig[i]:null);return{m,sig,h}},
+  stoch(d,n=14,k=3){const K=d.map((_,i)=>{if(i<n-1)return null;let hh=-Infinity,ll=Infinity;for(let j=i-n+1;j<=i;j++){hh=Math.max(hh,d[j].h);ll=Math.min(ll,d[j].l)}return hh===ll?50:100*(d[i].c-ll)/(hh-ll)});
+    const Ks=M.smaN(K,k);const D=M.smaN(Ks,3);return{K:Ks,D}},
+  smaN(a,n){const o=Array(a.length).fill(null);for(let i=0;i<a.length;i++){if(i<n-1)continue;let s=0,ok=true;for(let j=i-n+1;j<=i;j++){if(a[j]==null){ok=false;break}s+=a[j]}if(ok)o[i]=s/n}return o},
+  tr(d){return d.map((x,i)=>i===0?x.h-x.l:Math.max(x.h-x.l,Math.abs(x.h-d[i-1].c),Math.abs(x.l-d[i-1].c)))},
+  wilder(a,n){const o=Array(a.length).fill(null);if(a.length<n)return o;let s=0;for(let i=0;i<n;i++)s+=a[i];let v=s/n;o[n-1]=v;for(let i=n;i<a.length;i++){v=(v*(n-1)+a[i])/n;o[i]=v}return o},
+  atr(d,n=14){return M.wilder(M.tr(d),n)},
+  adx(d,n=14){const L=d.length,pdm=[0],mdm=[0];for(let i=1;i<L;i++){const up=d[i].h-d[i-1].h,dn=d[i-1].l-d[i].l;pdm.push(up>dn&&up>0?up:0);mdm.push(dn>up&&dn>0?dn:0)}
+    const tr=M.wilder(M.tr(d),n),p=M.wilder(pdm,n),m=M.wilder(mdm,n);const pdi=[],mdi=[],dx=[];for(let i=0;i<L;i++){if(tr[i]==null||tr[i]===0){pdi.push(null);mdi.push(null);dx.push(null);continue}const a=100*p[i]/tr[i],b=100*m[i]/tr[i];pdi.push(a);mdi.push(b);dx.push(a+b===0?0:100*Math.abs(a-b)/(a+b))}
+    const st=dx.findIndex(v=>v!=null);const adx=Array(L).fill(null);if(st>=0){const w=M.wilder(dx.slice(st),n);for(let i=0;i<w.length;i++)adx[st+i]=w[i]}return{adx,pdi,mdi}},
+  obv(d){let v=0;return d.map((x,i)=>{if(i>0){if(x.c>d[i-1].c)v+=x.v;else if(x.c<d[i-1].c)v-=x.v}return v})},
+  logret(c){const r=[];for(let i=1;i<c.length;i++)r.push(Math.log(c[i]/c[i-1]));return r},
+  linreg(y){const n=y.length;let sx=0,sy=0,sxx=0,sxy=0;for(let i=0;i<n;i++){sx+=i;sy+=y[i];sxx+=i*i;sxy+=i*y[i]}const b=(n*sxy-sx*sy)/(n*sxx-sx*sx),a=(sy-b*sx)/n;let ssr=0,sst=0;const my=sy/n;for(let i=0;i<n;i++){ssr+=(y[i]-(a+b*i))**2;sst+=(y[i]-my)**2}
+    const se=Math.sqrt(ssr/(n-2));const seb=se/Math.sqrt(sxx-sx*sx/n);return{a,b,r2:1-ssr/sst,se,t:b/seb,n}},
+  hurst(r){ // análise R/S
+    const N=r.length;const pts=[];for(let n=8;n<=Math.floor(N/2);n=Math.floor(n*1.5)){const k=Math.floor(N/n);let acc=0,c=0;for(let j=0;j<k;j++){const s=r.slice(j*n,(j+1)*n);const m=M.mean(s);let z=0,mx=-Infinity,mn=Infinity,v=0;for(const x of s){z+=x-m;mx=Math.max(mx,z);mn=Math.min(mn,z);v+=(x-m)**2}const sd=Math.sqrt(v/n);if(sd>0){acc+=(mx-mn)/sd;c++}}if(c)pts.push([Math.log(n),Math.log(acc/c)])}
+    if(pts.length<3)return null;const lr=M.linreg(pts.map(p=>p[1]));// x não uniforme: regressão manual
+    let sx=0,sy=0,sxx=0,sxy=0;for(const[x,y]of pts){sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}const n=pts.length;return{H:(n*sxy-sx*sy)/(n*sxx-sx*sx),pts:n}},
+  normCdf(x){const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2);let p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p},
+  randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)},
+  quantile(a,q){const s=[...a].sort((x,y)=>x-y);const p=(s.length-1)*q,lo=Math.floor(p),hi=Math.ceil(p);return s[lo]+(s[hi]-s[lo])*(p-lo)},
+  pivots(d,w=5){const H=[],L=[];for(let i=w;i<d.length-w;i++){let ih=true,il=true;for(let j=i-w;j<=i+w;j++){if(d[j].h>d[i].h)ih=false;if(d[j].l<d[i].l)il=false}if(ih)H.push({i,p:d[i].h});if(il)L.push({i,p:d[i].l})}return{H,L}}
+};
+
+/* ===================== DADOS ===================== */
+function normSym(s){s=s.trim().toUpperCase();if(/^[A-Z][A-Z0-9]{3}\d{1,2}F?$/.test(s))s=s.replace(/F$/,"")+".SA";if(s==="IBOV"||s==="IBOVESPA")s="^BVSP";return s}
+function prettySym(s){return s.replace(/\.SA$/,"")}
+function xhr(url,timeout=15000){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("GET",url,true);x.timeout=timeout;x.onload=()=>x.status>=200&&x.status<300?res(x.responseText):rej(new Error("HTTP "+x.status));x.onerror=()=>rej(new Error("sem conexão"));x.ontimeout=()=>rej(new Error("tempo esgotado"));x.send()})}
+function isB3(sym){return /\.SA$/.test(sym)||sym==="^BVSP"}
+async function fetchBrapi(sym,range,interval){const tok=lsGet("brapi","").trim();if(!tok)throw new Error("sem chave brapi");
+  const t=sym==="^BVSP"?"^BVSP":sym.replace(/\.SA$/,"");
+  const txt=await xhr(`https://brapi.dev/api/quote/${encodeURIComponent(t)}?range=${range}&interval=${interval}&token=${encodeURIComponent(tok)}`,20000);
+  const j=JSON.parse(txt);const r=j.results&&j.results[0];if(!r||!r.historicalDataPrice)throw new Error(j.message||"brapi sem dados");
+  const out=[];for(const x of r.historicalDataPrice){if([x.open,x.high,x.low,x.close].some(v=>v==null))continue;out.push({t:x.date*1000,o:x.open,h:x.high,l:x.low,c:x.close,v:x.volume||0})}
+  out.sort((a,b)=>a.t-b.t);return{data:out,name:r.longName||r.shortName||prettySym(sym),cur:r.currency||"BRL"}}
+async function fetchQuote(sym,range,interval){try{return await fetchYahoo(sym,range,interval)}catch(e){if(isB3(sym)&&lsGet("brapi","").trim()){try{return await fetchBrapi(sym,range,interval)}catch(e2){throw new Error(e.message+" / brapi: "+e2.message)}}throw e}}
+async function fetchYahoo(sym,range,interval){
+  const q=`/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&includePrePost=false&events=div%2Csplit`;
+  let txt,err;
+  for(const h of["https://query1.finance.yahoo.com","https://query2.finance.yahoo.com"]){try{txt=await xhr(h+q);break}catch(e){err=e}}
+  if(!txt)throw err;
+  const j=JSON.parse(txt);const r=j.chart&&j.chart.result&&j.chart.result[0];
+  if(!r||!r.timestamp){const ds=(j.chart&&j.chart.error&&j.chart.error.description)||"";throw new Error(/no data|delisted|not found|invalid/i.test(ds)||!ds?"código não encontrado. Confira se digitou certo (ex.: PETR4, VALE3, IBOV)":ds)}
+  const q0=r.indicators.quote[0];const out=[];
+  for(let i=0;i<r.timestamp.length;i++){const o=q0.open[i],h=q0.high[i],l=q0.low[i],c=q0.close[i];if(o==null||h==null||l==null||c==null)continue;out.push({t:r.timestamp[i]*1000,o,h,l,c,v:q0.volume[i]||0})}
+  const meta=r.meta||{};return{data:out,name:meta.longName||meta.shortName||prettySym(sym),cur:meta.currency||""};
+}
+function demoData(n=500){const out=[];let p=32,t=Date.now()-n*86400000*1.4;const mu=.00035,sig=.019;let regime=0;
+  for(let i=0;i<n;i++){if(i%90===0)regime=(Math.random()-.45)*.0025;const r=mu+regime+sig*M.randn();const o=p;const c=p*Math.exp(r);const h=Math.max(o,c)*(1+Math.abs(M.randn())*.007);const l=Math.min(o,c)*(1-Math.abs(M.randn())*.007);
+    t+=86400000;const dw=new Date(t).getDay();if(dw===6)t+=2*86400000;if(dw===0)t+=86400000;out.push({t,o,h,l,c,v:Math.round(8e6*(1+Math.abs(M.randn())+Math.abs(r)*40))});p=c}return out}
+function parseCSV(txt){const lines=txt.trim().split(/\r?\n/).filter(l=>l.trim());const sep=lines[0].includes(";")?";":lines[0].includes("\t")?"\t":",";const dec=sep===";";const out=[];
+  for(const ln of lines){const c=ln.split(sep).map(s=>s.trim().replace(/"/g,""));if(c.length<5)continue;const num=s=>parseFloat(dec?s.replace(/\./g,"").replace(",","."):s);
+    let d=c[0],t;if(/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(d)){const[a,b,y]=d.split("/");t=new Date(+(y.length===2?"20"+y:y),b-1,+a).getTime()}else t=Date.parse(d);
+    const o=num(c[1]),h=num(c[2]),l=num(c[3]),cl=num(c[4]),v=c[5]?num(c[5]):0;if(!isFinite(t)||![o,h,l,cl].every(isFinite))continue;out.push({t,o,h,l,c:cl,v:isFinite(v)?v:0})}
+  out.sort((a,b)=>a.t-b.t);return out}
+
+async function load(symIn){
+  const raw=(symIn||$("sym").value||"").trim();if(!raw){toast("Digite um ticker");return}
+  const sym=normSym(raw);$("loading").style.display="flex";
+  try{const r=await fetchQuote(sym,S.range,S.interval);if(r.data.length<30)throw new Error("poucos dados ("+r.data.length+")");
+    setData(sym,r.name,r.data,r.cur);lsSet("cache",JSON.stringify({sym,name:r.name,cur:r.cur,data:r.data,range:S.range,interval:S.interval}));lsSet("last",prettySym(sym));
+  }catch(e){const m=/HTTP 404/.test(e.message)?"código não encontrado. Confira se digitou certo (ex.: PETR4, VALE3, IBOV)":/HTTP (401|403|429)/.test(e.message)?"o serviço de cotações recusou o pedido agora. Tente de novo em alguns minutos":/poucos dados/.test(e.message)?"histórico curto demais para analisar ("+e.message+")":e.message;toast("Não consegui carregar "+prettySym(sym)+": "+m,4500)}
+  $("loading").style.display="none";
+}
+function setData(sym,name,data,cur){S.sym=sym;S.name=name;S.cur=cur||"";S.data=data;S.mc=null;S.cross=null;
+  const n=data.length;const cnt=Math.min(n,S.range==="3mo"?n:S.interval==="1wk"?Math.min(n,160):Math.min(n,140));S.view={start:n-cnt,count:cnt};
+  $("sym").value=prettySym(sym);compute();updInfo();renderFavs();if(S.overlays.has("mc"))runMC();draw();show(S.current||"sum")}
+
+/* ===================== INDICADORES (cache) ===================== */
+let I={};
+function compute(){const d=S.data,c=d.map(x=>x.c);I={c,
+  sma20:M.sma(c,20),sma50:M.sma(c,50),sma200:M.sma(c,200),ema9:M.ema(c,9),ema21:M.ema(c,21),
+  sd20:M.stdev(c,20),rsi:M.rsi(c,14),macd:M.macd(c),stoch:M.stoch(d),atr:M.atr(d),adx:M.adx(d),obv:M.obv(d)};
+  I.bbU=I.sma20.map((m,i)=>m==null?null:m+2*I.sd20[i]);I.bbL=I.sma20.map((m,i)=>m==null?null:m-2*I.sd20[i]);
+  I.obvMA=M.sma(I.obv,20);
+}
+function visRange(){const n=S.data.length;let s=Math.max(0,Math.round(S.view.start));let e=Math.min(n-1,s+Math.round(S.view.count)-1);return[s,e]}
+
+/* ===================== INFO ===================== */
+function updInfo(){const d=S.data;if(!d.length)return;const L=d[d.length-1],P=d[d.length-2]||L;const ch=L.c/P.c-1;
+  $("iname").textContent=prettySym(S.sym);$("iprice").textContent=(S.cur==="BRL"?"R$ ":"")+fmt(L.c);
+  $("ichg").innerHTML=`<span class="${ch>=0?"up":"dn"}">${pct(ch)}</span>`;
+  $("isub").textContent=`${S.name} · ${d.length} ${S.interval==="1wk"?"semanas":"pregões"} · última: ${new Date(L.t).toLocaleDateString("pt-BR")}`}
+
+/* ===================== GRÁFICO ===================== */
+const cv=$("cv"),ctx=cv.getContext("2d");let W=0,H=0,DPR=1,geo={};
+function resize(){const r=cv.getBoundingClientRect();DPR=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);draw()}
+window.addEventListener("resize",()=>setTimeout(resize,60));
+const C={up:"#26a69a",dn:"#e53935",grid:"#1f2731",txt:"#8b98a8",acc:"#f0b429",blue:"#4f9cf9",pur:"#b083f0",cy:"#39c5cf",or:"#ff9f43",wh:"#e6edf3"};
+function niceStep(range,ticks){const raw=range/ticks;const p=Math.pow(10,Math.floor(Math.log10(raw)));const m=raw/p;return(m<1.5?1:m<3?2:m<7?5:10)*p}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);const d=S.data;
+  if(!d.length){ctx.fillStyle=C.txt;ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("Sem dados — carregue um ticker",W/2,H/2);return}
+  const [s,e]=visRange();const AX=56;const futN=S.overlays.has("mc")&&S.mc?S.mc.h:0;
+  const slots=(e-s+1)+futN+2;const cw=(W-AX-4)/slots;
+  const subH=S.sub?Math.round(H<300?H*0.32:Math.max(80,H*0.28)):0;const top=8,mainB=H-subH-18;const volH=(mainB-top)*0.16;
+  geo={s,e,cw,AX,top,mainB,subH,x:i=>(i-s+0.5)*cw+2};
+  // faixa de preço
+  let lo=Infinity,hi=-Infinity;for(let i=s;i<=e;i++){lo=Math.min(lo,d[i].l);hi=Math.max(hi,d[i].h)}
+  const incl=a=>{for(let i=s;i<=e;i++)if(a[i]!=null){lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i])}};
+  if(S.overlays.has("bb")){incl(I.bbU);incl(I.bbL)}
+  if(S.overlays.has("mc")&&S.mc){lo=Math.min(lo,S.mc.p5[S.mc.h-1]);hi=Math.max(hi,S.mc.p95[S.mc.h-1])}
+  const pad=(hi-lo)*0.06;lo-=pad;hi+=pad;const pTop=top,pBot=mainB-volH;
+  const y=p=>pTop+(hi-p)/(hi-lo)*(pBot-pTop);geo.y=y;geo.yi=py=>hi-(py-pTop)/(pBot-pTop)*(hi-lo);geo.lo=lo;geo.hi=hi;
+  // grade
+  ctx.font="10.5px system-ui";ctx.textAlign="left";ctx.textBaseline="middle";const st=niceStep(hi-lo,5);
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const yy=Math.round(y(v))+.5;ctx.strokeStyle=C.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W-AX,yy);ctx.stroke();ctx.fillStyle=C.txt;ctx.fillText(fmt(v,v<10?2:v<1000?2:0),W-AX+4,yy)}
+  // datas
+  ctx.textAlign="center";ctx.textBaseline="top";const every=Math.max(1,Math.ceil(70/cw));let lastM=-1;
+  for(let i=s;i<=e;i+=every){const dt=new Date(d[i].t);const xx=geo.x(i);ctx.strokeStyle=C.grid;ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,mainB);ctx.stroke();ctx.fillStyle=C.txt;
+    const lab=S.interval==="1wk"||e-s>200?dt.toLocaleDateString("pt-BR",{month:"short",year:"2-digit"}):dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});ctx.fillText(lab,xx,mainB+3)}
+  // volume
+  let vmax=0;for(let i=s;i<=e;i++)vmax=Math.max(vmax,d[i].v);
+  if(vmax>0)for(let i=s;i<=e;i++){const vh=d[i].v/vmax*volH;ctx.fillStyle=d[i].c>=d[i].o?"rgba(38,166,154,.28)":"rgba(229,57,53,.28)";ctx.fillRect(geo.x(i)-cw*0.38,mainB-vh,Math.max(1,cw*0.76),vh)}
+  // overlays atrás
+  if(S.overlays.has("reg"))drawReg();
+  if(S.overlays.has("bb")){fillBand(I.bbU,I.bbL,"rgba(79,156,249,.08)");line(I.bbU,C.blue,1);line(I.bbL,C.blue,1);line(I.sma20,"rgba(79,156,249,.6)",1,[4,3])}
+  if(S.overlays.has("fib"))drawFib();
+  if(S.overlays.has("sr"))drawSR();
+  // candles
+  const bw=Math.max(1,cw*0.7);
+  for(let i=s;i<=e;i++){const k=d[i],xx=geo.x(i),upc=k.c>=k.o;ctx.strokeStyle=ctx.fillStyle=upc?C.up:C.dn;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(Math.round(xx)+.5,y(k.h));ctx.lineTo(Math.round(xx)+.5,y(k.l));ctx.stroke();
+    const y1=y(Math.max(k.o,k.c)),y2=y(Math.min(k.o,k.c));ctx.fillRect(xx-bw/2,y1,bw,Math.max(1,y2-y1))}
+  if(S.overlays.has("ma")){line(I.sma20,C.acc,1.4);line(I.sma50,C.blue,1.4);line(I.sma200,C.pur,1.6)}
+  if(S.overlays.has("ema")){line(I.ema9,C.cy,1.4);line(I.ema21,C.or,1.4)}
+  if(S.overlays.has("cdl"))drawPatterns();
+  if(S.overlays.has("mc")&&S.mc)drawMC();
+  // último preço
+  const L=d[d.length-1];if(d.length-1>=s){const yy=y(L.c);ctx.setLineDash([2,3]);ctx.strokeStyle=L.c>=L.o?C.up:C.dn;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W-AX,yy);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=L.c>=L.o?C.up:C.dn;ctx.fillRect(W-AX,yy-8,AX,16);ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.font="bold 10.5px system-ui";ctx.fillText(fmt(L.c),W-AX+4,yy)}
+  legend();
+  if(S.sub)drawSub();
+  if(S.cross!=null)drawCross();
+}
+function line(a,col,w=1.3,dash){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();let st=false;for(let i=geo.s;i<=geo.e;i++){if(a[i]==null){st=false;continue}const xx=geo.x(i),yy=geo.y(a[i]);if(!st){ctx.moveTo(xx,yy);st=true}else ctx.lineTo(xx,yy)}ctx.stroke();ctx.setLineDash([])}
+function fillBand(u,l,col){ctx.fillStyle=col;ctx.beginPath();let first=true,pts=[];for(let i=geo.s;i<=geo.e;i++)if(u[i]!=null){pts.push(i);const xx=geo.x(i);first?ctx.moveTo(xx,geo.y(u[i])):ctx.lineTo(xx,geo.y(u[i]));first=false}for(let k=pts.length-1;k>=0;k--)ctx.lineTo(geo.x(pts[k]),geo.y(l[pts[k]]));ctx.closePath();ctx.fill()}
+function legend(){const items=[];if(S.overlays.has("ma"))items.push(["MMS20",C.acc],["MMS50",C.blue],["MMS200",C.pur]);if(S.overlays.has("ema"))items.push(["MME9",C.cy],["MME21",C.or]);if(S.overlays.has("bb"))items.push(["Bollinger 20,2",C.blue]);if(S.overlays.has("reg"))items.push(["Regressão ±2σ",C.acc]);if(S.overlays.has("mc"))items.push(["Monte Carlo",C.pur]);
+  ctx.font="10.5px system-ui";ctx.textBaseline="top";ctx.textAlign="left";let x=6;for(const[t,c]of items){ctx.fillStyle=c;ctx.fillRect(x,12,8,3);ctx.fillStyle=C.txt;ctx.fillText(t,x+11,8);x+=ctx.measureText(t).width+22}}
+
+function regModel(){const[s,e]=visRange();const ys=[];for(let i=s;i<=e;i++)ys.push(Math.log(S.data[i].c));const r=M.linreg(ys);r.s=s;r.e=e;return r}
+function drawReg(){const r=regModel();const f=i=>Math.exp(r.a+r.b*(i-r.s));const band=k=>i=>Math.exp(r.a+r.b*(i-r.s)+k*r.se);
+  const seg=(fn,col,w,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(geo.x(r.s),geo.y(fn(r.s)));ctx.lineTo(geo.x(r.e),geo.y(fn(r.e)));ctx.stroke();ctx.setLineDash([])};
+  ctx.fillStyle="rgba(240,180,41,.06)";ctx.beginPath();ctx.moveTo(geo.x(r.s),geo.y(band(2)(r.s)));ctx.lineTo(geo.x(r.e),geo.y(band(2)(r.e)));ctx.lineTo(geo.x(r.e),geo.y(band(-2)(r.e)));ctx.lineTo(geo.x(r.s),geo.y(band(-2)(r.s)));ctx.fill();
+  seg(f,C.acc,1.6);seg(band(1),"rgba(240,180,41,.55)",1,[5,4]);seg(band(-1),"rgba(240,180,41,.55)",1,[5,4]);seg(band(2),"rgba(240,180,41,.9)",1);seg(band(-2),"rgba(240,180,41,.9)",1)}
+function fibModel(){const[s,e]=visRange();let hi=-Infinity,lo=Infinity,ih=s,il=s;for(let i=s;i<=e;i++){if(S.data[i].h>hi){hi=S.data[i].h;ih=i}if(S.data[i].l<lo){lo=S.data[i].l;il=i}}
+  const upTrend=il<ih;const lv=[0,.236,.382,.5,.618,.786,1];return{hi,lo,ih,il,upTrend,levels:lv.map(f=>({f,p:upTrend?hi-(hi-lo)*f:lo+(hi-lo)*f}))}}
+function drawFib(){const F=fibModel();const cols=["#8b98a8","#ef5350","#ff9f43","#4f9cf9","#26a69a","#b083f0","#8b98a8"];ctx.font="10px system-ui";ctx.textBaseline="bottom";ctx.textAlign="left";
+  const x0=geo.x(Math.min(F.ih,F.il));F.levels.forEach((L,k)=>{const yy=geo.y(L.p);ctx.strokeStyle=cols[k];ctx.globalAlpha=.8;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(W-geo.AX,yy);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=cols[k];ctx.fillText((L.f*100).toFixed(1)+"%  "+fmt(L.p),x0+3,yy-1)})}
+function srModel(){const d=S.data;const{H,L}=M.pivots(d,S.interval==="1wk"?3:5);const pts=[...H,...L].map(p=>p.p).sort((a,b)=>a-b);const last=d[d.length-1].c;const tol=0.015;const cl=[];
+  for(const p of pts){const c=cl.find(c=>Math.abs(p/c.p-1)<tol);if(c){c.p=(c.p*c.n+p)/(c.n+1);c.n++}else cl.push({p,n:1})}
+  const res=cl.filter(c=>c.p>last).sort((a,b)=>a.p-b.p).slice(0,3),sup=cl.filter(c=>c.p<=last).sort((a,b)=>b.p-a.p).slice(0,3);return{res,sup,last}}
+function drawSR(){const R=srModel();ctx.font="bold 10px system-ui";ctx.textAlign="left";ctx.textBaseline="bottom";
+  const dr=(c,col,lab)=>{if(c.p<geo.lo||c.p>geo.hi)return;const yy=geo.y(c.p);ctx.strokeStyle=col;ctx.lineWidth=Math.min(4,1+c.n*.5);ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W-geo.AX,yy);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=col;ctx.fillText(`${lab} ${fmt(c.p)} (${c.n}×)`,4,yy-2)};
+  R.res.forEach((c,i)=>dr(c,C.dn,"R"+(i+1)));R.sup.forEach((c,i)=>dr(c,C.up,"S"+(i+1)))}
+
+/* ===================== PADRÕES DE CANDLE ===================== */
+function candlePatterns(d,i){const k=d[i],p=d[i-1],q=d[i-2];if(!p)return[];const out=[];const body=Math.abs(k.c-k.o),rng=k.h-k.l||1e-9,up=k.h-Math.max(k.o,k.c),lw=Math.min(k.o,k.c)-k.l;
+  const pb=Math.abs(p.c-p.o);const trendDn=i>=6&&d[i-1].c<d[i-6].c,trendUp=i>=6&&d[i-1].c>d[i-6].c;
+  if(body/rng<0.1)out.push(["Doji","nt","Indecisão: abertura ≈ fechamento."]);
+  if(lw>=2*body&&up<=body*0.6&&body/rng>0.1&&trendDn)out.push(["Martelo","up","Rejeição de preços baixos após queda."]);
+  if(lw>=2*body&&up<=body*0.6&&body/rng>0.1&&trendUp)out.push(["Enforcado","dn","Sombra inferior longa após alta: alerta de topo."]);
+  if(up>=2*body&&lw<=body*0.6&&body/rng>0.1&&trendUp)out.push(["Estrela cadente","dn","Rejeição de preços altos após alta."]);
+  if(up>=2*body&&lw<=body*0.6&&body/rng>0.1&&trendDn)out.push(["Martelo invertido","up","Possível exaustão vendedora."]);
+  if(k.c>k.o&&p.c<p.o&&k.c>=p.o&&k.o<=p.c&&body>pb)out.push(["Engolfo de alta","up","Corpo de alta engole o corpo anterior de baixa."]);
+  if(k.c<k.o&&p.c>p.o&&k.o>=p.c&&k.c<=p.o&&body>pb)out.push(["Engolfo de baixa","dn","Corpo de baixa engole o corpo anterior de alta."]);
+  if(pb>0&&body<pb*0.5&&Math.max(k.o,k.c)<Math.max(p.o,p.c)&&Math.min(k.o,k.c)>Math.min(p.o,p.c))out.push(["Harami",p.c<p.o?"up":"dn","Candle contido no corpo anterior: perda de força."]);
+  if(body/rng>0.9)out.push([k.c>k.o?"Marubozu de alta":"Marubozu de baixa",k.c>k.o?"up":"dn","Corpo cheio, sem sombras: domínio total de um lado."]);
+  if(q){const qb=Math.abs(q.c-q.o);if(q.c<q.o&&qb>0&&pb<qb*0.35&&k.c>k.o&&k.c>(q.o+q.c)/2)out.push(["Estrela da manhã","up","Padrão de 3 candles de reversão de fundo."]);
+    if(q.c>q.o&&qb>0&&pb<qb*0.35&&k.c<k.o&&k.c<(q.o+q.c)/2)out.push(["Estrela da noite","dn","Padrão de 3 candles de reversão de topo."]);
+    if([q,p,k].every(x=>x.c>x.o)&&p.c>q.c&&k.c>p.c&&[q,p,k].every(x=>(x.c-x.o)/((x.h-x.l)||1)>0.6))out.push(["Três soldados brancos","up","Três altas fortes seguidas."]);
+    if([q,p,k].every(x=>x.c<x.o)&&p.c<q.c&&k.c<p.c&&[q,p,k].every(x=>(x.o-x.c)/((x.h-x.l)||1)>0.6))out.push(["Três corvos negros","dn","Três quedas fortes seguidas."])}
+  return out}
+function drawPatterns(){ctx.font="bold 11px system-ui";ctx.textAlign="center";for(let i=Math.max(2,geo.s);i<=geo.e;i++){const ps=candlePatterns(S.data,i).filter(p=>p[1]!=="nt");if(!ps.length)continue;const bull=ps.some(p=>p[1]==="up");const k=S.data[i];
+  ctx.fillStyle=bull?C.up:C.dn;if(bull){ctx.textBaseline="top";ctx.fillText("▲",geo.x(i),geo.y(k.l)+2)}else{ctx.textBaseline="bottom";ctx.fillText("▼",geo.x(i),geo.y(k.h)-2)}}}
+
+/* ===================== MONTE CARLO ===================== */
+function runMC(){const c=I.c;const r=M.logret(c).slice(-per());const mu=M.mean(r),sg=M.sd(r);const h=S.horizon,N=2000,S0=c[c.length-1];
+  const paths=Array.from({length:h},()=>new Float64Array(N));for(let j=0;j<N;j++){let s=S0;for(let t=0;t<h;t++){s*=Math.exp((mu-0)+sg*M.randn());paths[t][j]=s}}
+  // mu já é média dos log-retornos, então ln(S_t)=ln(S0)+mu t + sg W_t
+  const q=p=>paths.map(a=>M.quantile(Array.from(a),p));const fin=Array.from(paths[h-1]);
+  S.mc={h,mu,sg,S0,N,p5:q(.05),p25:q(.25),p50:q(.5),p75:q(.75),p95:q(.95),pUp:fin.filter(v=>v>S0).length/N,e:M.mean(fin),
+    pUp10:fin.filter(v=>v>S0*1.1).length/N,pDn10:fin.filter(v=>v<S0*0.9).length/N}}
+function drawMC(){const m=S.mc,n=S.data.length-1;if(n<geo.s)return;const X=t=>geo.x(n+1+t);
+  const band=(a,b,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(geo.x(n),geo.y(m.S0));for(let t=0;t<m.h;t++)ctx.lineTo(X(t),geo.y(a[t]));for(let t=m.h-1;t>=0;t--)ctx.lineTo(X(t),geo.y(b[t]));ctx.lineTo(geo.x(n),geo.y(m.S0));ctx.fill()};
+  band(m.p95,m.p5,"rgba(176,131,240,.14)");band(m.p75,m.p25,"rgba(176,131,240,.25)");
+  ctx.strokeStyle=C.pur;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(geo.x(n),geo.y(m.S0));for(let t=0;t<m.h;t++)ctx.lineTo(X(t),geo.y(m.p50[t]));ctx.stroke();
+  ctx.font="10px system-ui";ctx.fillStyle=C.pur;ctx.textAlign="right";ctx.textBaseline="middle";const xe=X(m.h-1)-2;
+  [["P95",m.p95],["P50",m.p50],["P5",m.p5]].forEach(([l,a])=>ctx.fillText(l+" "+fmt(a[m.h-1]),xe,geo.y(a[m.h-1])+(l==="P95"?-7:l==="P5"?7:-7)))}
+
+/* ===================== SUBPAINEL ===================== */
+function drawSub(){const top=geo.mainB+16,h=geo.subH-18,bot=top+h;ctx.fillStyle="#0a0e13";ctx.fillRect(0,top-2,W,h+4);ctx.strokeStyle=C.grid;ctx.beginPath();ctx.moveTo(0,top-2);ctx.lineTo(W,top-2);ctx.stroke();
+  let series=[],lo,hi,levels=[],hist=null,title="";
+  if(S.sub==="rsi"){series=[[I.rsi,C.pur]];lo=0;hi=100;levels=[30,50,70];title="IFR(14)"}
+  if(S.sub==="sto"){series=[[I.stoch.K,C.cy],[I.stoch.D,C.or]];lo=0;hi=100;levels=[20,80];title="Estocástico(14,3,3)"}
+  if(S.sub==="adx"){series=[[I.adx.adx,C.wh],[I.adx.pdi,C.up],[I.adx.mdi,C.dn]];lo=0;hi=Math.max(50,...I.adx.adx.slice(geo.s,geo.e+1).filter(v=>v!=null),...I.adx.pdi.slice(geo.s,geo.e+1).filter(v=>v!=null));levels=[20,25];title="ADX(14)  +DI  −DI"}
+  if(S.sub==="macd"){series=[[I.macd.m,C.blue],[I.macd.sig,C.or]];hist=I.macd.h;title="MACD(12,26,9)"}
+  if(S.sub==="obv"){series=[[I.obv,C.cy],[I.obvMA,C.or]];title="OBV + MM20"}
+  if(lo==null){lo=Infinity;hi=-Infinity;for(const[a]of series)for(let i=geo.s;i<=geo.e;i++)if(a[i]!=null){lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i])}if(hist)for(let i=geo.s;i<=geo.e;i++)if(hist[i]!=null){lo=Math.min(lo,hist[i]);hi=Math.max(hi,hist[i])}if(!isFinite(lo)){lo=0;hi=1}const p=(hi-lo)*.08||1;lo-=p;hi+=p}
+  const y=v=>top+(hi-v)/(hi-lo)*h;
+  ctx.font="10px system-ui";ctx.textAlign="left";ctx.textBaseline="middle";
+  for(const l of levels){ctx.strokeStyle="#2f3a48";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(0,y(l));ctx.lineTo(W-geo.AX,y(l));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=C.txt;ctx.fillText(l,W-geo.AX+4,y(l))}
+  if(S.sub==="macd"||S.sub==="obv"){if(lo<0&&hi>0){ctx.strokeStyle="#2f3a48";ctx.beginPath();ctx.moveTo(0,y(0));ctx.lineTo(W-geo.AX,y(0));ctx.stroke()}}
+  if(hist)for(let i=geo.s;i<=geo.e;i++)if(hist[i]!=null){ctx.fillStyle=hist[i]>=0?"rgba(38,166,154,.6)":"rgba(229,57,53,.6)";const y0=y(0),y1=y(hist[i]);ctx.fillRect(geo.x(i)-geo.cw*0.35,Math.min(y0,y1),Math.max(1,geo.cw*0.7),Math.abs(y1-y0))}
+  for(const[a,col]of series){ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();let st=false;for(let i=geo.s;i<=geo.e;i++){if(a[i]==null){st=false;continue}st?ctx.lineTo(geo.x(i),y(a[i])):ctx.moveTo(geo.x(i),y(a[i]));st=true}ctx.stroke()}
+  ctx.fillStyle=C.txt;ctx.textBaseline="top";ctx.fillText(title,6,top+2);
+  const li=geo.e;const vals=series.map(([a])=>a[li]).filter(v=>v!=null);if(vals.length){ctx.textAlign="right";ctx.fillStyle=C.wh;ctx.fillText(vals.map(v=>fmt(v,Math.abs(v)>1e5?0:2)).join("  "),W-geo.AX-4,top+2)}
+  geo.subTop=top}
+
+/* ===================== CRUZ / TOQUE ===================== */
+function drawCross(){const i=S.cross;if(i<geo.s||i>geo.e)return;const k=S.data[i];const xx=geo.x(i);ctx.strokeStyle="rgba(230,237,243,.45)";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(xx,0);ctx.lineTo(xx,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,geo.y(k.c));ctx.lineTo(W-geo.AX,geo.y(k.c));ctx.stroke();ctx.setLineDash([]);
+  const prev=S.data[i-1];const ch=prev?k.c/prev.c-1:0;
+  const lines=[new Date(k.t).toLocaleDateString("pt-BR"),`A ${fmt(k.o)}  M ${fmt(k.h)}`,`m ${fmt(k.l)}  F ${fmt(k.c)}`,`Var ${pct(ch)}  Vol ${(k.v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})}M`];
+  if(I.rsi[i]!=null)lines.push(`IFR ${fmt(I.rsi[i],1)}`);
+  ctx.font="11px system-ui";const bw=Math.max(...lines.map(l=>ctx.measureText(l).width))+14,bh=lines.length*15+8;let bx=xx+10;if(bx+bw>W-geo.AX)bx=xx-bw-10;
+  ctx.fillStyle="rgba(13,17,23,.92)";ctx.strokeStyle="#2a3340";ctx.fillRect(bx,24,bw,bh);ctx.strokeRect(bx,24,bw,bh);ctx.fillStyle=C.wh;ctx.textAlign="left";ctx.textBaseline="top";lines.forEach((l,j)=>ctx.fillText(l,bx+7,29+j*15))}
+
+const ptrs=new Map();let gest=null,lastTap=0;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(ptrs.size===1)gest={type:"pan",x0:e.offsetX,start0:S.view.start,moved:false,t:Date.now()};
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];gest={type:"pinch",d0:Math.abs(a.x-b.x)||1,count0:S.view.count,start0:S.view.start,cx:(a.x+b.x)/2}}});
+cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId)||!gest)return;ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});const n=S.data.length;if(!n)return;
+  if(gest.type==="pan"&&ptrs.size===1){const dx=e.offsetX-gest.x0;if(Math.abs(dx)>6)gest.moved=true;if(!gest.moved)return;
+    if(S.cross!=null){S.cross=idxAt(e.offsetX);draw();return}
+    S.view.start=clampStart(gest.start0-dx/geo.cw);draw()}
+  if(gest.type==="pinch"&&ptrs.size===2){const[a,b]=[...ptrs.values()];const dd=Math.abs(a.x-b.x)||1;let cnt=Math.round(gest.count0*gest.d0/dd);cnt=Math.max(15,Math.min(n,cnt));
+    const anchor=gest.start0+gest.cx/((W-geo.AX)/(gest.count0+2));S.view.count=cnt;S.view.start=clampStart(anchor-cnt*(gest.cx/(W-geo.AX)));draw()}});
+function endPtr(e){ptrs.delete(e.pointerId);if(gest&&gest.type==="pan"&&!gest.moved&&ptrs.size===0&&Date.now()-gest.t<400){const now=Date.now();
+    if(now-lastTap<300){S.cross=null;const n=S.data.length;const cnt=Math.min(n,140);S.view={start:n-cnt,count:cnt};draw();lastTap=0}else{lastTap=now;const i=idxAt(e.offsetX);S.cross=(S.cross===i)?null:i;draw()}}
+  if(ptrs.size===0)gest=null}
+cv.addEventListener("pointerup",endPtr);cv.addEventListener("pointercancel",endPtr);
+cv.addEventListener("wheel",e=>{e.preventDefault();const n=S.data.length;const cnt=Math.max(15,Math.min(n,Math.round(S.view.count*(e.deltaY>0?1.12:.89))));const endI=S.view.start+S.view.count;S.view.count=cnt;S.view.start=clampStart(endI-cnt);draw()},{passive:false});
+function idxAt(px){const i=Math.floor((px-2)/geo.cw)+geo.s;return Math.max(geo.s,Math.min(geo.e,i))}
+function clampStart(s){const n=S.data.length;return Math.max(0,Math.min(n-Math.min(S.view.count,n),s))}
+
+/* ===================== ANÁLISES (TEXTO) ===================== */
+const last=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return null};
+const at=(a,k)=>a[a.length-1-k];
+const tag=(t,cls)=>`<span class="tag t-${cls}">${t}</span>`;
+const kv=rows=>`<div class="kv">${rows.map(([a,b])=>`<div>${a}</div><div>${b}</div>`).join("")}</div>`;
+const disc=`<div class="disc">Análise estatística/educacional. Não é recomendação de investimento. Indicadores descrevem o passado e não garantem resultados futuros.</div>`;
+
+const A = {
+sum:{t:"Resumo de tendência",run(){const d=S.data,c=I.c,p=c[c.length-1];let sc=0,items=[];
+  const add=(name,v,txt)=>{sc+=v;items.push([name,v>0?tag("Alta","up"):v<0?tag("Baixa","dn"):tag("Neutro","nt"),txt])};
+  const s200=last(I.sma200),s50=last(I.sma50),s20=last(I.sma20);
+  if(s200)add("Preço × MMS200",p>s200?2:-2,`preço ${pct(p/s200-1)} da MMS200`);
+  if(s50&&s200)add("MMS50 × MMS200",s50>s200?1:-1,s50>s200?"cruz dourada vigente":"cruz da morte vigente");
+  if(s20)add("Preço × MMS20",p>s20?1:-1,`preço ${pct(p/s20-1)} da MMS20`);
+  const n=Math.min(c.length,60);const lr=M.linreg(c.slice(-n).map(Math.log));const ann=Math.exp(lr.b*per())-1;
+  add(`Regressão (${n} ${perName()}s)`,lr.r2>0.3?(lr.b>0?2:-2):(lr.b>0?.5:-.5),`inclinação ${pct(ann,1)} a.a., R² ${fmt(lr.r2)}`);
+  const h=last(I.macd.h),mm=last(I.macd.m);if(h!=null)add("MACD",(h>0?1:-1)+(mm>0?.5:-.5),`histograma ${h>0?"positivo":"negativo"}, linha ${mm>0?"acima":"abaixo"} de zero`);
+  const r=last(I.rsi);if(r!=null)add("IFR(14)",r>70?-.5:r<30?.5:r>55?1:r<45?-1:0,`${fmt(r,1)} ${r>70?"(sobrecomprado)":r<30?"(sobrevendido)":""}`);
+  const ax=last(I.adx.adx),pd=last(I.adx.pdi),md=last(I.adx.mdi);
+  const max=9.5;const norm=Math.max(-1,Math.min(1,sc/max));
+  const verdict=norm>.35?["TENDÊNCIA DE ALTA","up"]:norm<-.35?["TENDÊNCIA DE BAIXA","dn"]:["LATERAL / INDEFINIDA","nt"];
+  const strength=ax==null?"—":ax>40?"muito forte":ax>25?"forte":ax>20?"moderada":"fraca (mercado sem direção)";
+  return `<h4>Veredito matemático</h4><p>${tag(verdict[0],verdict[1])} &nbsp; placar ${fmt(sc,1)} de ±${max}</p>
+  <div class="meter"><i style="left:${(norm+1)*50}%"></i></div><div class="mut" style="display:flex;justify-content:space-between;font-size:11px"><span>Baixa</span><span>Neutro</span><span>Alta</span></div>
+  <p>Força da tendência pelo ADX(14) = <b>${fmt(ax,1)}</b>: ${strength}${pd!=null?` · +DI ${fmt(pd,1)} vs −DI ${fmt(md,1)} → pressão ${pd>md?"compradora":"vendedora"}`:""}.</p>
+  <h4>Sinais que compõem o placar</h4>${kv(items.map(([a,b,t])=>[a,b+`<div class="mut" style="font-weight:400;font-size:11.5px">${t}</div>`]))}
+  <h4>Como ler</h4><p>Cada sinal recebe peso (+ alta, − baixa). Médias longas e regressão com R² alto pesam mais porque capturam a tendência primária; IFR e MACD medem momento. Use os botões ao lado para ver cada análise em detalhe.</p>${disc}`}},
+ma:{t:"Médias móveis simples",ov:"ma",run(){const c=I.c,p=c[c.length-1];const a=last(I.sma20),b=last(I.sma50),g=last(I.sma200);
+  let cross="";for(let i=c.length-1;i>Math.max(0,c.length-120);i--){if(I.sma50[i]&&I.sma200[i]&&I.sma50[i-1]&&I.sma200[i-1]){const s1=Math.sign(I.sma50[i]-I.sma200[i]),s0=Math.sign(I.sma50[i-1]-I.sma200[i-1]);if(s1!==s0){cross=`<p>${s1>0?tag("Cruz dourada","up"):tag("Cruz da morte","dn")} há ${c.length-1-i} ${perName()}s (MMS50 cruzou ${s1>0?"acima":"abaixo"} da MMS200).</p>`;break}}}
+  const slope=(arr,k=10)=>{const x=last(arr),y=arr[arr.length-1-k];return x&&y?x/y-1:null};
+  const order=a&&b&&g?(p>a&&a>b&&b>g?"Alinhamento perfeito de alta (P > 20 > 50 > 200)":p<a&&a<b&&b<g?"Alinhamento perfeito de baixa (P < 20 < 50 < 200)":"Médias desalinhadas → transição ou lateralidade"):"Dados insuficientes para MMS200";
+  return `<div class="f">MMS(n)t = (1/n)·Σ Pt−i , i = 0...n−1</div>
+  ${kv([["Preço",fmt(p)],["MMS20",fmt(a)+` <span class="mut">(${pct(p/a-1)})</span>`],["MMS50",fmt(b)+` <span class="mut">(${pct(p/b-1)})</span>`],["MMS200",g?fmt(g)+` <span class="mut">(${pct(p/g-1)})</span>`:"—"],["Inclinação MMS50 (10p)",pct(slope(I.sma50))],["Inclinação MMS200 (10p)",pct(slope(I.sma200))]])}
+  <h4>Interpretação</h4><p>${order}.</p>${cross}
+  <p>A MMS200 representa a tendência primária: ${g?(p>g?"o preço está <b class=up>acima</b>, regime de alta de longo prazo":"o preço está <b class=dn>abaixo</b>, regime de baixa de longo prazo"):"—"}. A inclinação mostra a aceleração: médias subindo confirmam a tendência; médias planas indicam consolidação.</p>${disc}`}},
+ema:{t:"Médias exponenciais 9 / 21",ov:"ema",run(){const e9=I.ema9,e21=I.ema21;const a=last(e9),b=last(e21),p=I.c[I.c.length-1];let k=0;for(let i=e9.length-1;i>0;i--){if(e9[i]==null||e21[i]==null||e9[i-1]==null||e21[i-1]==null)break;if(Math.sign(e9[i]-e21[i])!==Math.sign(e9[i-1]-e21[i-1])){k=e9.length-1-i;break}}
+  return `<div class="f">MMEt = α·Pt + (1−α)·MMEt−1 , α = 2/(n+1) → α9=0,200 · α21=0,091</div>
+  ${kv([["MME9",fmt(a)],["MME21",fmt(b)],["Distância 9−21",pct(a/b-1)],["Último cruzamento",k?`há ${k} ${perName()}s`:"—"]])}
+  <h4>Interpretação</h4><p>${a>b?tag("MME9 acima da MME21","up")+" — momento de curto prazo positivo.":tag("MME9 abaixo da MME21","dn")+" — momento de curto prazo negativo."} ${p>a&&p>b?"Preço acima de ambas.":p<a&&p<b?"Preço abaixo de ambas.":"Preço entre as médias (zona de disputa)."}</p>
+  <p>Por dar peso exponencialmente maior aos dados recentes, a MME reage mais rápido que a MMS — ideal para timing, mas gera mais sinais falsos em mercado lateral (verifique o ADX no Resumo).</p>${disc}`}},
+bb:{t:"Bandas de Bollinger (20, 2σ)",ov:"bb",run(){const p=I.c[I.c.length-1],u=last(I.bbU),l=last(I.bbL),m=last(I.sma20);const pb=(p-l)/(u-l),bw=(u-l)/m;
+  const bws=I.bbU.map((v,i)=>v==null?null:(v-I.bbL[i])/I.sma20[i]).filter(v=>v!=null).slice(-120);const rank=bws.filter(v=>v<bw).length/bws.length;
+  return `<div class="f">Banda = MMS20 ± 2·σ20 · %B = (P − Inf)/(Sup − Inf) · Largura = (Sup − Inf)/MMS20</div>
+  ${kv([["Superior",fmt(u)],["Média",fmt(m)],["Inferior",fmt(l)],["%B",fmt(pb*100,1)+"%"],["Largura",pctu(bw)],["Percentil da largura (120p)",fmt(rank*100,0)+"%"]])}
+  <h4>Interpretação</h4><p>${pb>1?tag("Acima da banda superior","up")+" — movimento estatisticamente extremo (> 2σ); em tendência forte indica força, em lateralidade sugere excesso.":pb<0?tag("Abaixo da banda inferior","dn")+" — queda > 2σ; possível exaustão ou tendência de baixa forte.":pb>0.8?"Preço próximo da banda superior.":pb<0.2?"Preço próximo da banda inferior.":"Preço no interior das bandas, próximo da média."}</p>
+  <p>${rank<0.2?"<b>Squeeze</b>: a largura está entre as 20% menores do período — volatilidade comprimida costuma anteceder um movimento forte (direção indefinida).":rank>0.8?"Bandas muito abertas: volatilidade elevada; tendência a reversão à média da volatilidade.":"Volatilidade em nível normal."}</p>
+  <p class="mut">Supondo normalidade, ~95% dos fechamentos ficariam dentro das bandas; na prática retornos têm caudas gordas e rompimentos são mais frequentes.</p>${disc}`}},
+rsi:{t:"IFR — Índice de Força Relativa (14)",sub:"rsi",run(){const r=I.rsi,v=last(r);const c=I.c;
+  // divergência simples: comparar últimos 2 topos/fundos em 30 períodos
+  let div="";const n=Math.min(40,c.length-1);const seg=c.slice(-n),rs=r.slice(-n);const iMax1=seg.indexOf(Math.max(...seg.slice(-10))),iMax0=seg.indexOf(Math.max(...seg.slice(0,-10)));
+  if(rs[iMax1]!=null&&rs[iMax0]!=null&&seg[iMax1]>seg[iMax0]&&rs[iMax1]<rs[iMax0]-3)div=tag("Divergência baixista","dn")+" preço fez topo mais alto, IFR fez topo mais baixo → perda de força compradora.";
+  const iMin1=seg.indexOf(Math.min(...seg.slice(-10))),iMin0=seg.indexOf(Math.min(...seg.slice(0,-10)));
+  if(!div&&rs[iMin1]!=null&&rs[iMin0]!=null&&seg[iMin1]<seg[iMin0]&&rs[iMin1]>rs[iMin0]+3)div=tag("Divergência altista","up")+" preço fez fundo mais baixo, IFR fez fundo mais alto → perda de força vendedora.";
+  return `<div class="f">IFR = 100 − 100/(1 + RS) · RS = média ganhos / média perdas (suavização de Wilder, n=14)</div>
+  ${kv([["IFR atual",fmt(v,1)],["IFR há 5 períodos",fmt(at(r,5),1)],["Máx / mín (60p)",fmt(Math.max(...r.slice(-60).filter(x=>x!=null)),1)+" / "+fmt(Math.min(...r.slice(-60).filter(x=>x!=null)),1)]])}
+  <h4>Interpretação</h4><p>${v>70?tag("Sobrecomprado","dn")+" — ganhos médios superam muito as perdas; risco de correção ou pausa.":v<30?tag("Sobrevendido","up")+" — perdas dominam; possível repique técnico.":v>50?tag("Zona compradora","up")+" (50–70): momento positivo saudável.":tag("Zona vendedora","dn")+" (30–50): momento negativo."}</p>
+  <p>${div||"Nenhuma divergência relevante detectada nos últimos 40 períodos."}</p>
+  <p class="mut">Em tendências fortes o IFR pode ficar muito tempo acima de 70 (ou abaixo de 30); use junto com o ADX.</p>${disc}`}},
+macd:{t:"MACD (12, 26, 9)",sub:"macd",run(){const{m,sig,h}=I.macd;const a=last(m),b=last(sig),c=last(h),c1=at(h,1),c3=at(h,3);let k=0;for(let i=h.length-1;i>0;i--){if(h[i]==null||h[i-1]==null)break;if(Math.sign(h[i])!==Math.sign(h[i-1])){k=h.length-1-i;break}}
+  const p=I.c[I.c.length-1];
+  return `<div class="f">MACD = MME12 − MME26 · Sinal = MME9(MACD) · Histograma = MACD − Sinal</div>
+  ${kv([["MACD",fmt(a,3)],["Sinal",fmt(b,3)],["Histograma",fmt(c,3)],["MACD / preço",pct(a/p)],["Último cruzamento",k?`há ${k} ${perName()}s`:"—"]])}
+  <h4>Interpretação</h4><p>${c>0?tag("MACD acima do sinal","up"):tag("MACD abaixo do sinal","dn")} ${a>0?"e acima de zero (MME12 > MME26: tendência de alta).":"e abaixo de zero (MME12 < MME26: tendência de baixa)."}</p>
+  <p>Histograma ${Math.abs(c)>Math.abs(c1)?"<b>expandindo</b>":"<b>contraindo</b>"} (${fmt(c3,3)} → ${fmt(c,3)}): ${Math.abs(c)>Math.abs(c1)?"o momento atual está acelerando.":"o momento está perdendo força — possível cruzamento à frente."}</p>
+  <p class="mut">O histograma é a "derivada" da tendência: mede a aceleração. Mudanças de sinal antecedem os cruzamentos de médias.</p>${disc}`}},
+sto:{t:"Estocástico lento (14, 3, 3)",sub:"sto",run(){const K=last(I.stoch.K),D=last(I.stoch.D),K1=at(I.stoch.K,1),D1=at(I.stoch.D,1);const cr=K1!=null&&D1!=null?(K>D&&K1<=D1?"up":K<D&&K1>=D1?"dn":""):"";
+  return `<div class="f">%K = 100·(C − Mín14)/(Máx14 − Mín14) suavizado 3 · %D = MMS3(%K)</div>
+  ${kv([["%K",fmt(K,1)],["%D",fmt(D,1)]])}
+  <h4>Interpretação</h4><p>O fechamento está a ${fmt(K,0)}% do caminho entre a mínima e a máxima dos últimos 14 períodos.</p>
+  <p>${K>80?tag("Sobrecompra","dn")+" (> 80).":K<20?tag("Sobrevenda","up")+" (< 20).":"Região intermediária."} ${cr==="up"?tag("Cruzamento de alta","up")+" %K cruzou acima de %D.":cr==="dn"?tag("Cruzamento de baixa","dn")+" %K cruzou abaixo de %D.":""}</p>
+  <p class="mut">Mais sensível que o IFR; sinais de cruzamento são mais confiáveis quando ocorrem dentro das zonas extremas.</p>${disc}`}},
+adx:{t:"ADX / DMI — força da tendência",sub:"adx",run(){const a=last(I.adx.adx),p=last(I.adx.pdi),m=last(I.adx.mdi),a5=at(I.adx.adx,5);
+  return `<div class="f">+DI = 100·W(+DM)/W(TR) · −DI = 100·W(−DM)/W(TR) · DX = 100·|+DI − −DI|/(+DI + −DI) · ADX = W(DX)</div>
+  ${kv([["ADX",fmt(a,1)],["ADX há 5p",fmt(a5,1)],["+DI",fmt(p,1)],["−DI",fmt(m,1)]])}
+  <h4>Interpretação</h4><p>${a>25?tag("Mercado em tendência","up"):a<20?tag("Mercado lateral","nt"):tag("Tendência incipiente","nt")} — ADX ${a>a5?"subindo (tendência ganhando força)":"caindo (tendência perdendo força)"}.</p>
+  <p>Direção: ${p>m?tag("+DI > −DI","up")+" compradores dominam.":tag("−DI > +DI","dn")+" vendedores dominam."}</p>
+  <p class="mut">O ADX não indica direção, só intensidade. Com ADX &lt; 20 prefira osciladores (IFR, Estocástico); com ADX &gt; 25 prefira seguidores de tendência (médias, MACD).</p>${disc}`}},
+reg:{t:"Regressão linear log-preço",ov:"reg",run(){const r=regModel();const p=S.data[r.e].c;const fit=Math.exp(r.a+r.b*(r.e-r.s));const z=(Math.log(p)-Math.log(fit))/r.se;const ann=Math.exp(r.b*per())-1;
+  return `<div class="f">ln(Pt) = a + b·t + εt · canal = ŷ ± k·σε · R² = 1 − SQR/SQT</div>
+  ${kv([["Janela (área visível)",`${r.n} ${perName()}s`],["Inclinação b",fmt(r.b*100,4)+"% por "+perName()],["Taxa anualizada e^(b·"+per()+")−1",pct(ann,1)],["R² (aderência)",fmt(r.r2,3)],["Estatística t de b",fmt(r.t,1)],["σ dos resíduos",pctu(r.se)],["Valor justo na reta",fmt(fit)],["Desvio atual (z)",fmt(z,2)+"σ"]])}
+  <h4>Interpretação</h4><p>${Math.abs(r.t)<2?tag("Sem tendência significativa","nt")+" (|t| < 2): a inclinação não é estatisticamente diferente de zero.":r.b>0?tag("Tendência de alta","up")+` significativa, crescimento composto de ${pct(ann,1)} ao ano.`:tag("Tendência de baixa","dn")+` significativa, ritmo de ${pct(ann,1)} ao ano.`}</p>
+  <p>R² = ${fmt(r.r2,2)}: ${r.r2>0.7?"a reta explica muito bem a trajetória — tendência limpa e consistente.":r.r2>0.4?"aderência moderada, tendência com ruído.":"aderência baixa: movimento errático/lateral, a reta tem pouco poder explicativo."}</p>
+  <p>O preço está a <b>${fmt(z,2)} desvios-padrão</b> da reta. ${z>2?"Muito esticado acima do canal — estatisticamente caro em relação à própria tendência.":z<-2?"Muito abaixo do canal — estatisticamente barato em relação à própria tendência.":z>1?"Na metade superior do canal.":z<-1?"Na metade inferior do canal.":"Próximo do centro do canal."}</p>
+  <p class="mut">Atenção: o teste t supõe resíduos independentes; em séries de preço eles são autocorrelacionados, então a significância real é menor que a indicada — dê mais peso ao R². Dica: dê zoom ou arraste o gráfico — a regressão é recalculada sobre a janela visível.</p>${disc}`}},
+fib:{t:"Retrações de Fibonacci",ov:"fib",run(){const F=fibModel();const p=S.data[S.data.length-1].c;const ret=F.upTrend?(F.hi-p)/(F.hi-F.lo):(p-F.lo)/(F.hi-F.lo);
+  const near=F.levels.reduce((b,L)=>Math.abs(L.p-p)<Math.abs(b.p-p)?L:b);
+  return `<div class="f">Nível(f) = Topo − f·(Topo − Fundo) · f ∈ {0,236; 0,382; 0,5; 0,618; 0,786}  (φ−1 = 0,618 · φ−2 = 0,382)</div>
+  ${kv([["Perna",F.upTrend?"Alta (fundo → topo)":"Baixa (topo → fundo)"],["Fundo",fmt(F.lo)],["Topo",fmt(F.hi)],...F.levels.slice(1,6).map(L=>[(L.f*100).toFixed(1)+"%",fmt(L.p)]),["Retração atual",fmt(ret*100,1)+"%"],["Nível mais próximo",(near.f*100).toFixed(1)+"% em "+fmt(near.p)]])}
+  <h4>Interpretação</h4><p>${F.upTrend?"Na perna de alta, as retrações medem correções:":"Na perna de baixa, as retrações medem repiques:"} ${ret<.382?"correção rasa (< 38,2%) — tendência original forte.":ret<.618?"correção na zona de ouro (38,2%–61,8%) — região clássica de retomada.":ret<1?"correção profunda (> 61,8%) — tendência original enfraquecida.":"retração > 100% — a perna foi totalmente anulada."}</p>
+  <p class="mut">Os níveis são calculados entre a máxima e a mínima da área visível. Ajuste o zoom para escolher a perna analisada.</p>${disc}`}},
+sr:{t:"Suportes e resistências",ov:"sr",run(){const R=srModel();const atr=last(I.atr);const row=(c,k,t)=>[`${t}${k+1}`,`${fmt(c.p)} <span class="mut">(${pct(c.p/R.last-1)} · ${c.n} toques)</span>`];
+  const r1=R.res[0],s1=R.sup[0];const rr=r1&&s1?(r1.p-R.last)/(R.last-s1.p):null;
+  return `<div class="f">Pivô = extremo local em janela ±${S.interval==="1wk"?3:5} · agrupamento por proximidade de 1,5%</div>
+  ${kv([...R.res.map((c,k)=>row(c,k,"R")).reverse(),["Preço",`<b>${fmt(R.last)}</b>`],...R.sup.map((c,k)=>row(c,k,"S"))])}
+  <h4>Interpretação</h4><p>Níveis com mais toques são mais relevantes, pois concentram ordens e memória do mercado. ${r1?`Resistência imediata a ${fmt((r1.p-R.last)/atr,1)} ATR de distância.`:"Preço em máxima — sem resistência histórica acima (descoberta de preço)."} ${s1?`Suporte imediato a ${fmt((R.last-s1.p)/atr,1)} ATR.`:"Sem suporte histórico abaixo."}</p>
+  ${rr!=null?`<p>Relação espaço até R1 / espaço até S1 = <b>${fmt(rr,2)}</b> ${rr>2?"(assimetria favorável à alta)":rr<0.5?"(assimetria desfavorável: pouco espaço até a resistência)":""}.</p>`:""}
+  <p class="mut">Rompimento de resistência tende a transformá-la em suporte (e vice-versa).</p>${disc}`}},
+vol:{t:"Volatilidade",run(){const d=S.data,c=I.c;const r=M.logret(c);const P=per();const v20=M.sd(r.slice(-20))*Math.sqrt(P),v60=M.sd(r.slice(-60))*Math.sqrt(P),vAll=M.sd(r)*Math.sqrt(P);
+  const park=Math.sqrt(M.mean(d.slice(-20).map(x=>Math.log(x.h/x.l)**2))/(4*Math.log(2)))*Math.sqrt(P);const atr=last(I.atr),p=c[c.length-1];
+  const roll=[];for(let i=20;i<=r.length;i++)roll.push(M.sd(r.slice(i-20,i)));const rank=roll.filter(v=>v<v20/Math.sqrt(P)).length/roll.length;
+  const m1=v20/Math.sqrt(P/(S.interval==="1wk"?4.33:21));
+  return `<div class="f">σ_anual = σ(ln Pt/Pt−1)·√${P} · Parkinson: σ² = (1/4ln2)·E[ln(H/L)²]</div>
+  ${kv([["Vol. histórica 20p (a.a.)",pctu(v20,1)],["Vol. histórica 60p (a.a.)",pctu(v60,1)],["Vol. período todo (a.a.)",pctu(vAll,1)],["Parkinson 20p (a.a.)",pctu(park,1)],["ATR(14)",fmt(atr)+` <span class="mut">(${pctu(atr/p)})</span>`],["Percentil vol. 20p",fmt(rank*100,0)+"%"],["Faixa 1σ em 1 mês",`${fmt(p*Math.exp(-m1))} – ${fmt(p*Math.exp(m1))}`]])}
+  <h4>Interpretação</h4><p>${v20>v60*1.25?tag("Volatilidade em expansão","dn")+" — curto prazo mais agitado que o médio prazo.":v20<v60*0.8?tag("Volatilidade em contração","up")+" — mercado acalmando; compressões costumam preceder rompimentos.":tag("Volatilidade estável","nt")}</p>
+  <p>Com σ anual de ${pctu(v20,0)}, a oscilação típica (1σ) esperada em um mês é de ±${pctu(m1,1)}. O ATR indica que o ativo se move em média ${fmt(atr)} por ${perName()} — útil para dimensionar stop (ex.: 2×ATR = ${fmt(2*atr)}).</p>
+  <p class="mut">Parkinson usa máxima e mínima, sendo ~5× mais eficiente que o desvio de fechamentos; se for bem maior que a vol. histórica, há muita oscilação intradiária.</p>${disc}`}},
+hurst:{t:"Expoente de Hurst (R/S)",run(){const r=M.logret(I.c);const h=M.hurst(r);if(!h)return"<p>Dados insuficientes (carregue 1 ano ou mais).</p>";const H=h.H;
+  const ac=(()=>{const m=M.mean(r);let a=0,b=0;for(let i=1;i<r.length;i++){a+=(r[i]-m)*(r[i-1]-m)}for(const x of r)b+=(x-m)**2;return a/b})();
+  return `<div class="f">E[R(n)/S(n)] ∝ nᴴ → H = inclinação de log(R/S) × log(n)</div>
+  ${kv([["Hurst H",fmt(H,3)],["Escalas usadas",h.pts],["Autocorrelação lag-1",fmt(ac,3)],["Retornos analisados",r.length]])}
+  <div class="meter" style="background:linear-gradient(90deg,#4f9cf9,#6b7280 50%,#f0b429)"><i style="left:${Math.max(0,Math.min(100,H*100))}%"></i></div><div class="mut" style="display:flex;justify-content:space-between;font-size:11px"><span>0 reversão</span><span>0,5 aleatório</span><span>1 persistente</span></div>
+  <h4>Interpretação</h4><p>${H>0.55?tag("Série persistente","up")+" — movimentos tendem a continuar na mesma direção; estratégias de tendência (médias, rompimentos) têm vantagem estatística.":H<0.45?tag("Série anti-persistente","dn")+" — movimentos tendem a se reverter; estratégias de reversão à média (IFR, Bollinger) são mais adequadas.":tag("Próximo de passeio aleatório","nt")+" — sem memória relevante; preço difícil de prever pelos próprios retornos."}</p>
+  <p class="mut">H = 0,5 corresponde ao movimento browniano. O estimador R/S tem viés positivo em amostras curtas (~+0,03 a +0,05); prefira 2–5 anos de dados.</p>${disc}`}},
+risk:{t:"Risco × retorno",run(){const c=I.c,P=per();const r=M.logret(c);const n=r.length;const yrs=n/P;const cagr=Math.pow(c[c.length-1]/c[0],1/yrs)-1;const vol=M.sd(r)*Math.sqrt(P);
+  const rf=S.rf/100;const sharpe=(cagr-rf)/vol;const neg=r.filter(x=>x<0);const dd=Math.sqrt(neg.reduce((s,x)=>s+x*x,0)/n)*Math.sqrt(P);const sortino=(cagr-rf)/dd;
+  let peak=c[0],mdd=0,pi=0,ti=0,cpi=0;for(let i=0;i<c.length;i++){if(c[i]>peak){peak=c[i];cpi=i}const x=c[i]/peak-1;if(x<mdd){mdd=x;ti=i;pi=cpi}}
+  const ddNow=c[c.length-1]/Math.max(...c)-1;const var95=-M.quantile(r,.05);const cvar=-M.mean(r.filter(x=>x<=-var95));const pvar=-(M.mean(r)-1.645*M.sd(r));
+  const sk=(()=>{const m=M.mean(r),s=M.sd(r);return r.reduce((a,x)=>a+((x-m)/s)**3,0)/n})(),ku=(()=>{const m=M.mean(r),s=M.sd(r);return r.reduce((a,x)=>a+((x-m)/s)**4,0)/n-3})();
+  const calmar=mdd<0?cagr/-mdd:null;const win=r.filter(x=>x>0).length/n;
+  return `<div class="f">Sharpe = (R − r_f)/σ · Sortino = (R − r_f)/σ− · VaR95 = −Q5%(r) · CVaR = −E[r | r ≤ −VaR]</div>
+  ${kv([["Período",`${fmt(yrs,1)} anos`],["Retorno total",pct(c[c.length-1]/c[0]-1,1)],["Retorno anualizado (CAGR)",pct(cagr,1)],["Volatilidade anual",pctu(vol,1)],[`Sharpe (r_f ${fmt(S.rf,1)}%)`,fmt(sharpe,2)],["Sortino",fmt(sortino,2)],["Máx. drawdown",`<span class=dn>${pctu(mdd,1)}</span>`],["Drawdown atual",pctu(ddNow,1)],["Calmar",fmt(calmar,2)],[`VaR 95% (1 ${perName()})`,pctu(var95)+` <span class=mut>param. ${pctu(pvar)}</span>`],["CVaR 95%",pctu(cvar)],[`${perName()}s positivos`,pctu(win,1)],["Assimetria",fmt(sk,2)],["Curtose em excesso",fmt(ku,2)]])}
+  <h4>Interpretação</h4><p>Sharpe ${fmt(sharpe,2)}: ${sharpe>1?"excelente retorno ajustado ao risco.":sharpe>0.5?"bom retorno ajustado ao risco.":sharpe>0?"retorno acima da renda fixa, mas pouco compensador para o risco.":"<b class=dn>abaixo da taxa livre de risco</b> — a renda fixa rendeu mais com menos risco no período."}</p>
+  <p>A maior queda do topo ao fundo foi de ${pctu(-mdd,1)} (${new Date(S.data[pi].t).toLocaleDateString("pt-BR")} → ${new Date(S.data[ti].t).toLocaleDateString("pt-BR")}). Em 1 a cada 20 ${perName()}s espera-se perda maior que ${pctu(var95)}; quando isso ocorre, a perda média é ${pctu(cvar)}.</p>
+  <p>${ku>1?`Curtose em excesso de ${fmt(ku,1)}: <b>caudas gordas</b> — eventos extremos são mais frequentes do que a distribuição normal prevê, por isso o VaR histórico tende a ser mais realista que o paramétrico.`:"Distribuição de retornos próxima da normal."} ${sk<-0.3?"Assimetria negativa: quedas bruscas são mais comuns que altas bruscas.":sk>0.3?"Assimetria positiva: altas bruscas mais comuns.":""}</p>
+  <p class="mut">A taxa livre de risco (CDI/Selic) pode ser ajustada em ⋮ → Configurações.</p>${disc}`}},
+mc:{t:"Projeção Monte Carlo (MBG)",ov:"mc",run(){if(!S.mc)runMC();const m=S.mc,P=per();const T=m.h;const pA=M.normCdf(m.mu*T/(m.sg*Math.sqrt(T)));
+  return `<div class="f">ln St+Δ = ln St + μΔ + σ√Δ·Z , Z~N(0,1) · ${m.N} trajetórias · μ e σ estimados dos últimos ${P} retornos</div>
+  ${kv([["Horizonte",`${T} ${perName()}s`],["μ (log, anual.)",pct(m.mu*P,1)],["σ (anual.)",pctu(m.sg*Math.sqrt(P),1)],["Preço atual",fmt(m.S0)],["Percentil 5%",fmt(m.p5[T-1])+` <span class=mut>(${pct(m.p5[T-1]/m.S0-1,1)})</span>`],["Percentil 25%",fmt(m.p25[T-1])],["Mediana",fmt(m.p50[T-1])+` <span class=mut>(${pct(m.p50[T-1]/m.S0-1,1)})</span>`],["Percentil 75%",fmt(m.p75[T-1])],["Percentil 95%",fmt(m.p95[T-1])+` <span class=mut>(${pct(m.p95[T-1]/m.S0-1,1)})</span>`],["Média E[S_T]",fmt(m.e)],["P(S_T > S0) simulada",pctu(m.pUp,1)],["P(S_T > S0) analítica",pctu(pA,1)],["P(alta > 10%)",pctu(m.pUp10,1)],["P(queda > 10%)",pctu(m.pDn10,1)]])}
+  <h4>Interpretação</h4><p>Se o comportamento estatístico do último ano se mantiver, há 90% de chance (pelo modelo) de o preço terminar entre <b>${fmt(m.p5[T-1])}</b> e <b>${fmt(m.p95[T-1])}</b> em ${T} ${perName()}s. O cone se abre proporcionalmente a √t — a incerteza cresce com a raiz do tempo.</p>
+  <p>Note que média (${fmt(m.e)}) &gt; mediana (${fmt(m.p50[T-1])}): a distribuição log-normal é assimétrica à direita.</p>
+  <p class="mut">Limitações: o Movimento Browniano Geométrico assume volatilidade constante e retornos normais; não captura saltos, mudanças de regime nem caudas gordas. Use como faixa de referência, não como previsão. Horizonte ajustável em ⋮ → Configurações.</p>${disc}`}},
+cdl:{t:"Padrões de candles",ov:"cdl",run(){const d=S.data;let html="";for(let k=0;k<5;k++){const i=d.length-1-k;const ps=candlePatterns(d,i);if(!ps.length)continue;html+=`<p><b>${new Date(d[i].t).toLocaleDateString("pt-BR")}</b>${k===0?" (último)":""}: ${ps.map(p=>tag(p[0],p[1])+" <span class=mut>"+p[2]+"</span>").join("<br>")}</p>`}
+  const[s,e]=visRange();let up=0,dn=0;for(let i=Math.max(2,s);i<=e;i++)for(const p of candlePatterns(d,i)){if(p[1]==="up")up++;if(p[1]==="dn")dn++}
+  return `<h4>Últimos 5 ${perName()}s</h4>${html||"<p>Nenhum padrão clássico nos últimos 5 candles.</p>"}
+  <h4>Na área visível</h4>${kv([["Padrões de alta (▲)",up],["Padrões de baixa (▼)",dn]])}
+  <p class="mut">Padrões de candle são mais relevantes quando aparecem em suportes/resistências e confirmados pelo volume e pelo candle seguinte. Isoladamente, sua taxa de acerto é próxima de 50%.</p>${disc}`}},
+obv:{t:"Volume e OBV",sub:"obv",run(){const d=S.data;const o=I.obv;const n=Math.min(20,d.length-1);const ol=M.linreg(o.slice(-n));const pl=M.linreg(I.c.slice(-n));
+  const v20=M.mean(d.slice(-20).map(x=>x.v)),v1=d[d.length-1].v;const updays=d.slice(-20).filter((x,i,a)=>x.c>=x.o),upv=M.mean(updays.map(x=>x.v)||[0]),dnv=M.mean(d.slice(-20).filter(x=>x.c<x.o).map(x=>x.v)||[0]);
+  const conf=Math.sign(ol.b)===Math.sign(pl.b);
+  return `<div class="f">OBVt = OBVt−1 + sinal(Pt − Pt−1)·Volt</div>
+  ${kv([["Volume último",(v1/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+"M"],["Volume médio 20p",(v20/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+"M"],["Volume relativo",fmt(v1/v20,2)+"×"],["Vol. médio em altas / quedas",isFinite(upv/dnv)?fmt(upv/dnv,2)+"×":"—"],["Tendência OBV (20p)",ol.b>0?"subindo":"caindo"],["Tendência preço (20p)",pl.b>0?"subindo":"caindo"]])}
+  <h4>Interpretação</h4><p>${conf?tag("Volume confirma o preço","up")+" — OBV e preço andam na mesma direção, o movimento tem participação.":tag("Divergência de volume","dn")+` — o preço está ${pl.b>0?"subindo":"caindo"} mas o OBV está ${ol.b>0?"subindo":"caindo"}; o movimento pode não se sustentar.`}</p>
+  <p>${upv/dnv>1.2?"Volume maior nos pregões de alta: acumulação.":upv/dnv<0.8?"Volume maior nos pregões de queda: distribuição.":"Volume equilibrado entre altas e quedas."} ${v1/v20>2?"<b>O último pregão teve volume mais de 2× a média</b> — evento relevante.":""}</p>${disc}`}}
+};
+
+const BTN=[
+  ["grp","Visão"],["sum","Resumo","tendência"],
+  ["grp","Tendência"],["ma","MMS","20·50·200"],["ema","MME","9·21"],["reg","Regr.","canal log"],["adx","ADX","força"],
+  ["grp","Momento"],["rsi","IFR","14"],["macd","MACD","12·26·9"],["sto","Estoc.","14·3·3"],
+  ["grp","Níveis"],["bb","Bollin.","20·2σ"],["fib","Fibo","retrações"],["sr","S/R","pivôs"],
+  ["grp","Estatística"],["vol","Vol.","σ · ATR"],["hurst","Hurst","memória"],["risk","Risco","Sharpe·VaR"],["mc","Monte C.","projeção"],
+  ["grp","Price action"],["cdl","Candles","padrões"],["obv","Volume","OBV"]
+];
+function buildSide(){const sd=$("side");sd.innerHTML=`<div class="grp">Mercado</div><button class="ab sum" id="rkside"><b>▲▼</b><span>altas e quedas</span></button>`+BTN.map(b=>b[0]==="grp"?`<div class="grp">${b[1]}</div>`:`<button class="ab ${b[0]==="sum"?"sum":""}" data-a="${b[0]}"><b>${b[1]}</b><span>${b[2]}</span></button>`).join("");
+  sd.insertAdjacentHTML("beforeend",`<button class="ab clr" id="clr"><b>Limpar</b><span>gráfico</span></button>`);
+  $("rkside").onclick=openRank;
+  sd.querySelectorAll(".ab[data-a]").forEach(el=>el.onclick=()=>toggle(el.dataset.a));$("clr").onclick=()=>{S.overlays.clear();S.sub=null;S.mc=null;S.cross=null;draw();show("sum")}}
+function toggle(k){if(!S.data.length){toast("Carregue um ativo primeiro");return}const a=A[k];
+  if(a.ov){if(S.overlays.has(a.ov)&&S.current===k){S.overlays.delete(a.ov);if(k==="mc")S.mc=null}else{S.overlays.add(a.ov);if(k==="mc")runMC()}}
+  if(a.sub){S.sub=(S.sub===a.sub&&S.current===k)?null:a.sub}
+  if(k==="mc"&&S.overlays.has("mc")){const n=S.data.length;S.view.start=clampStart(n-S.view.count)}
+  S.current=k;draw();show(k);syncBtns();if($("sheet").classList.contains("min"))$("sheet").classList.remove("min")}
+function syncBtns(){document.querySelectorAll(".ab[data-a]").forEach(el=>{const a=A[el.dataset.a];const on=(a.ov&&S.overlays.has(a.ov))||(a.sub&&S.sub===a.sub)||(!a.ov&&!a.sub&&S.current===el.dataset.a);el.classList.toggle("on",!!on)})}
+function show(k){if(!S.data.length)return;const a=A[k];$("stitle").textContent=a.t+" · "+prettySym(S.sym);let h;try{h=a.run()}catch(e){h="<p>Não foi possível calcular: "+e.message+"</p>"}$("sbody").innerHTML=h;$("sbody").scrollTop=0;S.current=k;syncBtns()}
+
+/* ===================== UI ===================== */
+function favList(){try{const f=JSON.parse(lsGet("favs","[]"));return Array.isArray(f)?f:[]}catch(e){return[]}}
+function renderFavs(){const f=favList();if(!f.length){$("favs").innerHTML=`<span class="chip" id="nofav">☆ Favoritos</span>`;$("nofav").onclick=()=>toast("Carregue um ativo e toque em ⋮ → Adicionar aos favoritos",3500);return}$("favs").innerHTML=f.map(s=>`<span class="chip fav" data-s="${s}">★ ${s}</span> `).join("");$("favs").querySelectorAll(".chip").forEach(el=>el.onclick=()=>{$("sym").value=el.dataset.s;load(el.dataset.s)})}
+document.querySelectorAll("[data-r]").forEach(el=>el.onclick=()=>{document.querySelectorAll("[data-r]").forEach(x=>x.classList.remove("on"));el.classList.add("on");S.range=el.dataset.r;if(S.sym&&S.sym!=="DEMO"&&S.sym!=="CSV")load(S.sym)});
+document.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{document.querySelectorAll("[data-i]").forEach(x=>x.classList.remove("on"));el.classList.add("on");S.interval=el.dataset.i;if(S.interval==="1wk"&&(S.range==="3mo"||S.range==="6mo")){S.range="2y";document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x.dataset.r==="2y"))}if(S.sym&&S.sym!=="DEMO"&&S.sym!=="CSV")load(S.sym)});
+$("go").onclick=()=>load();$("sym").addEventListener("keydown",e=>{if(e.key==="Enter"){e.target.blur();load()}});
+$("smin").onclick=()=>{const s=$("sheet");if(s.classList.contains("max"))s.classList.remove("max");else s.classList.add("min");setTimeout(resize,230)};
+$("smax").onclick=()=>{const s=$("sheet");if(s.classList.contains("min"))s.classList.remove("min");else s.classList.add("max");setTimeout(resize,230)};
+function arrows(){const l=matchMedia("(orientation:landscape)").matches;$("smin").textContent=l?"▸":"▾";$("smax").textContent=l?"◂":"▴"}
+window.addEventListener("resize",arrows);arrows();
+function modal(html){$("mbox").innerHTML=html;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+$("more").onclick=()=>modal(`<h3>Menu</h3>
+  <div class="row" style="justify-content:stretch;flex-direction:column">
+  <button class="btn" id="m_fav">★ ${favList().includes(prettySym(S.sym))?"Remover":"Adicionar"} ${prettySym(S.sym)||"ativo"} dos favoritos</button>
+  <button class="btn" id="m_demo">Dados de demonstração (offline)</button>
+  <button class="btn" id="m_csv">Colar dados CSV</button>
+  <button class="btn" id="m_cfg">Configurações</button>
+  <button class="btn" id="m_help">Como usar</button>
+  <button class="btn" id="m_about">Sobre o HeGu Ações</button>
+  <button class="btn" onclick="closeModal()">Fechar</button></div>
+  <div class="foot">HeGu Apps — Aplicativos para festas, família e seu negócio</div>`)||bindMenu();
+function bindMenu(){
+  $("m_about").onclick=()=>{closeModal();showWelcome()};
+  $("m_fav").onclick=()=>{const s=prettySym(S.sym);if(!s){toast("Carregue um ativo");return}let f=favList();f=f.includes(s)?f.filter(x=>x!==s):[...f,s];lsSet("favs",JSON.stringify(f));renderFavs();closeModal()};
+  $("m_demo").onclick=()=>{closeModal();setData("DEMO","Exemplo — série simulada (não é uma ação real)",demoData(S.interval==="1wk"?260:500),"BRL")};
+  $("m_csv").onclick=()=>modal(`<h3>Colar dados</h3><p class="mut" style="font-size:12px">Uma linha por período: <b>Data, Abertura, Máxima, Mínima, Fechamento, Volume</b>. Aceita “;” com vírgula decimal (Excel BR) e datas dd/mm/aaaa.</p>
+    <label>Nome</label><input id="csvn" value="Meu ativo"><label>Dados</label><textarea id="csvt" placeholder="02/01/2025;36,10;36,80;35,90;36,55;41200000"></textarea>
+    <div class="row"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn pri" id="csvok">Analisar</button></div>`)||($("csvok").onclick=()=>{const d=parseCSV($("csvt").value);if(d.length<30){toast("Preciso de pelo menos 30 linhas válidas ("+d.length+" lidas)");return}closeModal();setData("CSV",$("csvn").value||"CSV",d,"")});
+  $("m_cfg").onclick=()=>modal(`<h3>Configurações</h3><label>Taxa livre de risco — CDI/Selic (% a.a.) para Sharpe/Sortino</label><input id="cfrf" type="number" step="0.1" value="${S.rf}">
+    <label>Horizonte da projeção Monte Carlo (períodos)</label><input id="cfhz" type="number" min="5" max="252" value="${S.horizon}">
+    <label>Chave (token) da brapi.dev — opcional</label><input id="cfbr" type="text" autocomplete="off" spellcheck="false" placeholder="cole aqui o seu token" value="${lsGet("brapi","").replace(/"/g,"&quot;")}">
+    <p class="mut" style="font-size:11.5px;line-height:1.4;margin:6px 0 0">As cotações vêm do Yahoo Finance, sem chave. Se o Yahoo falhar para uma ação da B3, o app tenta a brapi.dev com a <b>sua</b> chave. Para conseguir: crie uma conta grátis no site brapi.dev, entre no painel (Dashboard) e copie o token. O plano grátis pode limitar o período de histórico. Deixe em branco para não usar.</p>
+    <div class="row"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn pri" id="cfok">Salvar</button></div>`)||($("cfok").onclick=()=>{S.rf=parseFloat($("cfrf").value)||0;S.horizon=Math.max(5,Math.min(252,parseInt($("cfhz").value)||21));lsSet("rf",S.rf);lsSet("hz",S.horizon);lsSet("brapi",$("cfbr").value.trim());if(S.overlays.has("mc"))runMC();closeModal();draw();show(S.current)});
+  $("m_help").onclick=()=>modal(`<h3>Como usar</h3><p style="font-size:13px;line-height:1.5">• Digite o código (PETR4, VALE3, IBOV, AAPL, BTC-USD) e toque <b>Carregar</b>. Ativos da B3 recebem “.SA” automaticamente. Cotações via Yahoo Finance (podem ter atraso); para ações da B3 há reserva opcional pela brapi.dev (chave em Configurações).<br>
+  • <b>Gráfico</b>: arraste para mover, pinça para zoom, toque num candle para ver valores, toque duplo para resetar.<br>
+  • <b>Botões laterais</b>: ligam/desligam o indicador no gráfico e mostram a interpretação matemática embaixo. Toque de novo para desligar.<br>
+  • Regressão e Fibonacci usam a <b>área visível</b> — ajuste o zoom para escolher o período.<br>
+  • ▾ ▴ recolhem/expandem o painel de interpretação. Gire o celular para ver mais candles.<br>
+  • ★ Favoritos: carregue um ativo e use ⋮ → Adicionar aos favoritos.<br>
+  • As análises são estatísticas sobre o passado, para estudo — não são recomendação de investimento.</p><div class="row"><button class="btn pri" onclick="closeModal()">OK</button></div>`);
+}
+
+/* ===================== RANKING ALTAS / QUEDAS ===================== */
+const IBOV=("ABEV3 ALOS3 ASAI3 AURE3 AXIA3 AXIA6 AZZA3 B3SA3 BBAS3 BBDC3 BBDC4 BBSE3 BEEF3 BPAC11 BRAP4 BRAV3 BRKM5 CMIG4 CMIN3 COGN3 CPFE3 CPLE3 CSAN3 CSMG3 CSNA3 CURY3 CVCB3 CXSE3 CYRE3 DIRR3 EGIE3 ELET3 ELET6 EMBJ3 EMBR3 ENEV3 ENGI11 EQTL3 FLRY3 GGBR4 GOAU4 HAPV3 HYPE3 IGTI11 IRBR3 ISAE4 ITSA4 ITUB4 KLBN11 LREN3 MBRF3 MGLU3 MOTV3 MRVE3 MULT3 NATU3 PCAR3 PETR3 PETR4 POMO4 PRIO3 PSSA3 RADL3 RAIL3 RAIZ4 RDOR3 RECV3 RENT3 SANB11 SBSP3 SLCE3 SMFT3 SMTO3 STBP3 SUZB3 TAEE11 TIMS3 TOTS3 UGPA3 USIM5 VALE3 VAMO3 VBBR3 VIVA3 VIVT3 WEGE3 YDUQ3").split(" ");
+const RK={k:1,u:lsGet("rku","ibov"),data:null,busy:false};
+const PERN={1:"no dia",3:"em 3 dias",5:"na semana (5 pregões)",21:"no mês (21 pregões)"};
+function rkUniverse(){if(RK.u==="fav")return favList().filter(s=>!/^(IBOV|\^)/.test(s));if(RK.u==="custom")return lsGet("rkcustom","").split(/[\s,;]+/).map(s=>s.trim().toUpperCase()).filter(Boolean);return IBOV}
+async function sparkBatch(syms){const ys=syms.map(normSym).join(",");let txt,err;
+  for(const h of["https://query1.finance.yahoo.com","https://query2.finance.yahoo.com"]){try{txt=await xhr(`${h}/v7/finance/spark?symbols=${encodeURIComponent(ys)}&range=2mo&interval=1d`,20000);break}catch(e){err=e}}
+  if(!txt)throw err;const j=JSON.parse(txt);const out={};
+  const put=(sym,ts,cl,meta)=>{const c=[],t=[];(cl||[]).forEach((v,i)=>{if(v!=null){c.push(v);t.push(ts?ts[i]*1000:0)}});if(c.length)out[prettySym(sym)]={c,t,name:meta&&(meta.shortName||meta.longName)}};
+  if(j.spark&&j.spark.result)for(const r of j.spark.result){const x=r.response&&r.response[0];if(x&&x.indicators)put(r.symbol,x.timestamp,x.indicators.quote[0].close,x.meta)}
+  else for(const k in j){const x=j[k];if(x&&x.close)put(x.symbol||k,x.timestamp,x.close,null)}
+  return out}
+async function rkFetch(force){const uni=rkUniverse();if(!uni.length){RK.data=null;rkRender("Lista vazia. Toque em ✎ Editar lista ou adicione favoritos.");return}
+  const key=RK.u+":"+uni.join(",");
+  if(!force){try{const c=JSON.parse(lsGet("rkcache","null"));if(c&&c.key===key&&Date.now()-c.at<10*60000){RK.data=c;rkRender();return}}catch(e){}}
+  if(RK.busy)return;RK.busy=true;const res={};let done=0;const prog=()=>{$("rkstat").innerHTML=`Baixando cotações... ${done}/${uni.length}<div class="rkprog"><div style="width:${done/uni.length*100}%"></div></div>`};prog();
+  const batches=[];for(let i=0;i<uni.length;i+=10)batches.push(uni.slice(i,i+10));
+  const missing=[];
+  await pool(batches,4,async b=>{try{const r=await sparkBatch(b);Object.assign(res,r);b.forEach(s=>{if(!r[s])missing.push(s)})}catch(e){missing.push(...b)}done+=b.length;prog()});
+  if(missing.length){done=uni.length-missing.length;await pool(missing,6,async s=>{try{const r=await fetchQuote(normSym(s),"3mo","1d");res[s]={c:r.data.map(x=>x.c),t:r.data.map(x=>x.t),name:r.name}}catch(e){}done++;prog()})}
+  RK.busy=false;const ok=Object.keys(res).length;
+  if(!ok){RK.data=null;rkRender("Não foi possível baixar as cotações (sem internet ou serviço indisponível). Tente ⟳ Atualizar.");return}
+  RK.data={key,at:Date.now(),res,asked:uni.length};lsSet("rkcache",JSON.stringify(RK.data));rkRender()}
+async function pool(items,n,fn){let i=0;const w=Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const it=items[i++];await fn(it)}});await Promise.all(w)}
+function rkRender(msg){const L=$("rklists");if(msg){$("rkstat").textContent=msg;L.innerHTML="";return}if(!RK.data){L.innerHTML="";return}
+  const k=RK.k;const rows=[];for(const s in RK.data.res){const x=RK.data.res[s];const n=x.c.length;if(n<=k)continue;rows.push({s,p:x.c[n-1],v:x.c[n-1]/x.c[n-1-k]-1,t:x.t[n-1],name:x.name})}
+  if(!rows.length){rkRender("Dados insuficientes para este período.");return}
+  rows.sort((a,b)=>b.v-a.v);const up=rows.slice(0,10),dn=[...rows].reverse().slice(0,10);
+  const adv=rows.filter(r=>r.v>0).length,dec=rows.filter(r=>r.v<0).length;const avg=M.mean(rows.map(r=>r.v));const med=M.quantile(rows.map(r=>r.v),.5);
+  const sd=rows.length>2?M.sd(rows.map(r=>r.v)):0;const lastT=Math.max(...rows.map(r=>r.t));
+  const mx=Math.max(...rows.map(r=>Math.abs(r.v)))||1;
+  const row=(r,i,col)=>`<div class="rkrow" data-s="${r.s}"><span class="n">${i+1}</span><span><span class="s">${r.s}</span>${r.name?`<div class="mut" style="font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px">${r.name}</div>`:""}</span><span class="p">${fmt(r.p)}</span><span class="v ${col}">${pct(r.v)}</span><i style="width:${Math.abs(r.v)/mx*100}%;background:var(--${col})"></i></div>`;
+  $("rkstat").innerHTML=`Variação ${PERN[k]} · ${rows.length}/${RK.data.asked} ativos · cotações até ${new Date(lastT).toLocaleDateString("pt-BR")} · atualizado às ${new Date(RK.data.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}<br>
+  Amplitude: <b class="up">${adv} sobem</b> × <b class="dn">${dec} caem</b> · média ${pct(avg)} · mediana ${pct(med)} · dispersão (σ) ${pctu(sd)}
+  <span class="mut"> — ${adv/rows.length>0.65?"alta generalizada":adv/rows.length<0.35?"queda generalizada":"mercado dividido"}</span>`;
+  L.innerHTML=`<div class="rkcol"><h5 class="up">▲ 10 maiores altas ${PERN[k]}</h5>${up.map((r,i)=>row(r,i,r.v>=0?"up":"dn")).join("")}</div>
+    <div class="rkcol"><h5 class="dn">▼ 10 maiores quedas ${PERN[k]}</h5>${dn.map((r,i)=>row(r,i,r.v>=0?"up":"dn")).join("")}</div>
+    <p class="mut" style="font-size:11.5px;margin:2px 4px">Toque em um ativo para abrir o gráfico com todas as análises. Variação = fechamento atual ÷ fechamento de ${k} pregão(ões) antes − 1. Cotações Yahoo Finance (podem ter atraso).</p>`;
+  L.querySelectorAll(".rkrow").forEach(el=>el.onclick=()=>{closeRank();$("sym").value=el.dataset.s;load(el.dataset.s)})}
+function openRank(){$("rk").classList.add("show");document.querySelectorAll("#rkuni [data-u]").forEach(x=>x.classList.toggle("on",x.dataset.u===RK.u));rkFetch(false)}
+function closeRank(){$("rk").classList.remove("show")}
+$("rankb").onclick=openRank;$("rkx").onclick=closeRank;
+document.querySelectorAll("#rkper [data-k]").forEach(el=>el.onclick=()=>{document.querySelectorAll("#rkper [data-k]").forEach(x=>x.classList.remove("on"));el.classList.add("on");RK.k=+el.dataset.k;rkRender()});
+document.querySelectorAll("#rkuni [data-u]").forEach(el=>el.onclick=()=>{RK.u=el.dataset.u;lsSet("rku",RK.u);document.querySelectorAll("#rkuni [data-u]").forEach(x=>x.classList.toggle("on",x===el));if(RK.u==="custom"&&!lsGet("rkcustom","")){rkEdit();return}rkFetch(false)});
+$("rkrefresh").onclick=()=>rkFetch(true);
+function rkEdit(){modal(`<h3>Minha lista de ativos</h3><p class="mut" style="font-size:12px">Códigos separados por espaço ou vírgula (ex.: PETR4 VALE3 AAPL BTC-USD). Ativos da B3 recebem “.SA” automaticamente.</p>
+  <textarea id="rkta">${lsGet("rkcustom","")}</textarea><div class="row"><button class="btn" onclick="closeModal()">Cancelar</button><button class="btn" id="rkibov">Copiar Ibovespa</button><button class="btn pri" id="rkok">Salvar</button></div>`);
+  $("rkibov").onclick=()=>{$("rkta").value=IBOV.join(" ")};
+  $("rkok").onclick=()=>{lsSet("rkcustom",$("rkta").value.trim().toUpperCase());closeModal();RK.u="custom";lsSet("rku","custom");document.querySelectorAll("#rkuni [data-u]").forEach(x=>x.classList.toggle("on",x.dataset.u==="custom"));rkFetch(true)}}
+$("rkedit").onclick=rkEdit;
+
+/* ===================== BOAS-VINDAS / VOLTAR ===================== */
+function showWelcome(){$("welcome").classList.add("show");$("welcome").scrollTop=0}
+$("wok").onclick=()=>{lsSet("welcome","1");$("welcome").classList.remove("show")};
+$("logo").onclick=showWelcome;
+window.heguBack=function(){if($("modal").classList.contains("show")){closeModal();return true}
+  if($("welcome").classList.contains("show")){if(lsGet("welcome","")){$("welcome").classList.remove("show");return true}return false}
+  if($("rk").classList.contains("show")){closeRank();return true}
+  if(S.cross!=null){S.cross=null;draw();return true}return false};
+
+/* ===================== INÍCIO (chamado no fim do v12.js) ===================== */
+function heguInit(){
+buildSide();renderFavs();if(!lsGet("welcome",""))showWelcome();
+requestAnimationFrame(()=>{resize();
+  let c=null;try{c=JSON.parse(lsGet("cache","null"))}catch(e){}
+  if(c&&c.data&&c.data.length){S.range=c.range||"1y";S.interval=c.interval||"1d";document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x.dataset.r===S.range));document.querySelectorAll("[data-i]").forEach(x=>x.classList.toggle("on",x.dataset.i===S.interval));setData(c.sym,c.name,c.data,c.cur);load(c.sym)}
+  else{setData("DEMO","Exemplo — série simulada (não é uma ação real). Digite um código acima e toque em Carregar",demoData(500),"BRL")}
+});
+}
+</script>
+<script src="v12.js"></script>
+</body>
+</html>

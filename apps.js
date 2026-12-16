@@ -739,7 +739,8 @@ window.APPS=[
   "nome": "HeGu Ações",
   "grupo": "Dia a dia",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
   ],
   "frase": "O gráfico da ação e a conta por trás da tendência.",
   "texto": "Digite o código e ligue as análises ao lado do gráfico, cada uma com explicação em português. Há atalhos para as maiores altas e quedas do período.",
@@ -751,6 +752,11 @@ window.APPS=[
   ],
   "acesso": "Internet, para buscar as cotações.",
   "nota": "Ferramenta de estudo. Não é recomendação de investimento.",
+  "extra": [
+   "Como instalar no iPhone",
+   "acoes/instalar.html"
+  ],
+  "iphone": "acoes/instalar.html",
   "icone": "icones/hegu-acoes.png",
   "download": {
    "versao": "1.3",
