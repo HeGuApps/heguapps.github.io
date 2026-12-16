@@ -465,10 +465,10 @@ window.APPS=[
   "iphone": "agenda/instalar.html",
   "icone": "icones/hegu-agenda.png",
   "download": {
-   "versao": "1.0.7",
+   "versao": "1.0.8",
    "data": "16/12/2026",
-   "tamanho": 390299,
-   "sha256": "718efd30dd35ec332cc2c4f8d656c30777a8c2d7a97152ab136cf5947388bd5d",
+   "tamanho": 390475,
+   "sha256": "fc258bc5eeae5b3e57942265a9c6e272ae0101479c45fcba91b01d3ff8bb320b",
    "preco": 10
   },
   "video": "videos/hegu-agenda.mp4",
