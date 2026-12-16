@@ -1,6 +1,6 @@
 /* HeGu Agenda para iPhone: guarda os arquivos do app para abrir rápido e mesmo sem sinal.
    Os dados da agenda continuam vindo do servidor (Supabase), que não passa por aqui. */
-const VERSAO='hegu-agenda-iphone-1.0.7';
+const VERSAO='hegu-agenda-iphone-1.0.7b'; // troque este nome a cada atualização dos arquivos
 const ARQS=['./','index.html','app.js','supabase.js','qrcode.js','ponte-iphone.js','ativacao.js','config.json','manifest.webmanifest',
  'icone.png','apple-touch-icon.png','icone-192.png','icone-512.png','nunito-500.woff2','nunito-700.woff2','nunito-800.woff2','nunito-900.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQS)).then(()=>self.skipWaiting()))});

@@ -60,6 +60,7 @@
   '<p>Assim ele fica com ícone na Tela de Início e abre em tela cheia, como um app.</p>'+
   '<ol><li>Toque em '+icCompart+' <b>Compartilhar</b>, na barra do Safari.</li><li>Role e toque em '+icMais+' <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b> e abra o '+NOME+' pelo ícone novo.</li></ol>'+
   '<small>Use o Safari. Se o botão não aparecer, toque nos três pontinhos ao lado do endereço. Ative a chave já no app instalado: o que você faz aqui no navegador fica separado do app.</small>'+
+  '<a class="b b2" href="instalar.html" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Ver o passo a passo com imagens</a>'+
   '<button class="lk" type="button" id="hg-seguir">Usar aqui no navegador mesmo assim</button>');
   document.getElementById('hg-seguir').onclick=function(){try{sessionStorage.setItem('hg_nav','1')}catch(e){}if(ler().ativo)fechar();else telaAtivar()}}
 
