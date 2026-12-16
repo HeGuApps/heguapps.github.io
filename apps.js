@@ -536,6 +536,34 @@ window.APPS=[
   "capa": "videos/hegu-metadodia.jpg"
  },
  {
+  "id": "hegu-ponto",
+  "nome": "HeGu Ponto",
+  "grupo": "Seu negócio",
+  "plat": [
+   "Android"
+  ],
+  "frase": "O funcionário digita o código e o ponto fica registrado na hora.",
+  "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa e aparecem nos computadores das lojas em até 1 minuto.",
+  "itens": [
+   "Entrada e saída com o código do funcionário",
+   "Batida repetida em menos de 2 minutos é recusada",
+   "Sem internet, a batida fica guardada e é enviada depois",
+   "Várias lojas na mesma planilha",
+   "Planilha Excel do mês e folha de ponto em PDF"
+  ],
+  "acesso": "Internet. Usa uma planilha do Google na conta da sua empresa; os dados ficam com você.",
+  "icone": "icones/hegu-ponto.png",
+  "download": {
+   "versao": "1.0.1",
+   "data": "16/12/2026",
+   "tamanho": 113073,
+   "sha256": "d04a662996d027483c2db6327f1ac4b302dbd48e8dfb2183c9c00ec583252dfd",
+   "preco": 10
+  },
+  "video": "videos/hegu-ponto.mp4",
+  "capa": "videos/hegu-ponto.jpg"
+ },
+ {
   "id": "hegu-gastos",
   "nome": "HeGu Gastos",
   "grupo": "Dia a dia",
