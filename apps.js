@@ -651,7 +651,8 @@ window.APPS=[
   "nome": "HeGu Listas",
   "grupo": "Dia a dia",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
   ],
   "frase": "Listas com quantidade, prontas para ir e voltar do WhatsApp.",
   "texto": "Viagem, mercado ou churrasco: crie a lista com subgrupos, marque o que já foi e mande para o grupo. Agora a lista também pode ser compartilhada ao vivo: o que um marca aparece no celular do outro.",
@@ -662,6 +663,11 @@ window.APPS=[
    "Colar lista recebida"
   ],
   "acesso": "Notificações, para os lembretes que você marcar.",
+  "extra": [
+   "Como instalar no iPhone",
+   "listas/instalar.html"
+  ],
+  "iphone": "listas/instalar.html",
   "icone": "icones/hegu-listas.png",
   "download": {
    "versao": "1.4",

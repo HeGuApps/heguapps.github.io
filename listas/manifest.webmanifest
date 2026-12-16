@@ -1,0 +1,32 @@
+{
+ "name": "HeGu Listas",
+ "short_name": "HeGu Listas",
+ "description": "Suas listas organizadas, prontas para o WhatsApp, e a mesma lista ao vivo com quem mora com você.",
+ "lang": "pt-BR",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F2F5F7",
+ "theme_color": "#0D2A5E",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

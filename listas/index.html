@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HeGu Listas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.HEGU_IOS={"nome": "HeGu Listas", "produto": "com.heguapps.listas"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script>
+
+<title>HeGu Listas</title>
+<meta name="theme-color" content="#0D2A5E">
+<meta name="format-detection" content="telephone=no">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2F5F7;overscroll-behavior:none}
+body{font-family:Roboto,-apple-system,system-ui,"Segoe UI",sans-serif;color:#1E2A30;-webkit-text-size-adjust:100%}
+#app{position:fixed;left:0;top:0;right:0;height:100%;overflow:hidden}
+.tap{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:filter .12s,opacity .12s}
+.tap:active{filter:brightness(.92);opacity:.85}
+.inp{display:block;width:100%;font:inherit;font-size:16px;color:#1E2A30;background:#fff;border:0;border-bottom:2px solid #B0BEC5;border-radius:0;padding:10px 4px;outline:none;-webkit-appearance:none;appearance:none}
+.inp:focus{border-bottom-color:#00897B}
+textarea.inp{border:1.5px solid #B0BEC5;border-radius:6px;padding:10px;resize:vertical;min-height:110px}
+textarea.inp:focus{border-color:#00897B}
+select.inp{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237D8A92' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 6px center;padding-right:26px}
+input[type=search].inp::-webkit-search-cancel-button{-webkit-appearance:none}
+input[type=datetime-local].inp{min-height:44px}
+.chk{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:#00897B}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.card{transition:transform .1s}.card:active{transform:scale(.985)}
+</style>
+<script src="modelo.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app"></div>
+</body>
+</html>
