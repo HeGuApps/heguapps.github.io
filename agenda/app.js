@@ -754,7 +754,8 @@ async function criarAgenda(el){const nome=$('#nn1').value.trim(),err=$('#nerr1')
  el.disabled=true;el.textContent='Criando…';const d=novoNegocio(nome,$('#nt1').value,$('#ne1').value.trim(),$('#nw1').value.trim());
  let slug=slugify(nome).slice(0,32);if(slug.length<3)slug+='-agenda';
  for(let i=0;i<4;i++){const{data,error}=await sb.rpc('agenda_salvar',{p_slug:slug,p_dados:dadosDe(d)});
-  if(!error){S=d;SLUG=data;lastDados=JSON.stringify(dadosDe(S));synced={};MODE='real';tab='ajustes';openSet.add('link');cacheReal();toTop=true;render();toast('Agenda criada! Agora é só compartilhar o link.');clearInterval(tPoll);tPoll=setInterval(poll,40000);buscaEspera();ativarAvisos();return}
+  if(!error){S=d;normalize();SLUG=data;lastDados=JSON.stringify(dadosDe(S));synced={};MODE='real';tab='ajustes';openSet.add('link');cacheReal();toTop=true;
+   try{render()}catch(x){loadReal();return}toast('Agenda criada! Agora é só compartilhar o link.');clearInterval(tPoll);tPoll=setInterval(poll,40000);buscaEspera();ativarAvisos();return}
   if(!/outro negócio/.test(error.message)){err.textContent=erroPt(error);break}slug=slugify(nome).slice(0,30)+'-'+Math.floor(100+Math.random()*900)}
  el.disabled=false;el.textContent='Criar minha agenda'}
 async function trocarSlug(el){const v=slugify($('#slugIn').value).slice(0,40);if(v.length<3){toast('Use pelo menos 3 letras.');return}if(v===SLUG)return;
