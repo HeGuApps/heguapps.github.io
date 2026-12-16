@@ -93,7 +93,13 @@ window.APPS=[
   "nome": "HeGu Part",
   "grupo": "Festa e música",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "part/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "part/instalar.html"
   ],
   "frase": "Comanda do bar, placar do truco e conta do churrasco.",
   "texto": "Anote o que cada mesa consome e divida a conta, marque os pontos do truco ou de qualquer jogo, calcule quanto comprar para o churrasco e ache brincadeiras para cada idade.",
@@ -147,7 +153,12 @@ window.APPS=[
   "grupo": "Festa e música",
   "plat": [
    "Android",
-   "iPhone pelo navegador"
+   "iPhone"
+  ],
+  "iphone": "pagode-bomba/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "pagode-bomba/instalar.html"
   ],
   "frase": "Bombas, itens e a turma do pagode numa arena para até 4.",
   "texto": "Jogo de arena contra robôs ou com amigos: solte bombas, pegue itens e seja o último de pé. No Android dá para jogar em rede, cada um no seu celular.",
@@ -158,10 +169,6 @@ window.APPS=[
    "Controle de videogame Bluetooth"
   ],
   "acesso": "Rede Wi-Fi, só para jogar com amigos.",
-  "extra": [
-   "Jogar no navegador (iPhone)",
-   "pagode-bomba/"
-  ],
   "icone": "icones/hegu-pagode-bomba.png",
   "download": {
    "versao": "5.6",
@@ -178,7 +185,13 @@ window.APPS=[
   "nome": "HeGu Pagode Kart",
   "grupo": "Festa e música",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "pagode-kart/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "pagode-kart/instalar.html"
   ],
   "frase": "Corrida de kart com a turma do pagode.",
   "texto": "Escolha o piloto, pegue os itens da pista e dispute contra os robôs ou com amigos numa sala, cada um no seu celular.",
@@ -186,7 +199,7 @@ window.APPS=[
    "Pilotos da turma do Pagode Bomba",
    "Itens espalhados pela pista",
    "Corrida contra robôs",
-   "Sala para jogar com amigos"
+   "Sala para jogar com amigos (Android)"
   ],
   "acesso": "Rede Wi-Fi, só para jogar com amigos.",
   "icone": "icones/hegu-pagode-kart.png",
@@ -225,7 +238,13 @@ window.APPS=[
   "nome": "HeGu Craft",
   "grupo": "Família e crianças",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "craft/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "craft/instalar.html"
   ],
   "frase": "Um mundo de blocos para construir com o próprio herói.",
   "texto": "A criança cria o herói com o nome e o visual dela, constrói, explora e aprende as receitas de cada bloco. Funciona sem internet e não tem anúncios nem chat com estranhos.",
@@ -252,7 +271,13 @@ window.APPS=[
   "nome": "HeGu Inglês Kids",
   "grupo": "Família e crianças",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "ingles-kids/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "ingles-kids/instalar.html"
   ],
   "frase": "Primeiras palavras e conversas em inglês, com o nome da criança.",
   "texto": "No começo é só imagem e voz, para quem ainda não lê. Depois vêm pequenas conversas com o mascote Blip, que chama a criança pelo nome.",
@@ -279,7 +304,13 @@ window.APPS=[
   "nome": "HeGu Historinhas",
   "grupo": "Família e crianças",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "historinhas/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "historinhas/instalar.html"
   ],
   "frase": "Histórias que fazem barulho quando a criança toca.",
   "texto": "Livrinhos separados por idade, de 1 a 6 anos, para ler junto. Cada figura responde ao toque: o porquinho ronca e o lobo sopra a casa.",

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1f3a">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inglês Kids"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Inglês Kids", "produto": "com.heguapps.ingles"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script>
+
+<title>HeGu Inglês Kids</title>
+<style>
+:root{--bg1:#5ec8ff;--bg2:#9b7bff;--ink:#23264a;--card:#fff;--ok:#2ec27e;--bad:#ff5a6e;--sun:#ffc531}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Nunito","Baloo 2","Comic Sans MS",system-ui,sans-serif;color:var(--ink)}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px 6px;min-height:64px}
+.top h1{flex:1;margin:0;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15);text-align:center}
+.ib{width:54px;height:54px;border-radius:18px;border:none;background:rgba(255,255,255,.9);font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;flex:none}
+.ib:active,.btn:active,.card:active,.opt:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.stars{background:rgba(255,255,255,.9);border-radius:18px;padding:8px 12px;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.body{flex:1;overflow-y:auto;padding:8px 14px 24px;-webkit-overflow-scrolling:touch}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.btn{border:none;border-radius:24px;padding:16px 20px;font-size:22px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;font-size:70px;position:relative;border:none;padding:6px;font-family:inherit;color:var(--ink)}
+.card small{font-size:15px;font-weight:800;margin-top:2px}
+.card .badge{position:absolute;top:8px;right:10px;font-size:16px}
+.card.ok{background:#c9ffe0;animation:pop .5s}
+.card.bad{background:#ffd6dc;animation:shake .45s}
+.card.dim{opacity:.35}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.emo{font-size:inherit;line-height:1.05}
+.swatch{width:62%;height:62%;border-radius:50%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 0 0 4px #eee}
+.count{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;width:92%;height:92%}
+.count span{font-size:1em;line-height:1}
+.shape{width:66%;height:66%}
+/* Blip */
+.blipwrap{display:flex;align-items:flex-end;gap:8px;justify-content:center;margin:4px 0 10px}
+.blip{position:relative;width:64px;height:128px;flex:none;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.blip.big{width:96px;height:192px}
+.blip.sm{width:46px;height:92px}
+.blip.face{animation:none;filter:none;border-radius:10px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.blip img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+.blip .f1,.blip .fb{opacity:0}
+.blip .fb{animation:blink 4.2s infinite}
+.blip.talk .fb{animation:none}
+.blip.talk .f1{animation:talk .3s steps(1) infinite}
+@keyframes talk{0%{opacity:1}50%{opacity:0}}
+@keyframes blink{0%,93%,100%{opacity:0}95%,98%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bubble{background:#fff;border-radius:22px;padding:12px 16px;font-size:19px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12);max-width:100%}
+.homebtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:16px;padding:18px}
+.homebtn .ico{font-size:64px}
+.homebtn b{display:block;font-size:24px}
+.homebtn span{font-size:16px;font-weight:700;opacity:.75}
+.bigpic{width:min(78vw,340px);height:min(78vw,340px);font-size:min(46vw,200px);cursor:pointer}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:18px}
+.round{width:84px;height:84px;border-radius:50%;font-size:40px;border:none;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.round.mic{width:110px;height:110px;font-size:56px;background:var(--sun)}
+.round.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,197,49,.9)}100%{box-shadow:0 0 0 26px rgba(255,197,49,0)}}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.5);display:block}
+.dots i.on{background:#fff}
+.dots i.done{background:var(--sun)}
+.list .item{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;border:none;width:100%;text-align:left;font-family:inherit;color:var(--ink)}
+.list .item .i{font-size:36px}
+.list .item small{display:block;font-weight:700;opacity:.65;font-size:15px}
+.list .item .chk{margin-left:auto;font-size:22px}
+.sec{color:#fff;font-weight:900;font-size:18px;margin:6px 4px 10px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.en{font-size:26px;font-weight:900;line-height:1.35}
+.pt{font-size:17px;font-weight:700;opacity:.65;margin-top:6px}
+.w{border-radius:8px;padding:0 2px;transition:background .1s}
+.w.hl{background:var(--sun)}
+.w.said{color:#6b6fa0}
+.score{font-size:22px;font-weight:900;margin-top:10px;text-align:center;min-height:30px}
+/* chat */
+.chat{flex:1;overflow-y:auto;padding:6px 12px 10px}
+.msg{display:flex;gap:8px;margin:10px 0;align-items:flex-end}
+.msg.me{justify-content:flex-end}
+.msg .b{background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px;max-width:80%;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.msg.me .b{background:#fff6cf;border-radius:20px 20px 6px 20px}
+.msg .b .en{font-size:20px}
+.msg .b .pt{font-size:15px;margin-top:3px}
+.msg .av{font-size:30px}
+.msg .say{border:none;background:none;font-size:22px;padding:0 0 0 6px;vertical-align:middle}
+.hidept .pt{display:none}
+.answers{background:rgba(255,255,255,.25);padding:10px 12px 16px;border-radius:26px 26px 0 0}
+.opt{display:block;width:100%;background:#fff;border:none;border-radius:18px;padding:11px 14px;margin:0 0 9px;text-align:left;font-size:19px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.15);font-family:inherit;color:var(--ink)}
+.opt small{display:block;font-size:14px;opacity:.6;font-weight:700}
+.opt.ok{background:#c9ffe0}.opt.bad{background:#ffd6dc;animation:shake .45s}
+.ansrow{display:flex;gap:10px;align-items:center}
+.ansrow .opt{margin:0}
+.micbtn{flex:none;width:64px;height:64px;border-radius:50%;border:none;background:var(--sun);font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.micbtn.on{animation:pulse 1s infinite}
+.heard{color:#fff;font-weight:800;text-align:center;min-height:22px;margin:4px 0 6px;font-size:16px}
+.toggle{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.sw{width:64px;height:36px;border-radius:18px;background:#ccc;position:relative;border:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:32px}
+#lb{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;z-index:8;background:#ffc531;color:#23264a;font-weight:900;font-size:20px;padding:12px 22px;border-radius:30px;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:all .2s;white-space:nowrap}
+#lb.on{opacity:1;transform:translateX(-50%) scale(1);animation:pulse 1s infinite}
+#lb.speech{background:#2ec27e;color:#fff}
+#lb.end{background:#fff}
+/* ---- v1.3: jogos e cuidar do Blip ---- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.tile{border:none;border-radius:26px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;color:var(--ink);font-weight:900;font-size:18px}
+.tile .ti{font-size:58px;line-height:1;height:66px;display:flex;align-items:center}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile.hot{background:linear-gradient(160deg,#fff6cf,#ffe08a)}
+/* balões */
+.bfield{flex:1;position:relative;overflow:hidden}
+.bhud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 12px;z-index:3;pointer-events:none}
+.bhud button{pointer-events:auto}
+.tgt{width:76px;height:76px;background:#fff;border-radius:22px;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+.balloon{position:absolute;left:0;top:0;width:96px;height:114px;border:none;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.13),inset 9px 9px 0 rgba(255,255,255,.38);display:flex;align-items:center;justify-content:center;font-size:50px;padding:0;touch-action:manipulation}
+.balloon::after{content:"";position:absolute;bottom:-38px;left:50%;width:2px;height:38px;background:rgba(255,255,255,.75)}
+.balloon .shape{width:72%;height:72%}
+.balloon.pop{animation:popb .28s forwards;pointer-events:none}
+@keyframes popb{to{transform:scale(1.7);opacity:0}}
+.bprog{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;font-size:26px;z-index:3;pointer-events:none}
+.boom{position:absolute;font-size:44px;pointer-events:none;animation:boom .6s forwards;z-index:4}
+@keyframes boom{from{transform:scale(.4);opacity:1}to{transform:scale(1.6) translateY(-30px);opacity:0}}
+/* memória */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
+.mcard{aspect-ratio:1/1;border:none;border-radius:20px;background:linear-gradient(160deg,#ffc531,#ff8a3d);box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:52px;padding:0;overflow:hidden}
+.mcard .mback img{width:56px;height:56px;image-rendering:pixelated;border-radius:10px;opacity:.95}
+.mcard .mfront{display:none;width:100%;height:100%;align-items:center;justify-content:center}
+.mcard.flip{background:#fff;animation:pop .35s}
+.mcard.flip .mfront{display:flex}.mcard.flip .mback{display:none}
+.mcard.done{background:#c9ffe0}
+/* comer */
+.feed{flex:1;position:relative;overflow:hidden}
+.fhud{display:flex;align-items:center;gap:12px;padding:2px 16px;font-size:28px}
+.hbar{flex:1;height:20px;border-radius:12px;background:rgba(255,255,255,.4);overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.1)}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc531,#2ec27e);transition:width .3s}
+.fminigu{position:absolute;left:50%;transform:translateX(-50%);bottom:104px}
+.fminigu .blip{width:120px;height:240px}
+.fbub{position:absolute;top:-6px;right:-64px;font-size:54px;opacity:0;transition:opacity .2s}
+.fbub.on{opacity:1;animation:pop .4s}
+.belt{position:absolute;left:0;right:0;bottom:70px;height:24px;background:repeating-linear-gradient(90deg,#5b5f7a 0 22px,#7b80a0 22px 44px);border-top:5px solid #3a3d55;animation:beltmv .9s linear infinite}
+@keyframes beltmv{to{background-position:-44px 0}}
+.fitem{position:absolute;width:78px;height:78px;font-size:56px;border:none;background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation;z-index:2}
+.fitem.fly{transition:left .38s ease-in,top .38s ease-in,transform .38s ease-in;transform:scale(.25);pointer-events:none}
+.fitem.gone{transition:opacity .3s,transform .3s;opacity:0;transform:scale(.5);pointer-events:none}
+.fhint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:14px;opacity:.9}
+.shake2{animation:shake .5s}
+.float{position:absolute;font-size:34px;pointer-events:none;animation:boom .9s forwards;z-index:4}
+/* cuidar */
+.needs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:520px;margin-bottom:6px}
+.need{background:rgba(255,255,255,.9);border-radius:16px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.nbar{width:100%;height:10px;border-radius:6px;background:#e4e4ee;overflow:hidden}
+.nbar i{display:block;height:100%;background:#2ec27e;transition:width .5s}
+.nbar i.low{background:#ff5a6e}
+.pstage{position:relative;height:300px;width:100%;max-width:520px;display:flex;align-items:flex-end;justify-content:center;margin:4px 0 12px}
+.pstage .blip{width:130px;height:260px;cursor:pointer}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:520px}
+.card.pa{font-size:44px;border-radius:22px}
+.card.pa:disabled{opacity:.5}
+.pfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bub{position:absolute;bottom:40px;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);animation:rise 2.2s ease-out forwards}
+@keyframes rise{to{transform:translateY(-240px) scale(1.4);opacity:0}}
+.zz{position:absolute;font-size:34px;font-weight:900;color:#fff;animation:rise 2.4s ease-out forwards}
+.ball{position:absolute;bottom:6px;right:12%;font-size:70px;border:none;background:none;padding:0;pointer-events:auto;touch-action:manipulation}
+.ball.kick{animation:kick .7s ease-out}
+@keyframes kick{40%{transform:translate(-50px,-170px) rotate(300deg)}100%{transform:translate(0,0) rotate(720deg)}}
+#night{position:fixed;inset:0;background:radial-gradient(circle at 70% 20%,#3a3f8f,#0d1030);opacity:0;pointer-events:none;transition:opacity .8s;z-index:1}
+#night.on{opacity:.82}
+#night .moon{position:absolute;top:70px;right:40px;font-size:70px}
+.pet-front{position:relative;z-index:2}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#fx span{position:absolute;top:-60px;font-size:40px;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.cele{font-size:90px;text-align:center;animation:pop .8s}
+.note{color:#fff;font-weight:700;text-align:center;font-size:14px;opacity:.9;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="fx"></div>
+<div id="lb"></div>
+<script>
+/* HeGu: nome e idade da criança, escolhidos no primeiro uso */
+const KIDK="hegu_kid";
+function kidGet(){try{return JSON.parse(localStorage.getItem(KIDK)||"null")}catch(e){return null}}
+function kclean(s){return String(s||"").replace(/[<>&"'`]/g,"").replace(/\s+/g," ").trim().slice(0,14)}
+function KN(){const k=kidGet();return kclean(k&&k.name)||"Ana"}
+function KAGE(){const k=kidGet();return (k&&k.age)||0}
+const AGEW={3:["three","três"],4:["four","quatro"],5:["five","cinco"],6:["six","seis"],7:["seven","sete"],8:["eight","oito"],9:["nine","nove"],10:["ten","dez"],11:["eleven","onze"],12:["twelve","doze"]};
+function KA(){return AGEW[KAGE()]||AGEW[5]}
+function kesc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function kidSetup(first){
+ const k=kidGet()||{};const o=document.createElement("div");o.id="kidSetup";
+ o.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(20,30,60,.88);display:flex;align-items:center;justify-content:center;padding:16px";
+ const ages=[0,3,4,5,6,7,8,9,10,11,12];
+ o.innerHTML=`<div style="background:#fff;color:#233;border-radius:22px;max-width:380px;width:100%;padding:20px;font-size:18px;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+  <div style="font-size:24px;font-weight:800;margin-bottom:6px">${first?"Olá! Quem vai aprender?":"Criança"}</div>
+  <div style="font-size:15px;color:#567;margin-bottom:12px">O nome aparece nas frases "My name is…". Dá para trocar depois em Ajustes.</div>
+  <label style="font-weight:700">Nome da criança</label>
+  <input id="kn" maxlength="14" autocomplete="off" placeholder="Ex.: Ana, Léo" style="width:100%;font-size:20px;padding:10px 12px;margin:6px 0 12px;border:2px solid #9bc;border-radius:12px;box-sizing:border-box">
+  <label style="font-weight:700">Idade (opcional)</label>
+  <select id="ka" style="width:100%;font-size:20px;padding:10px;margin:6px 0 16px;border:2px solid #9bc;border-radius:12px">${ages.map(a=>`<option value="${a}">${a?a+" anos":"Prefiro não dizer"}</option>`).join("")}</select>
+  <button id="kgo" style="width:100%;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:14px;background:#2ec27e;color:#fff">${first?"Começar":"Salvar"}</button></div>`;
+ document.body.appendChild(o);
+ const n=o.querySelector("#kn"),a=o.querySelector("#ka");n.value=k.name||"";a.value=String(k.age||0);
+ o.querySelector("#kgo").onclick=()=>{const v=kclean(n.value);if(!v){n.focus();n.placeholder="Escreva um nome";return}
+  try{localStorage.setItem(KIDK,JSON.stringify({name:v,age:+a.value||0}))}catch(e){}location.reload()};
+}
+document.addEventListener("DOMContentLoaded",()=>{if(!kidGet())kidSetup(true)});
+</script>
+<script>
+"use strict";
+/* ======================= DADOS ======================= */
+// Nível 0 – só imagens e voz. Formato: "emoji|inglês|português"
+const KID = [
+ {id:"animals",icon:"🐶",en:"Animals",pt:"Animais",items:"🐶|dog|cachorro;🐱|cat|gato;🐮|cow|vaca;🐷|pig|porco;🐴|horse|cavalo;🦆|duck|pato;🦁|lion|leão;🐵|monkey|macaco;🐘|elephant|elefante;🐟|fish|peixe;🐦|bird|passarinho;🐰|rabbit|coelho"},
+ {id:"fruits",icon:"🍎",en:"Fruits",pt:"Frutas",items:"🍎|apple|maçã;🍌|banana|banana;🍇|grapes|uvas;🍊|orange|laranja;🍓|strawberry|morango;🍉|watermelon|melancia;🍍|pineapple|abacaxi;🍋|lemon|limão;🍐|pear|pera;🍒|cherries|cerejas"},
+ {id:"colors",icon:"🎨",en:"Colors",pt:"Cores",items:"#e53935|red|vermelho;#1e63ff|blue|azul;#ffd600|yellow|amarelo;#2fbf4a|green|verde;#ff8a00|orange|laranja;#8e44d6|purple|roxo;#ff6fb5|pink|rosa;#222222|black|preto;#ffffff|white|branco;#8d5a2b|brown|marrom",type:"color"},
+ {id:"numbers",icon:"🔢",en:"Numbers",pt:"Números",items:"1|one|um;2|two|dois;3|three|três;4|four|quatro;5|five|cinco;6|six|seis;7|seven|sete;8|eight|oito;9|nine|nove;10|ten|dez",type:"count"},
+ {id:"body",icon:"👃",en:"My body",pt:"Corpo",items:"👀|eyes|olhos;👃|nose|nariz;👂|ear|orelha;👄|mouth|boca;✋|hand|mão;🦶|foot|pé;🦷|tooth|dente;💪|arm|braço"},
+ {id:"vehicles",icon:"🚗",en:"Vehicles",pt:"Veículos",items:"🚗|car|carro;🚌|bus|ônibus;🚂|train|trem;✈️|airplane|avião;⛵|boat|barco;🚲|bike|bicicleta;🚚|truck|caminhão;🚁|helicopter|helicóptero;🏍️|motorcycle|moto;🚀|rocket|foguete"},
+ {id:"food",icon:"🍕",en:"Food",pt:"Comidas",items:"🍕|pizza|pizza;🍞|bread|pão;🥛|milk|leite;🎂|cake|bolo;🍦|ice cream|sorvete;🥚|egg|ovo;🧀|cheese|queijo;💧|water|água;🍪|cookie|biscoito;🥕|carrot|cenoura"},
+ {id:"clothes",icon:"👕",en:"Clothes",pt:"Roupas",items:"👕|shirt|camiseta;👖|pants|calça;👗|dress|vestido;👟|shoes|tênis;🧢|cap|boné;🧦|socks|meias;🧥|jacket|jaqueta;👓|glasses|óculos"},
+ {id:"home",icon:"🏠",en:"My house",pt:"Casa",items:"🏠|house|casa;🛏️|bed|cama;🚪|door|porta;📖|book|livro;⚽|ball|bola;🧸|teddy bear|ursinho;📱|phone|celular;📺|TV|televisão;⏰|clock|relógio;🔑|key|chave"},
+ {id:"nature",icon:"🌞",en:"Nature",pt:"Natureza",items:"☀️|sun|sol;🌙|moon|lua;⭐|star|estrela;☁️|cloud|nuvem;🌧️|rain|chuva;🌳|tree|árvore;🌸|flower|flor;❄️|snow|neve;🌈|rainbow|arco-íris;🌊|sea|mar"},
+ {id:"family",icon:"👨‍👩‍👧",en:"Family",pt:"Família",items:"👩|mom|mamãe;👨|dad|papai;👶|baby|bebê;👦|brother|irmão;👧|sister|irmã;👵|grandma|vovó;👴|grandpa|vovô;👨‍👩‍👧‍👦|family|família"},
+ {id:"shapes",icon:"🔺",en:"Shapes",pt:"Formas",items:"circle|circle|círculo;square|square|quadrado;triangle|triangle|triângulo;star|star|estrela;heart|heart|coração;rectangle|rectangle|retângulo;oval|oval|oval;diamond|diamond|losango",type:"shape"},
+ {id:"feelings",icon:"😀",en:"Feelings",pt:"Sentimentos",items:"😀|happy|feliz;😢|sad|triste;😠|angry|bravo;😴|sleepy|com sono;😨|scared|com medo;😮|surprised|surpreso;🤪|silly|bobo;😋|hungry|com fome"},
+ {id:"actions",icon:"🏃",en:"Actions",pt:"Ações",items:"🏃|run|correr;🏊|swim|nadar;💃|dance|dançar;🎤|sing|cantar;🍽️|eat|comer;🥤|drink|beber;🛌|sleep|dormir;🎮|play|brincar;👏|clap|bater palmas;🤗|hug|abraçar"}
+].map(t=>({...t,items:t.items.split(";").map(s=>{const [e,en,pt]=s.split("|");return {e,en,pt,type:t.type||"emoji"}})}));
+
+// Frases (nível avançado). "inglês|português"
+const PHRASES = [
+ {id:"greet",icon:"👋",t:"Cumprimentos",l:"Hello!|Olá!;Good morning!|Bom dia!;Good afternoon!|Boa tarde!;Good night!|Boa noite!;How are you?|Como você está?;I'm fine, thank you.|Estou bem, obrigado.;Nice to meet you.|Prazer em te conhecer.;See you later!|Até mais tarde!;Goodbye!|Tchau!"},
+ {id:"me",icon:"🙋",t:"Sobre mim",l:"My name is "+KN()+".|Meu nome é "+KN()+".;I am "+KA()[0]+" years old.|Eu tenho "+KA()[1]+" anos.;I live in Brazil.|Eu moro no Brasil.;I speak Portuguese.|Eu falo português.;I like pizza.|Eu gosto de pizza.;My favorite color is blue.|Minha cor favorita é azul.;I have a dog.|Eu tenho um cachorro.;I am a student.|Eu sou estudante."},
+ {id:"polite",icon:"🙏",t:"Educação",l:"Please.|Por favor.;Thank you very much.|Muito obrigado.;You're welcome.|De nada.;Excuse me.|Com licença.;I'm sorry.|Desculpe.;Can you help me?|Você pode me ajudar?;Can you repeat, please?|Pode repetir, por favor?;I don't understand.|Eu não entendo."},
+ {id:"school",icon:"🏫",t:"Na escola",l:"Open your book.|Abra o seu livro.;Can I go to the bathroom?|Posso ir ao banheiro?;I have a question.|Eu tenho uma pergunta.;What does this mean?|O que isso significa?;How do you say bola in English?|Como se diz bola em inglês?;Let's play together!|Vamos brincar juntos!;It's my turn.|É a minha vez.;I finished!|Terminei!"},
+ {id:"food",icon:"🍽️",t:"Comida",l:"I'm hungry.|Estou com fome.;I'm thirsty.|Estou com sede.;Can I have some water, please?|Pode me dar água, por favor?;This is delicious!|Isto está delicioso!;I don't like onions.|Eu não gosto de cebola.;What's for dinner?|O que tem para o jantar?;I would like a sandwich.|Eu gostaria de um sanduíche.;The check, please.|A conta, por favor."},
+ {id:"routine",icon:"⏰",t:"Rotina",l:"I wake up at seven.|Eu acordo às sete.;I brush my teeth.|Eu escovo os dentes.;I take a shower.|Eu tomo banho.;I have breakfast.|Eu tomo café da manhã.;I go to school.|Eu vou para a escola.;I do my homework.|Eu faço minha lição de casa.;I play video games.|Eu jogo videogame.;I go to bed at nine.|Eu vou dormir às nove."},
+ {id:"weather",icon:"🌦️",t:"O tempo",l:"What's the weather like?|Como está o tempo?;It's sunny.|Está ensolarado.;It's raining.|Está chovendo.;It's cold today.|Está frio hoje.;It's hot!|Está quente!;It's windy.|Está ventando.;Let's go to the beach!|Vamos à praia!;Take an umbrella.|Leve um guarda-chuva."},
+ {id:"travel",icon:"✈️",t:"Viagem",l:"Where is the bathroom?|Onde fica o banheiro?;How much is this?|Quanto custa isto?;I need a taxi.|Eu preciso de um táxi.;Where is the airport?|Onde fica o aeroporto?;I have a reservation.|Eu tenho uma reserva.;One ticket, please.|Um ingresso, por favor.;Turn left.|Vire à esquerda.;Go straight ahead.|Siga em frente."},
+ {id:"feel",icon:"💛",t:"Sentimentos",l:"I'm happy.|Estou feliz.;I'm tired.|Estou cansado.;I'm bored.|Estou entediado.;I'm excited!|Estou animado!;I'm scared.|Estou com medo.;I feel sick.|Estou me sentindo mal.;I'm proud of you.|Tenho orgulho de você.;Don't worry!|Não se preocupe!"}
+].map(c=>({...c,list:c.l.split(";").map(s=>{const [en,pt]=s.split("|");return {en,pt}})}));
+
+// Conversas com o Blip. Cada turno: b (Blip), bp (tradução), o: [inglês, português, reação?, reação pt?], free: aceita resposta livre falada
+const NICE=["That's great!","Ótimo!"];
+const CONVS = [
+ {id:"meet",icon:"👋",t:"Conhecendo o Blip",turns:[
+  {b:"Hi! I'm Blip. What's your name?",bp:"Oi! Eu sou o Blip. Qual é o seu nome?",free:1,fr:["Nice to meet you!","Prazer em te conhecer!"],o:[["My name is "+KN()+".","Meu nome é "+KN()+"."],["I'm "+KN()+".","Eu sou "+KN()+"."]]},
+  {b:"How old are you?",bp:"Quantos anos você tem?",free:1,fr:["Cool!","Legal!"],o:[["I'm "+KA()[0]+" years old.","Eu tenho "+KA()[1]+" anos."],["I'm "+KA()[0]+".","Eu tenho "+KA()[1]+"."]]},
+  {b:"Where do you live?",bp:"Onde você mora?",free:1,fr:["Wow! That's a nice place!","Uau! Que lugar legal!"],o:[["I live in Brazil.","Eu moro no Brasil.","Wow, Brazil is beautiful!","Uau, o Brasil é lindo!"],["I live in São Paulo.","Eu moro em São Paulo.","São Paulo is a big city!","São Paulo é uma cidade grande!"]]},
+  {b:"Do you speak English?",bp:"Você fala inglês?",o:[["Yes, a little.","Sim, um pouco.","Great! Let's practice together.","Ótimo! Vamos praticar juntos."],["No, not yet.","Não, ainda não.","Don't worry! I will help you.","Não se preocupe! Eu vou te ajudar."]]},
+  {b:"What's your favorite color?",bp:"Qual é a sua cor favorita?",free:1,fr:["That's a nice color!","Que cor bonita!"],o:[["My favorite color is blue.","Minha cor favorita é azul."],["I like red.","Eu gosto de vermelho."],["Green!","Verde!"]]}],
+  end:["It was great talking to you. See you soon!","Foi ótimo conversar com você. Até logo!"]},
+ {id:"pets",icon:"🐶",t:"Animais",turns:[
+  {b:"Do you have a pet?",bp:"Você tem um animal de estimação?",o:[["Yes, I have a dog.","Sim, eu tenho um cachorro.","Dogs are awesome!","Cachorros são demais!"],["Yes, I have a cat.","Sim, eu tenho um gato.","Cats are so cute!","Gatos são tão fofos!"],["No, I don't.","Não, eu não tenho.","Maybe one day!","Talvez um dia!"]]},
+  {b:"What animal do you like the most?",bp:"De qual animal você mais gosta?",free:1,fr:["Me too! I love animals.","Eu também! Eu amo animais."],o:[["I like lions.","Eu gosto de leões."],["I like monkeys.","Eu gosto de macacos."],["I like horses.","Eu gosto de cavalos."]]},
+  {b:"What does a dog say?",bp:"O que o cachorro fala?",o:[["Woof woof!","Au au!","Ha ha! That's right!","Ha ha! Isso mesmo!"],["Meow!","Miau!","No, that's a cat! A dog says woof woof!","Não, esse é o gato! O cachorro faz au au!"]]},
+  {b:"Can a fish fly?",bp:"Um peixe consegue voar?",o:[["No, it can't.","Não, não consegue.","Right! Fish can swim.","Certo! Peixes sabem nadar."],["Yes, it can.","Sim, consegue.","Hmm, no! Fish can swim, but they can't fly.","Hmm, não! Peixes nadam, mas não voam."]]},
+  {b:"Which animal is very big?",bp:"Qual animal é muito grande?",o:[["The elephant!","O elefante!","Yes! Elephants are huge!","Sim! Elefantes são enormes!"],["The mouse!","O rato!","No, a mouse is very small!","Não, o rato é bem pequeno!"]]}],
+  end:["You know a lot about animals. Bye bye!","Você sabe muito sobre animais. Tchau tchau!"]},
+ {id:"food",icon:"🍕",t:"Comida",turns:[
+  {b:"Are you hungry?",bp:"Você está com fome?",o:[["Yes, I'm very hungry!","Sim, estou com muita fome!","Let's eat something!","Vamos comer alguma coisa!"],["No, I'm not.","Não, não estou.","Ok! Maybe a snack?","Ok! Talvez um lanchinho?"]]},
+  {b:"What do you want to eat?",bp:"O que você quer comer?",free:1,fr:["Yummy!","Que delícia!"],o:[["I want pizza.","Eu quero pizza."],["I want a sandwich.","Eu quero um sanduíche."],["I want rice and beans.","Eu quero arroz e feijão."]]},
+  {b:"Do you like vegetables?",bp:"Você gosta de legumes?",o:[["Yes, I love carrots.","Sim, eu amo cenoura.","Carrots are good for your eyes!","Cenoura faz bem para os olhos!"],["Not really.","Não muito.","Try a little! They make you strong.","Experimente um pouquinho! Eles te deixam forte."]]},
+  {b:"What do you want to drink?",bp:"O que você quer beber?",free:1,fr:["Here you are!","Aqui está!"],o:[["Orange juice, please.","Suco de laranja, por favor."],["Water, please.","Água, por favor."],["Milk, please.","Leite, por favor."]]},
+  {b:"Do you want dessert?",bp:"Você quer sobremesa?",o:[["Yes! Ice cream, please.","Sim! Sorvete, por favor.","Chocolate or strawberry? I love both!","Chocolate ou morango? Eu amo os dois!"],["No, thank you.","Não, obrigado.","Ok, no problem!","Ok, sem problemas!"]]}],
+  end:["That was a delicious conversation! See you!","Essa foi uma conversa deliciosa! Até mais!"]},
+ {id:"school",icon:"🏫",t:"Escola",turns:[
+  {b:"Do you go to school?",bp:"Você vai à escola?",o:[["Yes, I do.","Sim, eu vou.","Cool! School is fun.","Legal! A escola é divertida."],["No, I don't.","Não, eu não vou.","Ok! You can learn with me.","Ok! Você pode aprender comigo."]]},
+  {b:"What's your favorite subject?",bp:"Qual é a sua matéria favorita?",free:1,fr:NICE,o:[["I like math.","Eu gosto de matemática."],["I like art.","Eu gosto de artes."],["I like P.E.","Eu gosto de educação física."]]},
+  {b:"Who is your best friend?",bp:"Quem é o seu melhor amigo?",free:1,fr:["Friends are the best!","Amigos são os melhores!"],o:[["My best friend is Pedro.","Meu melhor amigo é o Pedro."],["My best friend is Julia.","Minha melhor amiga é a Julia."]]},
+  {b:"What do you do at recess?",bp:"O que você faz no recreio?",free:1,fr:["Sounds fun!","Parece divertido!"],o:[["I play with my friends.","Eu brinco com meus amigos."],["I eat my snack.","Eu como meu lanche."]]},
+  {b:"Do you have homework today?",bp:"Você tem lição de casa hoje?",o:[["Yes, I do.","Sim, eu tenho.","Good luck! You can do it!","Boa sorte! Você consegue!"],["No, I don't.","Não, eu não tenho.","Yay! More time to play!","Eba! Mais tempo para brincar!"]]}],
+  end:["You are a great student. Bye!","Você é um ótimo aluno. Tchau!"]},
+ {id:"family",icon:"👨‍👩‍👧",t:"Família",turns:[
+  {b:"Do you have brothers or sisters?",bp:"Você tem irmãos ou irmãs?",o:[["I have one brother.","Eu tenho um irmão.","Nice! Do you play together?","Legal! Vocês brincam juntos?"],["I have a sister.","Eu tenho uma irmã.","Nice! Sisters are great.","Legal! Irmãs são ótimas."],["No, I'm an only child.","Não, eu sou filho único.","That's ok! You have me!","Tudo bem! Você tem a mim!"]]},
+  {b:"Who do you live with?",bp:"Com quem você mora?",free:1,fr:["That's lovely!","Que lindo!"],o:[["I live with my mom and dad.","Eu moro com minha mãe e meu pai."],["I live with my family.","Eu moro com a minha família."]]},
+  {b:"What does your dad like to do?",bp:"O que o seu pai gosta de fazer?",free:1,fr:["Cool!","Legal!"],o:[["He likes to play soccer.","Ele gosta de jogar futebol."],["He likes to cook.","Ele gosta de cozinhar."],["He likes to build things.","Ele gosta de construir coisas."]]},
+  {b:"What does your mom like to do?",bp:"O que a sua mãe gosta de fazer?",free:1,fr:["How nice!","Que legal!"],o:[["She likes to read.","Ela gosta de ler."],["She likes to dance.","Ela gosta de dançar."],["She likes to travel.","Ela gosta de viajar."]]},
+  {b:"Do you love your family?",bp:"Você ama a sua família?",o:[["Yes, very much!","Sim, muito!","Family is the best!","Família é tudo!"]]}],
+  end:["Give your family a big hug from me!","Dê um abraço bem grande na sua família por mim!"]},
+ {id:"routine",icon:"⏰",t:"Rotina",turns:[
+  {b:"What time do you wake up?",bp:"Que horas você acorda?",free:1,fr:["Good morning, early bird!","Bom dia, madrugador!"],o:[["I wake up at seven.","Eu acordo às sete."],["I wake up at six thirty.","Eu acordo às seis e meia."]]},
+  {b:"What do you have for breakfast?",bp:"O que você come no café da manhã?",free:1,fr:["Yummy!","Hmm, gostoso!"],o:[["I have milk and bread.","Eu tomo leite com pão."],["I have fruit.","Eu como fruta."],["I have cereal.","Eu como cereal."]]},
+  {b:"What do you do in the afternoon?",bp:"O que você faz à tarde?",free:1,fr:NICE,o:[["I play with my toys.","Eu brinco com meus brinquedos."],["I do my homework.","Eu faço minha lição."],["I watch TV.","Eu assisto TV."]]},
+  {b:"Do you take a shower at night?",bp:"Você toma banho à noite?",o:[["Yes, I do.","Sim, eu tomo.","Very good! Clean and fresh!","Muito bem! Limpinho e cheiroso!"],["No, I take a shower in the morning.","Não, eu tomo banho de manhã.","Ok! That's good too.","Ok! Isso também é bom."]]},
+  {b:"What time do you go to bed?",bp:"Que horas você vai dormir?",free:1,fr:["Sleep well!","Durma bem!"],o:[["I go to bed at nine.","Eu vou dormir às nove."],["I go to bed at eight.","Eu vou dormir às oito."]]}],
+  end:["Great job talking about your day! Good night!","Muito bem falando sobre o seu dia! Boa noite!"]},
+ {id:"shop",icon:"🛍️",t:"Na loja",turns:[
+  {b:"Hello! Can I help you?",bp:"Olá! Posso te ajudar?",o:[["Yes, please. I'm looking for a T-shirt.","Sim, por favor. Estou procurando uma camiseta.","Sure! We have many T-shirts.","Claro! Temos muitas camisetas."],["I'm just looking, thanks.","Só estou olhando, obrigado.","Ok! Let me know if you need help. Do you like this T-shirt?","Ok! Me avise se precisar. Você gosta desta camiseta?"]]},
+  {b:"What size are you?",bp:"Qual é o seu tamanho?",o:[["Small.","Pequeno."],["Medium.","Médio."],["Large.","Grande."]],fr:["Ok, let me check.","Ok, deixa eu ver."]},
+  {b:"What color do you want?",bp:"Qual cor você quer?",free:1,fr:["Good choice!","Boa escolha!"],o:[["Blue, please.","Azul, por favor."],["Black, please.","Preto, por favor."]]},
+  {b:"Here it is. Do you want to try it on?",bp:"Aqui está. Você quer experimentar?",o:[["Yes, please.","Sim, por favor.","The fitting room is over there.","O provador é ali."],["No, thank you.","Não, obrigado.","No problem!","Sem problemas!"]]},
+  {b:"It's twenty dollars.",bp:"São vinte dólares.",o:[["Here you are.","Aqui está.","Thank you! Have a nice day!","Obrigado! Tenha um bom dia!"],["That's expensive!","Está caro!","Ok, it's on sale: fifteen dollars!","Ok, está em promoção: quinze dólares!"]]}],
+  end:["Thanks for shopping with us. Bye!","Obrigado por comprar conosco. Tchau!"]},
+ {id:"rest",icon:"🍔",t:"No restaurante",turns:[
+  {b:"Good evening! A table for how many?",bp:"Boa noite! Mesa para quantas pessoas?",o:[["A table for two, please.","Uma mesa para dois, por favor."],["For four, please.","Para quatro, por favor."]],fr:["Follow me, please.","Me acompanhe, por favor."]},
+  {b:"Here's the menu. What would you like to drink?",bp:"Aqui está o cardápio. O que você gostaria de beber?",free:1,fr:["Coming right up!","Já vai sair!"],o:[["A soda, please.","Um refrigerante, por favor."],["Water, please.","Água, por favor."]]},
+  {b:"Are you ready to order?",bp:"Está pronto para pedir?",free:1,fr:["Excellent choice!","Excelente escolha!"],o:[["I'd like a burger and fries.","Eu gostaria de um hambúrguer com batata frita."],["I'd like the chicken salad.","Eu gostaria da salada de frango."]]},
+  {b:"How is your food?",bp:"Como está a sua comida?",o:[["It's delicious!","Está delicioso!","I'm so happy you like it!","Fico feliz que tenha gostado!"],["It's a little cold.","Está um pouco fria.","Oh, I'm sorry! I'll bring you another one.","Ah, desculpe! Vou trazer outro."]]},
+  {b:"Would you like anything else?",bp:"Deseja mais alguma coisa?",o:[["The check, please.","A conta, por favor.","Here you go.","Aqui está."],["No, thank you.","Não, obrigado.","Ok! Enjoy!","Ok! Aproveite!"]]}],
+  end:["Thank you for coming! See you next time!","Obrigado pela visita! Até a próxima!"]},
+ {id:"airport",icon:"✈️",t:"No aeroporto",turns:[
+  {b:"Good morning. Passport, please.",bp:"Bom dia. Passaporte, por favor.",o:[["Here you are.","Aqui está.","Thank you.","Obrigado."]]},
+  {b:"Where are you going?",bp:"Para onde você vai?",free:1,fr:["Have a great trip!","Faça uma ótima viagem!"],o:[["I'm going to New York.","Eu vou para Nova York."],["I'm going to London.","Eu vou para Londres."],["I'm going to Orlando.","Eu vou para Orlando."]]},
+  {b:"How long will you stay?",bp:"Quanto tempo você vai ficar?",free:1,fr:["Ok.","Ok."],o:[["One week.","Uma semana."],["Two weeks.","Duas semanas."]]},
+  {b:"Do you have any bags to check?",bp:"Você tem malas para despachar?",o:[["Yes, one bag.","Sim, uma mala.","Please put it here.","Por favor, coloque aqui."],["No, just this backpack.","Não, só esta mochila.","Perfect.","Perfeito."]]},
+  {b:"Window or aisle seat?",bp:"Assento na janela ou no corredor?",o:[["Window, please.","Janela, por favor.","Great! You can see the clouds.","Ótimo! Você vai ver as nuvens."],["Aisle, please.","Corredor, por favor.","Here is your boarding pass.","Aqui está seu cartão de embarque."]]}],
+  end:["Your gate is number twelve. Have a nice flight!","Seu portão é o número doze. Boa viagem!"]},
+ {id:"weekend",icon:"🌦️",t:"Tempo e fim de semana",turns:[
+  {b:"What's the weather like today?",bp:"Como está o tempo hoje?",free:1,fr:["I see!","Entendi!"],o:[["It's sunny.","Está ensolarado.","Great! Let's play outside!","Ótimo! Vamos brincar lá fora!"],["It's raining.","Está chovendo.","Let's stay inside and play a game.","Vamos ficar em casa e jogar um jogo."],["It's cold.","Está frio.","Put on a jacket!","Coloque uma jaqueta!"]]},
+  {b:"What do you like to do on weekends?",bp:"O que você gosta de fazer no fim de semana?",free:1,fr:["That sounds fun!","Parece divertido!"],o:[["I like to go to the park.","Eu gosto de ir ao parque."],["I like to play video games.","Eu gosto de jogar videogame."],["I like to visit my grandparents.","Eu gosto de visitar meus avós."]]},
+  {b:"Do you like the beach?",bp:"Você gosta de praia?",o:[["Yes, I love the beach!","Sim, eu amo a praia!","Me too! Sand castles are awesome!","Eu também! Castelos de areia são demais!"],["Not really.","Não muito.","Ok! Maybe the mountains?","Ok! Talvez as montanhas?"]]},
+  {b:"Do you want to go to the park on Saturday?",bp:"Você quer ir ao parque no sábado?",o:[["Yes, let's go!","Sim, vamos!","Yay! It's a plan!","Eba! Combinado!"],["Sorry, I can't.","Desculpe, eu não posso.","Maybe next time!","Quem sabe na próxima!"]]}],
+  end:["Have a great weekend!","Tenha um ótimo fim de semana!"]},
+ {id:"doctor",icon:"🩺",t:"No médico",turns:[
+  {b:"Hello. What's the matter?",bp:"Olá. O que você está sentindo?",o:[["I have a headache.","Estou com dor de cabeça."],["I have a stomachache.","Estou com dor de barriga."],["I have a fever.","Estou com febre."]],fr:["Oh, I'm sorry to hear that.","Ah, sinto muito."]},
+  {b:"How long have you felt like this?",bp:"Há quanto tempo você está assim?",free:1,fr:["I see.","Entendi."],o:[["Since yesterday.","Desde ontem."],["For two days.","Há dois dias."]]},
+  {b:"Are you taking any medicine?",bp:"Você está tomando algum remédio?",o:[["Yes, I am.","Sim, estou.","Ok, keep taking it."],["No, I'm not.","Não, não estou.","Ok."]]},
+  {b:"Drink lots of water and rest. Do you have any questions?",bp:"Beba bastante água e descanse. Você tem alguma pergunta?",o:[["No, thank you, doctor.","Não, obrigado, doutor.","You're welcome. Get well soon!","De nada. Melhoras!"],["Can I go to school tomorrow?","Posso ir à escola amanhã?","If you feel better, yes!","Se você melhorar, sim!"]]}],
+  end:["Feel better soon!","Melhoras!"]},
+ {id:"dir",icon:"🗺️",t:"Pedindo direções",turns:[
+  {b:"Excuse me, can I help you?",bp:"Com licença, posso te ajudar?",o:[["Yes, where is the bank?","Sim, onde fica o banco?"],["Where is the supermarket?","Onde fica o supermercado?"],["Where is the bus stop?","Onde fica o ponto de ônibus?"]],fr:["It's near here.","Fica perto daqui."]},
+  {b:"Go straight and turn left. Do you understand?",bp:"Siga em frente e vire à esquerda. Você entendeu?",o:[["Yes, thank you!","Sim, obrigado!","You're welcome!","De nada!"],["Can you repeat, please?","Pode repetir, por favor?","Sure! Go straight and turn left.","Claro! Siga em frente e vire à esquerda."]]},
+  {b:"Are you walking or driving?",bp:"Você está a pé ou de carro?",o:[["I'm walking.","Estou a pé.","It's a five minute walk.","São cinco minutos a pé."],["I'm driving.","Estou de carro.","It's very close by car.","É bem perto de carro."]]},
+  {b:"Is this your first time here?",bp:"É a sua primeira vez aqui?",o:[["Yes, it is.","Sim, é.","Welcome to our city!","Bem-vindo à nossa cidade!"],["No, I live here.","Não, eu moro aqui.","Oh, nice!","Ah, legal!"]]}],
+  end:["Have a nice day!","Tenha um bom dia!"]}
+];
+
+// Perguntas e respostas: pergunta|tradução|resposta|tradução
+const QA = `What's your name?|Qual é o seu nome?|My name is Lucas.|Meu nome é Lucas.
+How old are you?|Quantos anos você tem?|I'm nine years old.|Eu tenho nove anos.
+Where do you live?|Onde você mora?|I live in Brazil.|Eu moro no Brasil.
+How are you?|Como você está?|I'm fine, thanks.|Estou bem, obrigado.
+What's the weather like?|Como está o tempo?|It's sunny today.|Está ensolarado hoje.
+What's your favorite food?|Qual é sua comida favorita?|I love pizza.|Eu amo pizza.
+What color is the sky?|De que cor é o céu?|It's blue.|É azul.
+What time is it?|Que horas são?|It's three o'clock.|São três horas.
+Do you have a pet?|Você tem um animal de estimação?|Yes, I have a cat.|Sim, eu tenho um gato.
+Can you swim?|Você sabe nadar?|Yes, I can.|Sim, eu sei.
+What day is today?|Que dia é hoje?|Today is Monday.|Hoje é segunda-feira.
+Where is the bathroom?|Onde fica o banheiro?|It's on the left.|Fica à esquerda.
+How much is this?|Quanto custa isto?|It's five dollars.|Custa cinco dólares.
+What do you want to drink?|O que você quer beber?|Orange juice, please.|Suco de laranja, por favor.
+Who is your best friend?|Quem é seu melhor amigo?|My best friend is Pedro.|Meu melhor amigo é o Pedro.
+What's your favorite animal?|Qual é seu animal favorito?|I like elephants.|Eu gosto de elefantes.
+How many brothers do you have?|Quantos irmãos você tem?|I have two brothers.|Eu tenho dois irmãos.
+When is your birthday?|Quando é seu aniversário?|It's in October.|É em outubro.
+What do you do on weekends?|O que você faz no fim de semana?|I play soccer.|Eu jogo futebol.
+Are you hungry?|Você está com fome?|Yes, I'm very hungry.|Sim, estou com muita fome.
+What's your mother's name?|Qual é o nome da sua mãe?|Her name is Maria.|O nome dela é Maria.
+What does your father do?|O que o seu pai faz?|He is an engineer.|Ele é engenheiro.
+Why are you sad?|Por que você está triste?|Because I lost my toy.|Porque eu perdi meu brinquedo.
+Where are you going?|Para onde você vai?|I'm going to school.|Eu vou para a escola.
+What are you doing?|O que você está fazendo?|I'm reading a book.|Estou lendo um livro.
+How do you go to school?|Como você vai para a escola?|I go by bus.|Eu vou de ônibus.
+What time do you wake up?|Que horas você acorda?|I wake up at seven.|Eu acordo às sete.
+Can you help me?|Você pode me ajudar?|Sure, no problem!|Claro, sem problemas!
+Do you like ice cream?|Você gosta de sorvete?|Yes, I love it!|Sim, eu amo!
+What's this?|O que é isto?|It's a pencil.|É um lápis.`.split("\n").map(l=>{const [q,qp,a,ap]=l.split("|");return {q,qp,a,ap}});
+
+const PRAISE=[["Great job!","Muito bem!"],["Awesome!","Incrível!"],["Well done!","Muito bem!"],["Super!","Super!"],["You did it!","Você conseguiu!"],["Excellent!","Excelente!"],["Fantastic!","Fantástico!"]];
+const TRYAGAIN=[["Try again!","Tente de novo!"],["Oops! Try again!","Opa! Tente de novo!"],["Almost! One more time!","Quase! Mais uma vez!"]];
+
+/* ======================= ARMAZENAMENTO ======================= */
+function load(k,d){try{const v=localStorage.getItem("blip_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem("blip_"+k,JSON.stringify(v))}catch(e){}}
+let ST={stars:load("stars",0),ptHelp:load("ptHelp",true),showPt:load("showPt",true),done:load("done",{})};
+function addStars(n){ST.stars+=n;save("stars",ST.stars);const s=document.querySelector(".stars");if(s)s.textContent="⭐ "+ST.stars}
+function markDone(k){ST.done[k]=1;save("done",ST.done)}
+
+/* ======================= VOZ ======================= */
+const IS_APP = location.protocol==="file:" && /Android/i.test(navigator.userAgent);
+function nat(cmd,arg){try{return window.prompt(cmd,arg==null?"":String(arg))}catch(e){return ""}}
+let SEQ=0, curUtter=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function later(fn,ms){const my=SEQ;setTimeout(()=>{if(my===SEQ)fn()},ms)}
+function est(t,mode){const n=t.length;return mode==="slow"?700+n*120:mode==="pt"?450+n*70:500+n*78}
+function setTalk(on){document.querySelectorAll(".blip").forEach(b=>b.classList.toggle("talk",on))}
+let enVoice=null,ptVoice=null;
+function pickVoices(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;ptVoice=vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+if(!IS_APP&&"speechSynthesis" in window){pickVoices();speechSynthesis.onvoiceschanged=pickVoices}
+// fala um texto; mode: say (inglês), slow (inglês devagar), pt (português). onProg(fração 0..1)
+function speak(text,mode="say",onProg){
+ const my=SEQ;
+ if(mode==="pt"&&!ST.ptHelp)return Promise.resolve(true);
+ return new Promise(async res=>{
+  const d=est(text,mode),t0=Date.now();
+  setTalk(true);
+  let tick=null;
+  if(onProg){tick=setInterval(()=>{onProg(Math.min(.98,(Date.now()-t0)/d))},90)}
+  const finish=()=>{if(tick)clearInterval(tick);if(onProg&&my===SEQ)onProg(1);if(my===SEQ)setTalk(false);res(my===SEQ)};
+  if(IS_APP){
+   nat(mode,text);
+   let started=false;
+   while(my===SEQ){
+    await sleep(130);
+    const b=nat("busy","");
+    const el=Date.now()-t0;
+    if(b==="1")started=true;
+    if((started&&b!=="1")||(!started&&el>1600)||el>d*3+3000)break;
+   }
+   finish();
+  }else if("speechSynthesis" in window){
+   const u=new SpeechSynthesisUtterance(text);
+   u.lang=mode==="pt"?"pt-BR":"en-US";const v=mode==="pt"?ptVoice:enVoice;if(v)u.voice=v;
+   u.rate=mode==="slow"?.6:mode==="pt"?1.05:.9;u.pitch=1.1;
+   let done=false;const end=()=>{if(!done){done=true;finish()}};
+   u.onend=end;u.onerror=end;setTimeout(end,d*2.5+2500);
+   curUtter=u;speechSynthesis.speak(u);
+  }else{setTimeout(finish,d)}
+ });
+}
+async function sayAll(parts){const my=SEQ;for(const p of parts){if(my!==SEQ)return false;await speak(p[1],p[0],p[2]);if(my!==SEQ)return false;await sleep(180)}return my===SEQ}
+function stopAll(){SEQ++;setTalk(false);if(IS_APP)nat("stop","");else if("speechSynthesis" in window)speechSynthesis.cancel();if(curRec){try{curRec.abort()}catch(e){}curRec=null}clearTimeout(curTo);curListen=null;setListenUI(null)}
+// ===== reconhecimento de voz dentro do app (sem janela do Google) =====
+let curListen=null,curRec=null,curTo=null;
+window.onHeard=function(arr){const r=curListen;curListen=null;if(r)r({list:Array.isArray(arr)?arr:[]})};
+window.onListenError=function(code){const r=curListen;curListen=null;if(r)r({list:[],err:code})};
+window.onListenState=function(s){if(curListen)setListenUI(s)};
+function setListenUI(s){let b=document.getElementById("lb");if(!b)return;
+ if(!s){b.className="";return}
+ b.className="on "+s;b.innerHTML=s==="speech"?"🗣️ Ouvindo…":s==="end"?"⏳ Pensando…":"🎤 Fale agora!"}
+function listenOnce(hint){
+ return new Promise(res=>{
+  let done=false;const fin=r=>{if(done)return;done=true;clearTimeout(curTo);if(curListen===fin)curListen=null;res(r)};
+  clearTimeout(curTo);curTo=setTimeout(()=>{if(IS_APP)nat("stoplisten","");if(curRec){try{curRec.abort()}catch(e){}curRec=null}fin({list:[],err:6})},12000);
+  curListen=fin;setListenUI("ready");
+  if(IS_APP){nat("listen",hint||"");return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){fin({list:[],err:99});return}
+  const r=new SR();curRec=r;r.lang="en-US";r.maxAlternatives=5;r.interimResults=false;
+  let got=false;
+  r.onspeechstart=()=>window.onListenState("speech");
+  r.onresult=e=>{got=true;const a=[];for(const alt of e.results[0])a.push(alt.transcript);fin({list:a})};
+  r.onerror=e=>{got=true;fin({list:[],err:e.error==="not-allowed"?9:e.error==="no-speech"?6:7})};
+  r.onend=()=>{if(!got)fin({list:[],err:6})};
+  try{r.start()}catch(e){fin({list:[],err:8})}
+ });
+}
+// escuta por pelo menos ~4,5 s antes de considerar silêncio. Retorna lista (vazia = silêncio) ou null (sem microfone)
+async function listen(hint){
+ const my=SEQ,t0=Date.now();
+ while(true){
+  const r=await listenOnce(hint);
+  if(my!==SEQ)return [];
+  if(r.list&&r.list.length){setListenUI(null);return r.list}
+  if(r.err===9){setListenUI(null);micMsg("Permita o uso do microfone para o app (o celular vai perguntar).");return null}
+  if(r.err===99){setListenUI(null);micMsg("Reconhecimento de voz indisponível neste aparelho.");return null}
+  if(Date.now()-t0>=4500){setListenUI(null);return []}
+  await sleep(r.err===8||r.err===5?400:150);
+  if(my!==SEQ)return [];
+ }
+}
+function micMsg(t){const s=document.getElementById("sc")||document.getElementById("hd");if(s)s.textContent="🎤 "+t}
+// Turno de voz: fala, abre o microfone sozinho, corrige e repete
+async function voiceTurn(o){
+ const my=SEQ;
+ if(o.prompt&&!(await sayAll(o.prompt)))return;
+ let tries=0,sil=0;
+ while(my===SEQ){
+  await sleep(350);if(my!==SEQ)return;
+  if(o.micEl)o.micEl.classList.add("on");
+  const h=await listen(o.hint);
+  if(o.micEl)o.micEl.classList.remove("on");
+  if(my!==SEQ||h===null)return;
+  if(!h.length){sil++;
+   if(sil>=2){if(o.onSilence)o.onSilence();return}
+   if(!(await sayAll(o.silence||[["say","I can't hear you. Try again!"]])))return;continue}
+  sil=0;
+  const r=o.judge(h);
+  if(r!==null&&r!==false&&r!==undefined){await o.onOk(h,r);return}
+  tries++;
+  if(tries>=(o.max||3)){if(o.onGiveUp)await o.onGiveUp(h);return}
+  if(o.onBad)await o.onBad(h,tries);
+  if(my!==SEQ)return;
+ }
+}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;if(a===b)return 1;if((" "+a+" ").includes(" "+b+" "))return .97;return 1-lev(a,b)/Math.max(a.length,b.length)}
+function wordScore(heard,target){const tw=norm(target).split(" ").filter(Boolean),hw=new Set(norm(heard).split(" "));if(!tw.length)return 0;let k=0;tw.forEach(w=>{if(hw.has(w))k++;else if([...hw].some(h=>h.length>2&&sim(h,w)>.75))k+=.7});return k/tw.length}
+function bestScore(list,target){let b=0;(list||[]).forEach(h=>{b=Math.max(b,sim(h,target),wordScore(h,target))});return b}
+
+/* ======================= SONS / EFEITOS ======================= */
+let AC=null;
+function tone(freqs,dur=.12,type="sine",vol=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;freqs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur*.8})}catch(e){}}
+const sndOk=()=>tone([660,880,1320],.13,"triangle");
+const sndBad=()=>tone([220,180],.18,"square",.07);
+const sndTap=()=>tone([520],.06,"sine",.08);
+function confetti(n=26){const fx=document.getElementById("fx");const em=["⭐","🎉","✨","🌟","🎈","💛"];for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent=em[i%em.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";s.style.fontSize=(28+Math.random()*30)+"px";fx.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ======================= DESENHOS ======================= */
+/* ======================= BLIP (mascote em pixel art) ======================= */
+const MG=(function(){
+ const C={H:'#2a1b14',h:'#46302a',S:'#f0c3a2',s:'#dca484',W:'#ffffff',E:'#3a2316',P:'#f0a090',M:'#9a3a32',T:'#ffffff',w:'#f4f4f2',g:'#d9d9d6',R:'#1e88e5',K:'#d61f26',G:'#2fbf4a',D:'#1f9438',Z:'#3a3a3a',z:'#e8e8e8',O:'#5a1a18'};
+ const HEAD=['HHHHHHHHHHHHHHHH','HHHHHhHHHHHHhHHH','HHHHHHHHHHHHHHHH','HHhHHHHHHHHHHHhH','HHHHHHHHHHHHHHHH','HHHHHHHHHHHHHHHH','HHHSHHHSSHHHSHHH','HSSSSSSSSSSSSSSH','HSSSSSSSSSSSSSSH','HSWEESSSSSSEEWSH','SSWEESSSSSSEEWSS','SSPSSSSssSSSSPSS','SSSSMTTTTTTMSSSS','SSSSSMTTTTMSSSSS','SSSSSSMMMMSSSSSS','SSSSSSSSSSSSSSSS'];
+ const OPEN=HEAD.slice(0,12).concat(['SSSSMTTTTTTMSSSS','SSSSMOOPPOOMSSSS','SSSSSMOOOOMSSSSS','SSSSSSMMMMSSSSSS']);
+ const BLINK=HEAD.slice(0,9).concat(['HSSSSSSSSSSSSSSH','SSEEESSSSSSEEESS']).concat(HEAD.slice(11));
+ function shirt(){const r=[];for(let j=0;j<24;j++){let x;if(j>=7&&j<=9)x='R'.repeat(16);else if(j===10)x='w'.repeat(16);else if(j>=11&&j<=13)x='K'.repeat(16);else if(j===23)x='g'.repeat(16);else x='w'.repeat(16);if(j===0)x='wwwwwSSSSSSwwwww';if(j===1)x='wwwwwwSSSSwwwwww';if(j===2)x='wwwwwwwggwwwwwww';r.push(x)}return r}
+ const arm=t=>Array.from({length:24},(_,j)=>j<6?'wwwwwwww':j===6?t.repeat(8):j>=21?'ssssssss':'SSSSSSSS');
+ function leg(seed){let a=seed;const rnd=()=>{a=(a*9301+49297)%233280;return a/233280};return Array.from({length:24},(_,j)=>{if(j>=22)return j===23?'zzzzzzzz':'ZZZZZZZZ';let r='';for(let i=0;i<8;i++)r+=rnd()<0.22?'D':'G';return r})}
+ function draw(x,grid,ox,oy){for(let j=0;j<grid.length;j++)for(let i=0;i<grid[j].length;i++){const c=C[grid[j][i]];if(c){x.fillStyle=c;x.fillRect(ox+i,oy+j,1,1)}}}
+ function sprite(head){const c=document.createElement('canvas');c.width=32;c.height=64;const x=c.getContext('2d');draw(x,head,8,0);draw(x,shirt(),8,16);draw(x,arm('R'),0,16);draw(x,arm('K'),24,16);draw(x,leg(7),8,40);draw(x,leg(19),16,40);return c.toDataURL()}
+ function face(head){const c=document.createElement('canvas');c.width=16;c.height=16;draw(c.getContext('2d'),head,0,0);return c.toDataURL()}
+ const SAD=HEAD.slice(0,12).concat(['SSSSSSSSSSSSSSSS','SSSSSSMMMMSSSSSS','SSSSSMSSSSMSSSSS','SSSSSSSSSSSSSSSS']);
+ const YUCK=HEAD.slice(0,9).concat(['HSHHSSSSSSSSHHSH','SSSEESSSSSSEESSS','SSPSSSSssSSSSPSS','SSSSMMMMMMMMSSSS','SSSSSSMPPMSSSSSS','SSSSSSSPPSSSSSSS','SSSSSSSSSSSSSSSS']);
+ const SLEEP=BLINK.slice(0,12).concat(['SSSSSSSSSSSSSSSS','SSSSSSSMMSSSSSSS','SSSSSSSMMSSSSSSS','SSSSSSSSSSSSSSSS']);
+ return {idle:sprite(HEAD),open:sprite(OPEN),blink:sprite(BLINK),sad:sprite(SAD),yuck:sprite(YUCK),sleep:sprite(SLEEP),face:face(HEAD),faceOpen:face(OPEN),HEAD:HEAD,C:C};
+})();
+function blipSVG(cls="",mood="idle"){return `<div class="blip ${cls}"><img class="f0" src="${MG[mood]||MG.idle}" alt="Blip"><img class="fb" src="${MG.blink}" alt=""><img class="f1" src="${MG.open}" alt=""></div>`}
+function faceHTML(sz=42){return `<div class="blip face" style="width:${sz}px;height:${sz}px"><img class="f0" src="${MG.face}" alt="Blip"><img class="f1" src="${MG.faceOpen}" alt=""></div>`}
+function shapeSVG(s){const f="#ff7a45",st="#d9541f";const m={
+ circle:`<circle cx="50" cy="50" r="40" fill="${f}" stroke="${st}" stroke-width="4"/>`,
+ square:`<rect x="12" y="12" width="76" height="76" rx="4" fill="#3d8bff" stroke="#1d5fd0" stroke-width="4"/>`,
+ triangle:`<polygon points="50,8 92,88 8,88" fill="#2fbf4a" stroke="#1d8f33" stroke-width="4" stroke-linejoin="round"/>`,
+ star:`<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" fill="#ffc531" stroke="#e0a000" stroke-width="4" stroke-linejoin="round"/>`,
+ heart:`<path d="M50 88 C10 60 6 32 26 20 C40 12 50 24 50 30 C50 24 60 12 74 20 C94 32 90 60 50 88Z" fill="#ff4d6d" stroke="#d62845" stroke-width="4"/>`,
+ rectangle:`<rect x="6" y="26" width="88" height="48" rx="4" fill="#8e44d6" stroke="#6a2bab" stroke-width="4"/>`,
+ oval:`<ellipse cx="50" cy="50" rx="44" ry="28" fill="#00b8d9" stroke="#008aa6" stroke-width="4"/>`,
+ diamond:`<polygon points="50,6 90,50 50,94 10,50" fill="#ff6fb5" stroke="#d6408a" stroke-width="4" stroke-linejoin="round"/>`};
+ return `<svg class="shape" viewBox="0 0 100 100">${m[s]||""}</svg>`}
+function pic(it){
+ if(it.type==="color")return `<div class="swatch" style="background:${it.e}"></div>`;
+ if(it.type==="shape")return shapeSVG(it.e);
+ if(it.type==="count"){const n=+it.e;const sz=n<=2?.62:n<=4?.42:n<=6?.32:.27;return `<div class="count" style="font-size:${sz}em">${Array(n).fill("<span>🍎</span>").join("")}</div>`}
+ return `<span class="emo">${it.e}</span>`}
+
+/* ======================= NAVEGAÇÃO ======================= */
+const APP=document.getElementById("app");
+const HIST=[];
+function go(fn){stopAll();HIST.push(fn);fn()}
+function goBack(){stopAll();if(HIST.length>1){HIST.pop();HIST[HIST.length-1]()}else if(IS_APP){nat("exit","")}}
+window.goBack=goBack;
+function goHome(){stopAll();HIST.length=0;go(scHome)}
+function topbar(title,opts={}){return `<div class="top">${opts.noback?"":`<button class="ib" data-a="back">⬅️</button>`}<h1>${title}</h1>${opts.right||`<div class="stars">⭐ ${ST.stars}</div>`}</div>`}
+function render(html){APP.innerHTML=html;APP.querySelectorAll('[data-a="back"]').forEach(b=>b.onclick=()=>{sndTap();goBack()});APP.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=()=>{sndTap();goHome()})}
+const on=(sel,fn)=>APP.querySelectorAll(sel).forEach(el=>el.addEventListener("click",e=>fn(el,e)));
+
+/* ======================= TELA INICIAL ======================= */
+function scHome(){
+ render(`<div class="top"><div style="width:54px"></div><h1>HeGu Inglês Kids</h1><div class="stars">⭐ ${ST.stars}</div></div>
+ <div class="body">
+  <div class="blipwrap" id="hb">${blipSVG("big",petMood(petGet()))}</div>
+  <div class="tiles"><button class="tile hot" id="games"><span class="ti">🎮</span>Jogos</button><button class="tile hot" id="pet"><span class="ti">${faceHTML(62)}</span>Cuidar do Blip</button></div>
+  <button class="btn homebtn" id="kid"><span class="ico">🧸</span><div><b>Pequenos</b><span>Nível 0 · só imagens e voz<br>(para quem ainda não lê)</span></div></button>
+  <button class="btn homebtn" id="adv"><span class="ico">💬</span><div><b>Conversas</b><span>Frases, diálogos e perguntas<br>com o texto acompanhando</span></div></button>
+  <button class="btn homebtn" id="cfg" style="padding:12px 18px"><span class="ico" style="font-size:40px">⚙️</span><div><b style="font-size:20px">Ajustes</b><span>Ajuda em português, tradução</span></div></button>
+ </div>`);
+ on("#kid",()=>{sndTap();go(scKidTopics)});
+ on("#adv",()=>{sndTap();go(scAdv)});
+ on("#cfg",()=>{sndTap();go(scCfg)});
+ on("#games",()=>{sndTap();go(scGames)});
+ on("#pet",()=>{sndTap();go(scPet)});
+ on("#hb",()=>sayAll([["say","Hi! I'm Blip! Let's learn English!"],["pt","Oi! Eu sou o Blip! Vamos aprender inglês!"]]));
+ later(()=>sayAll([["say","Hello, friend! I'm Blip!"]]),400);
+}
+function scCfg(){
+ render(topbar("Ajustes")+`<div class="body">
+ <div class="toggle">Ajuda falada em português<button class="sw ${ST.ptHelp?"on":""}" id="t1"></button></div>
+ <div class="toggle">Mostrar tradução nas conversas<button class="sw ${ST.showPt?"on":""}" id="t2"></button></div>
+ <div class="toggle">Criança: ${kesc(KN())}${KAGE()?", "+KAGE()+" anos":""}<button class="btn" id="kidcfg" style="font-size:16px;padding:10px 14px">Trocar</button></div>
+ <div class="toggle">Zerar estrelas e progresso<button class="btn" id="rz" style="font-size:16px;padding:10px 14px">Zerar</button></div>
+ <div class="note">Dica: no nível Pequenos, toque nas figuras para ouvir de novo. Nos exercícios de voz o microfone abre sozinho depois que o Blip fala (aparece "🎤 Fale agora!" embaixo). Na primeira vez o celular pede permissão para usar o microfone.</div>
+ </div>`);
+ on("#t1",el=>{ST.ptHelp=!ST.ptHelp;save("ptHelp",ST.ptHelp);el.classList.toggle("on",ST.ptHelp)});
+ on("#t2",el=>{ST.showPt=!ST.showPt;save("showPt",ST.showPt);el.classList.toggle("on",ST.showPt)});
+ on("#kidcfg",()=>kidSetup(false));
+ on("#rz",()=>{if(confirm("Zerar estrelas e progresso?")){ST.stars=0;ST.done={};save("stars",0);save("done",{});scCfg()}});
+}
+
+/* ======================= NÍVEL 0 (PEQUENOS) ======================= */
+function scKidTopics(){
+ render(topbar("🧸")+`<div class="body"><div class="grid">${KID.map((t,i)=>`<button class="card" data-i="${i}">${t.type==="color"?`<span class="emo">🎨</span>`:`<span class="emo">${t.icon}</span>`}${ST.done["k_"+t.id]?'<span class="badge">⭐</span>':""}</button>`).join("")}</div></div>`);
+ on(".card",el=>{const t=KID[+el.dataset.i];sndTap();go(()=>scKidActs(t))});
+ sayAll([["pt","Escolha uma figura!"],["say","Choose a picture!"]]);
+}
+function scKidActs(t){
+ render(topbar(`<span style="font-size:40px">${t.icon}</span>`)+`<div class="body center">
+  <div class="blipwrap">${blipSVG()}</div>
+  <div class="grid3" style="width:100%;max-width:520px">
+   <button class="card" id="a1"><span class="emo">👀</span>${ST.done["k_"+t.id+"_l"]?'<span class="badge">⭐</span>':""}</button>
+   <button class="card" id="a2"><span class="emo">👆</span>${ST.done["k_"+t.id+"_f"]?'<span class="badge">⭐</span>':""}</button>
+   <button class="card" id="a3"><span class="emo">🎤</span>${ST.done["k_"+t.id+"_s"]?'<span class="badge">⭐</span>':""}</button>
+  </div></div>`);
+ on("#a1",()=>{sndTap();go(()=>scKidLearn(t,0))});
+ on("#a2",()=>{sndTap();go(()=>scKidFind(t))});
+ on("#a3",()=>{sndTap();go(()=>scKidSay(t))});
+ sayAll([["say",t.en+"!"],["pt","Vamos aprender: "+t.pt.toLowerCase()+"! Olhe, toque ou fale!"]]);
+}
+// 👀 Aprender: figura grande, Blip fala a palavra
+function scKidLearn(t,i){
+ const it=t.items[i];
+ render(topbar(`<span style="font-size:36px">👀</span>`)+`<div class="body center">
+  <div class="dots">${t.items.map((_,k)=>`<i class="${k<i?"done":k===i?"on":""}"></i>`).join("")}</div>
+  <div class="blipwrap">${blipSVG("sm")}</div>
+  <button class="card bigpic" id="pic">${pic(it)}</button>
+  <div class="row">
+   <button class="round" id="prev" ${i===0?'style="visibility:hidden"':""}>⬅️</button>
+   <button class="round" id="slow">🐢</button>
+   <button class="round mic" id="mic" style="width:90px;height:90px;font-size:44px">🎤</button>
+   <button class="round" id="next">➡️</button>
+  </div><div class="score" id="sc"></div></div>`);
+ const play=()=>sayAll([["say",it.en+"!"],["pt",it.pt],["say",it.en]]);
+ on("#pic",el=>{el.classList.remove("ok");void el.offsetWidth;el.classList.add("ok");stopAll();play()});
+ on("#slow",()=>{stopAll();speak(it.en,"slow")});
+ on("#prev",()=>{stopAll();HIST[HIST.length-1]=()=>scKidLearn(t,i-1);scKidLearn(t,i-1)});
+ on("#next",()=>{stopAll();if(i+1<t.items.length){HIST[HIST.length-1]=()=>scKidLearn(t,i+1);scKidLearn(t,i+1)}else{markDone("k_"+t.id+"_l");markDone("k_"+t.id);addStars(3);kidCele(t)}});
+ on("#mic",el=>{stopAll();const sc=document.getElementById("sc");voiceTurn({micEl:el,hint:it.en,max:2,
+  judge:h=>bestScore(h,it.en)>=.6||null,
+  onOk:async h=>{sndOk();confetti(14);addStars(1);sc.textContent="⭐ "+h[0];await sayAll([["say",rnd(PRAISE)[0]]])},
+  onBad:async h=>{sndBad();sc.textContent="🙂 "+h[0];await sayAll([["say","Say: "+it.en],["slow",it.en]])},
+  onGiveUp:async h=>{sc.textContent="🙂 "+h[0];await sayAll([["say","Good try! "+it.en+"!"]])},
+  silence:[["say","Say: "+it.en+"!"]],onSilence:()=>{sc.textContent="👆 🎤"}})});
+ later(play,250);
+}
+function kidCele(t){
+ render(topbar("🎉")+`<div class="body center"><div class="cele">🏆</div><div class="blipwrap">${blipSVG("big")}</div>
+ <div class="row"><button class="round" id="again">🔁</button><button class="round" data-a="home">🏠</button><button class="round" id="more">➡️</button></div></div>`);
+ confetti(40);sndOk();
+ on("#again",()=>{goBack()});
+ on("#more",()=>{goBack()});
+ sayAll([["say",rnd(PRAISE)[0]+" You are a star!"],["pt","Parabéns! Você ganhou estrelas!"]]);
+}
+const PLURAL=new Set(["grapes","cherries","eyes","pants","shoes","socks","glasses"]);
+function whereQ(t,it){const pl=PLURAL.has(it.en);const art=(t.type==="color"||t.type==="count"||t.id==="feelings"||t.id==="actions")?"":"the ";
+ if(t.id==="feelings"||t.id==="actions")return "Find: "+it.en+"!";
+ if(t.type==="count")return "Find "+it.en+"!";
+ return (pl?"Where are ":"Where is ")+art+it.en+"?"}
+function thatIs(t,it){if(t.type==="color"||t.type==="count"||t.id==="feelings"||t.id==="actions"||PLURAL.has(it.en)){return (PLURAL.has(it.en)?"Those are ":"That's ")+it.en+"."}return "That's "+(/^[aeiou]/i.test(it.en)?"an ":"a ")+it.en+"."}
+// 👆 Encontre: "Where is the dog?"
+function scKidFind(t){
+ const order=shuffle(t.items).slice(0,Math.min(6,t.items.length));let r=0,miss=0,score=0;
+ function round(){
+  if(r>=order.length){markDone("k_"+t.id+"_f");markDone("k_"+t.id);addStars(score);kidCele(t);return}
+  const target=order[r];const opts=shuffle([target,...shuffle(t.items.filter(x=>x!==target)).slice(0,3)]);miss=0;
+  render(topbar(`<span style="font-size:36px">👆</span>`)+`<div class="body center">
+   <div class="dots">${order.map((_,k)=>`<i class="${k<r?"done":k===r?"on":""}"></i>`).join("")}</div>
+   <div class="blipwrap" id="bl">${blipSVG()}<button class="round" id="rep" style="width:64px;height:64px;font-size:30px">🔊</button></div>
+   <div class="grid2" style="width:100%;max-width:460px">${opts.map((o,k)=>`<button class="card" data-k="${k}" style="font-size:76px">${pic(o)}</button>`).join("")}</div></div>`);
+  const ask=()=>sayAll([["say",whereQ(t,target)],["slow",target.en]]);
+  on("#rep",()=>{stopAll();ask()});on("#bl .blip",()=>{stopAll();ask()});
+  let locked=false;
+  on(".card",async el=>{if(locked)return;const o=opts[+el.dataset.k];stopAll();
+   if(o===target){locked=true;el.classList.add("ok");sndOk();confetti(12);if(miss===0)score++;
+    APP.querySelectorAll(".card").forEach(c=>{if(c!==el)c.classList.add("dim")});
+    await sayAll([["say",rnd(PRAISE)[0]],["say",target.en+"!"]]);r++;later(round,300)}
+   else{miss++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");sndBad();await sayAll([["say",thatIs(t,o)],["pt",o.pt+"."],["say",whereQ(t,target)]])}});
+  later(ask,250);
+ }
+ round();
+}
+// 🎤 Fale: figura + microfone
+function scKidSay(t){
+ const order=shuffle(t.items).slice(0,Math.min(6,t.items.length));let r=0,score=0;
+ function round(){
+  if(r>=order.length){markDone("k_"+t.id+"_s");markDone("k_"+t.id);addStars(score);kidCele(t);return}
+  const it=order[r];
+  render(topbar(`<span style="font-size:36px">🎤</span>`)+`<div class="body center">
+   <div class="dots">${order.map((_,k)=>`<i class="${k<r?"done":k===r?"on":""}"></i>`).join("")}</div>
+   <div class="blipwrap">${blipSVG("sm")}</div>
+   <button class="card bigpic" id="pic" style="width:min(64vw,280px);height:min(64vw,280px);font-size:min(38vw,170px)">${pic(it)}</button>
+   <div class="row"><button class="round" id="rep">🔊</button><button class="round mic" id="mic">🎤</button><button class="round" id="skip">⏭️</button></div>
+   <div class="score" id="sc"></div></div>`);
+  const mic=document.getElementById("mic"),sc=document.getElementById("sc");
+  const next=()=>{r++;later(round,300)};
+  const run=mode=>{stopAll();voiceTurn({micEl:mic,hint:it.en,max:3,
+   prompt:mode==="first"?[["say",it.en+"!"],["pt","Fale comigo:"],["say","Say: "+it.en+"!"]]:mode==="short"?[["say","Say: "+it.en+"!"]]:null,
+   judge:h=>bestScore(h,it.en)>=.6||null,
+   onOk:async()=>{sndOk();confetti(18);score++;sc.textContent="⭐⭐⭐";await sayAll([["say",rnd(PRAISE)[0]]]);next()},
+   onBad:async h=>{sndBad();sc.textContent="🙂 "+h[0];await sayAll([["say",rnd(TRYAGAIN)[0]],["slow",it.en]])},
+   onGiveUp:async()=>{sndOk();sc.textContent="⭐";await sayAll([["say","Good try! "+it.en+"!"]]);next()},
+   silence:[["say","I can't hear you! Say: "+it.en+"!"]],
+   onSilence:()=>{sc.textContent="👆 🎤"}})};
+  on("#rep",()=>run("first"));on("#pic",()=>run("short"));on("#mic",()=>run("none"));
+  on("#skip",()=>{stopAll();r++;round()});
+  later(()=>run("first"),250);
+ }
+ round();
+}
+
+/* ======================= NÍVEL AVANÇADO ======================= */
+function scAdv(){
+ render(topbar("Conversas")+`<div class="body">
+  <div class="blipwrap">${blipSVG("sm")}<div class="bubble">Let's talk! 😄<div class="pt" style="font-size:15px">Vamos conversar!</div></div></div>
+  <div class="list">
+  <button class="item" id="m1"><span class="i">🗣️</span><div>Frases<small>Ouça, leia e repita · nível 1</small></div></button>
+  <button class="item" id="m2"><span class="i">💬</span><div>Conversas com o Blip<small>Diálogos com respostas · nível 2</small></div></button>
+  <button class="item" id="m3"><span class="i">❓</span><div>Perguntas e respostas<small>Qual é a resposta certa? · nível 3</small></div></button>
+  </div></div>`);
+ on("#m1",()=>{sndTap();go(scPhraseCats)});
+ on("#m2",()=>{sndTap();go(scConvList)});
+ on("#m3",()=>{sndTap();go(scQA)});
+ speak("Let's talk!");
+}
+// texto com palavras destacadas enquanto fala
+function wordsHTML(text){return text.split(/\s+/).map((w,i)=>`<span class="w" data-w="${i}">${esc(w)}</span>`).join(" ")}
+function karaoke(container){const ws=[...container.querySelectorAll(".w")];const lens=ws.map(w=>w.textContent.length+2);const tot=lens.reduce((a,b)=>a+b,0);
+ return f=>{let acc=0,idx=ws.length-1;for(let i=0;i<ws.length;i++){acc+=lens[i];if(acc/tot>=f){idx=i;break}}ws.forEach((w,i)=>{w.classList.toggle("hl",f<1&&i===idx);w.classList.toggle("said",f<1&&i<idx)})}}
+function scPhraseCats(){
+ render(topbar("Frases")+`<div class="body list">${PHRASES.map((c,i)=>`<button class="item" data-i="${i}"><span class="i">${c.icon}</span><div>${c.t}<small>${c.list.length} frases</small></div>${ST.done["p_"+c.id]?'<span class="chk">⭐</span>':""}</button>`).join("")}</div>`);
+ on(".item",el=>{sndTap();const c=PHRASES[+el.dataset.i];go(()=>scPhrase(c,0))});
+}
+function scPhrase(c,i){
+ const p=c.list[i];
+ render(topbar(c.icon+" "+c.t)+`<div class="body center">
+  <div class="dots">${c.list.map((_,k)=>`<i class="${k<i?"done":k===i?"on":""}"></i>`).join("")}</div>
+  <div class="blipwrap">${blipSVG()}</div>
+  <div class="bubble" style="width:100%;max-width:520px;text-align:center;padding:20px" id="bb"><div class="en" id="tx">${wordsHTML(p.en)}</div>${ST.showPt?`<div class="pt">${esc(p.pt)}</div>`:""}</div>
+  <div class="row" style="gap:8px"><button class="round" id="prev" style="width:60px;height:60px;font-size:28px;${i===0?"visibility:hidden":""}">⬅️</button><button class="round" id="play" style="width:60px;height:60px;font-size:28px">🔊</button><button class="round" id="slow" style="width:60px;height:60px;font-size:28px">🐢</button><button class="round mic" id="mic" style="width:84px;height:84px;font-size:40px">🎤</button><button class="round" id="next" style="width:60px;height:60px;font-size:28px">➡️</button></div>
+  <div class="score" id="sc" style="color:#fff"></div></div>`);
+ const kk=karaoke(document.getElementById("tx")),mic=document.getElementById("mic"),sc=document.getElementById("sc");
+ const goI=k=>{stopAll();HIST[HIST.length-1]=()=>scPhrase(c,k);scPhrase(c,k)};
+ const finish=()=>{stopAll();markDone("p_"+c.id);addStars(3);confetti(30);sndOk();speak("Great job! You finished!");goBack()};
+ const show=(h,pct)=>{sc.innerHTML=`${pct>=75?"⭐⭐⭐":pct>=50?"⭐⭐":"⭐"} ${pct}%<div style="font-size:16px;opacity:.9">Ouvi: “${esc(h[0])}”</div>`};
+ const run=mode=>{stopAll();voiceTurn({micEl:mic,hint:p.en,max:3,
+  prompt:mode==="slow"?[["slow",p.en,kk]]:mode==="none"?null:[["say",p.en,kk]],
+  judge:h=>{const pct=Math.round(bestScore(h,p.en)*100);show(h,pct);return pct>=75?pct:null},
+  onOk:async()=>{sndOk();confetti(14);addStars(1);await sayAll([["say",rnd(PRAISE)[0]]]);await sleep(500);if(i+1<c.list.length)goI(i+1);else finish()},
+  onBad:async(h)=>{sndBad();await sayAll([["say","Listen:"],["slow",p.en,kk]])},
+  onGiveUp:async()=>{await sayAll([["say","Good try! Tap the arrow for the next one."]])},
+  silence:[["say","I can't hear you. Repeat:"],["say",p.en,kk]],
+  onSilence:()=>{sc.textContent="👆 Toque no 🎤 para falar"}})};
+ on("#play",()=>run("say"));on("#slow",()=>run("slow"));on("#tx",()=>run("say"));on("#mic",()=>run("none"));
+ on("#prev",()=>goI(i-1));
+ on("#next",()=>{if(i+1<c.list.length)goI(i+1);else finish()});
+ later(()=>run("say"),250);
+}
+function scConvList(){
+ render(topbar("Conversas")+`<div class="body list">${CONVS.map((c,i)=>`<button class="item" data-i="${i}"><span class="i">${c.icon}</span><div>${c.t}<small>${esc(c.turns[0].b)}</small></div>${ST.done["c_"+c.id]?'<span class="chk">⭐</span>':""}</button>`).join("")}</div>`);
+ on(".item",el=>{sndTap();go(()=>scConv(CONVS[+el.dataset.i]))});
+}
+function scConv(c){
+ let ti=0,stars=0,busy=false;
+ render(topbar(c.icon+" "+c.t,{right:`<button class="ib" id="ptb" style="font-size:18px;font-weight:900">PT</button>`})+`
+  <div class="chat ${ST.showPt?"":"hidept"}" id="chat"></div>
+  <div class="answers" id="ans"></div>`);
+ const chat=document.getElementById("chat"),ans=document.getElementById("ans");
+ on("#ptb",()=>{ST.showPt=!ST.showPt;save("showPt",ST.showPt);chat.classList.toggle("hidept",!ST.showPt)});
+ function addMsg(en,pt,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");
+  d.innerHTML=me?`<div class="b"><div class="en">${esc(en)}</div>${pt?`<div class="pt">${esc(pt)}</div>`:""}</div><div class="av">🙂</div>`
+   :`<div class="av">${faceHTML(42)}</div><div class="b"><div class="en">${wordsHTML(en)} <button class="say">🔊</button></div>${pt?`<div class="pt">${esc(pt)}</div>`:""}</div>`;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  if(!me){const kk=karaoke(d.querySelector(".en"));d.querySelector(".say").onclick=()=>{if(!busy){stopAll();speak(en,"say",kk).then(ok=>{if(ok&&curT)listenTurn(curT)})}};return kk}}
+ async function botSay(en,pt){const kk=addMsg(en,pt,false);await sleep(150);return await speak(en,"say",kk)}
+ let curT=null;
+ async function turn(){
+  curT=null;
+  if(ti>=c.turns.length){
+   ans.innerHTML="";await botSay(c.end[0],c.end[1]);
+   markDone("c_"+c.id);addStars(stars+2);confetti(36);sndOk();
+   ans.innerHTML=`<div class="heard">⭐ Conversa completa! +${stars+2} estrelas</div><div class="ansrow"><button class="opt" id="again" style="text-align:center">🔁 De novo</button><button class="opt" id="back2" style="text-align:center">📋 Outras</button></div>`;
+   document.getElementById("again").onclick=()=>{stopAll();scConv(c)};document.getElementById("back2").onclick=()=>goBack();return}
+  const T=c.turns[ti];ans.innerHTML="";
+  busy=true;const ok=await botSay(T.b,T.bp);busy=false;if(!ok)return;
+  showOpts(T);listenTurn(T);
+ }
+ function showOpts(T){
+  curT=T;
+  ans.innerHTML=`<div class="heard" id="hd">Fale a resposta 🎤 ou toque numa delas</div>
+   ${T.o.map((o,k)=>`<div class="ansrow" style="margin-bottom:9px"><button class="opt" data-k="${k}">${esc(o[0])}<small>${ST.showPt?esc(o[1]):"&nbsp;"}</small></button><button class="micbtn" data-l="${k}" style="width:48px;height:48px;font-size:22px;background:#fff">🔊</button></div>`).join("")}
+   <div class="ansrow"><button class="micbtn" id="mic" style="width:100%;border-radius:20px;height:58px;font-size:22px;font-weight:900;font-family:inherit">🎤 Responder falando</button></div>`;
+  ans.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{stopAll();speak(T.o[+b.dataset.l][0],"slow").then(ok=>{if(ok)listenTurn(T)})});
+  ans.querySelectorAll(".opt[data-k]").forEach(b=>b.onclick=()=>answer(T,+b.dataset.k,null));
+  document.getElementById("mic").onclick=()=>{stopAll();listenTurn(T)};
+ }
+ function listenTurn(T){
+  const hd=document.getElementById("hd"),mic=document.getElementById("mic");if(!hd)return;
+  voiceTurn({micEl:mic,hint:T.b,max:3,
+   judge:h=>{let bi=-1,bs=0;T.o.forEach((o,k)=>{const s=bestScore(h,o[0]);if(s>bs){bs=s;bi=k}});if(bs>=.55)return {k:bi};if(T.free)return {k:-1};return null},
+   onOk:async(h,r)=>{stars++;sndOk();answer(T,r.k,h[0])},
+   onBad:async h=>{sndBad();hd.textContent="Ouvi: “"+h[0]+"” — tente uma das respostas 👆";await sayAll([["say","Hmm, can you try again?"]])},
+   onGiveUp:async()=>{hd.textContent="Toque numa resposta 👆 e ouça como se fala";await sayAll([["say","Tap an answer!"]])},
+   silence:[["say","I'm listening! "+T.b]],
+   onSilence:()=>{hd.textContent="Toque no 🎤 para falar ou escolha uma resposta"}});
+ }
+ async function answer(T,k,heard){
+  stopAll();ans.innerHTML="";curT=null;
+  const o=k>=0?T.o[k]:null;
+  if(heard){addMsg(heard.charAt(0).toUpperCase()+heard.slice(1),o&&norm(heard)===norm(o[0])?o[1]:"",true)}
+  else{addMsg(o[0],o[1],true);busy=true;await speak(o[0],"say");busy=false}
+  let r=o&&o[2]?[o[2],o[3]]:T.fr||null;
+  if(r){busy=true;const ok=await botSay(r[0],r[1]);busy=false;if(!ok)return}
+  ti++;turn();
+ }
+ later(turn,300);
+}
+function scQA(){
+ const qs=shuffle(QA).slice(0,10);let qi=0,score=0;
+ function q(){
+  if(qi>=qs.length){addStars(score);markDone("qa");confetti(36);sndOk();
+   render(topbar("Resultado")+`<div class="body center"><div class="cele">${score>=8?"🏆":score>=5?"🥈":"💪"}</div><div class="bubble" style="text-align:center;font-size:26px">${score} / ${qs.length}<div class="pt">${score>=8?"Excelente!":score>=5?"Muito bem!":"Continue praticando!"}</div></div><div class="row"><button class="round" id="again">🔁</button><button class="round" data-a="home">🏠</button></div></div>`);
+   on("#again",()=>{HIST[HIST.length-1]=scQA;scQA()});speak(score>=8?"Excellent!":"Well done! Keep practicing!");return}
+  const Q=qs[qi];const wrong=shuffle(QA.filter(x=>x!==Q)).slice(0,2);const opts=shuffle([Q,...wrong]);let tries=0;
+  render(topbar("❓ "+(qi+1)+" / "+qs.length)+`<div class="body">
+   <div class="blipwrap">${blipSVG("sm")}<div class="bubble" style="flex:1"><div class="en" id="tx">${wordsHTML(Q.q)}</div>${ST.showPt?`<div class="pt">${esc(Q.qp)}</div>`:""}</div></div>
+   <div class="row" style="margin:4px 0 14px"><button class="round" id="rep" style="width:64px;height:64px;font-size:30px">🔊</button><button class="round" id="slow" style="width:64px;height:64px;font-size:30px">🐢</button></div>
+   <div id="op">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.a)}<small>${ST.showPt?esc(o.ap):"&nbsp;"}</small></button>`).join("")}</div>
+   <button class="micbtn" id="mic" style="width:100%;border-radius:20px;height:58px;font-size:22px;font-weight:900;font-family:inherit;margin-top:6px">🎤 Responder falando</button>
+   <div class="heard" id="hd"></div></div>`);
+  const kk=karaoke(document.getElementById("tx")),mic=document.getElementById("mic"),hd=document.getElementById("hd");
+  let locked=false;
+  const run=mode=>{stopAll();voiceTurn({micEl:mic,hint:Q.q,max:3,
+   prompt:mode==="none"?null:mode==="again"?[["say","Hmm, no. "+rnd(TRYAGAIN)[0]],["say",Q.q,kk]]:[[mode,Q.q,kk]],
+   judge:h=>{hd.textContent="Ouvi: “"+h[0]+"”";let bi=-1,bs=0;opts.forEach((o,k)=>{const s=bestScore(h,o.a);if(s>bs){bs=s;bi=k}});return bs>=.55?{k:bi}:null},
+   onOk:async(h,r)=>{pick(r.k,APP.querySelectorAll(".opt")[r.k])},
+   onBad:async()=>{sndBad();await sayAll([["say","Can you try again?"]])},
+   onGiveUp:async()=>{hd.textContent="Toque na resposta certa 👆";await sayAll([["say","Tap the right answer!"]])},
+   silence:[["say","I can't hear you. "+Q.q]],
+   onSilence:()=>{hd.textContent="Toque no 🎤 para falar ou escolha uma resposta"}})};
+  async function pick(k,btn){if(locked)return;const o=opts[k];stopAll();
+   if(o===Q){locked=true;btn.classList.add("ok");sndOk();if(tries===0)score++;await sayAll([["say",Q.a],["say",rnd(PRAISE)[0]]]);qi++;later(q,400)}
+   else{tries++;btn.classList.remove("bad");void btn.offsetWidth;btn.classList.add("bad");sndBad();run("again")}}
+  APP.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
+  on("#rep",()=>run("say"));on("#slow",()=>run("slow"));on("#tx",()=>run("say"));on("#mic",()=>run("none"));
+  later(()=>run("say"),300);
+ }
+ q();
+}
+
+/* ======================= v1.3: JOGOS E CUIDAR DO MINIGU ======================= */
+function gameSay(text,mode="say"){
+ if(mode==="pt"&&!ST.ptHelp)return;
+ if(IS_APP){nat("stop","");nat(mode,text)}
+ else if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=mode==="pt"?"pt-BR":"en-US";const v=mode==="pt"?ptVoice:enVoice;if(v)u.voice=v;u.rate=mode==="slow"?.6:.95;u.pitch=1.1;speechSynthesis.speak(u)}
+ setTalk(true);clearTimeout(gameSay.t);gameSay.t=setTimeout(()=>setTalk(false),est(text,mode));
+}
+const sndPop=()=>tone([900,1500],.06,"square",.07);
+const sndChomp=()=>{tone([170,120],.07,"square",.1);setTimeout(()=>tone([190,130],.07,"square",.1),160);setTimeout(()=>tone([170,120],.07,"square",.1),320)};
+const sndYuck=()=>tone([420,330,250,160],.13,"sawtooth",.08);
+const sndSplash=()=>tone([620,820,540,900,700,980],.07,"sine",.08);
+const sndLull=()=>tone([523,659,784,659,523,392,523],.38,"sine",.06);
+function setMood(root,m){const el=(root||document).querySelector(".blip .f0");if(el)el.src=MG[m]||MG.idle}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function art(n){return (/^[aeiou]/i.test(n)?"an ":"a ")+n}
+function gameEnd(stars){
+ addStars(stars);confetti(40);sndOk();
+ const again=HIST[HIST.length-1];
+ render(topbar("🎉")+`<div class="body center"><div class="cele">🏆</div><div class="blipwrap">${blipSVG("big")}</div>
+  <div class="bubble" style="font-size:28px;text-align:center">⭐ +${stars}</div>
+  <div class="row"><button class="round" id="again">🔁</button><button class="round" data-a="back">⬅️</button><button class="round" data-a="home">🏠</button></div></div>`);
+ on("#again",()=>{stopAll();again()});
+ sayAll([["say",rnd(PRAISE)[0]+" You got "+stars+" stars!"],["pt","Você ganhou "+stars+" estrelas!"]]);
+}
+// ---------- menu de jogos ----------
+function scGames(){
+ render(topbar(`<span style="font-size:36px">🎮</span>`)+`<div class="body center"><div class="blipwrap">${blipSVG()}</div>
+  <div class="grid3" style="width:100%;max-width:520px">
+   <button class="card" id="g1"><span class="emo">🎈</span>${ST.done.g_bal?'<span class="badge">⭐</span>':""}</button>
+   <button class="card" id="g2"><span class="emo">🃏</span>${ST.done.g_mem?'<span class="badge">⭐</span>':""}</button>
+   <button class="card" id="g3"><span class="emo">🍽️</span>${ST.done.g_feed?'<span class="badge">⭐</span>':""}</button>
+  </div></div>`);
+ on("#g1",()=>{sndTap();go(scBalloon)});on("#g2",()=>{sndTap();go(scMemory)});on("#g3",()=>{sndTap();go(scFeed)});
+ sayAll([["say","Let's play a game!"],["pt","Escolha um jogo!"]]);
+}
+// ---------- 🎈 estoura balões ----------
+const BCOL=["#ff5a6e","#3d8bff","#ffc531","#2fbf4a","#a066ff","#ff8a3d","#ff6fb5","#20c5d8"];
+function scBalloon(){
+ const T=rnd(KID.filter(t=>t.type!=="count"));
+ const targets=shuffle(T.items).slice(0,5);let ti=0,hits=0,score=0,done=false;
+ render(topbar(`<span style="font-size:34px">🎈</span>`)+`<div class="bfield" id="bf">
+  <div class="bhud"><div class="blipwrap" style="margin:0">${blipSVG("sm")}</div><div class="tgt" id="tg"></div><button class="round" id="rep" style="width:58px;height:58px;font-size:26px">🔊</button></div>
+  <div class="bprog" id="bp"></div></div>`);
+ const bf=document.getElementById("bf"),tg=document.getElementById("tg"),bp=document.getElementById("bp");
+ const my=SEQ,list=[];let last=0,spawnT=1;
+ const tgt=()=>targets[ti];
+ const q=it=>T.type==="color"?"Pop the "+it.en+" balloon!":(T.id==="feelings"||T.id==="actions")?"Pop: "+it.en+"!":"Pop the "+it.en+"!";
+ function prog(){bp.innerHTML=targets.map((_,k)=>k<ti?"⭐":k===ti?["⚪","🟡","🟠"][hits]||"🟠":"⚪").join("")}
+ function ask(){const it=tgt();tg.innerHTML=pic(it);prog();gameSay(q(it))}
+ function spawn(){
+  const w=bf.clientWidth,h=bf.clientHeight;
+  const it=Math.random()<.42?tgt():rnd(T.items);
+  const el=document.createElement("button");el.className="balloon";
+  el.style.background=T.type==="color"?it.e:rnd(BCOL);
+  if(T.type==="color"&&it.e==="#ffffff")el.style.boxShadow="inset -10px -12px 0 rgba(0,0,0,.13),0 0 0 3px #ddd";
+  el.innerHTML=T.type==="color"?"":pic(it);
+  const b={el,it,x:10+Math.random()*Math.max(10,w-116),y:h+20,sp:(55+ti*10+Math.random()*35),wob:Math.random()*6.28,dead:false};
+  el.style.left=b.x+"px";el.style.top=b.y+"px";
+  el.addEventListener("pointerdown",e=>{e.preventDefault();pop(b)});
+  bf.appendChild(el);list.push(b);
+ }
+ function boom(b,emoji){const s=document.createElement("div");s.className="boom";s.textContent=emoji;s.style.left=(b.x+24)+"px";s.style.top=(b.y+20)+"px";bf.appendChild(s);setTimeout(()=>s.remove(),700)}
+ function pop(b){
+  if(b.dead||done)return;b.dead=true;b.el.classList.add("pop");setTimeout(()=>b.el.remove(),300);
+  if(b.it===tgt()){sndPop();boom(b,"💥");score++;hits++;
+   if(hits>=3){hits=0;ti++;
+    if(ti>=targets.length){done=true;markDone("g_bal");later(()=>gameEnd(Math.max(3,Math.round(score/3))),900);gameSay("Great job! All done!");return}
+    sndOk();gameSay(rnd(PRAISE)[0]);later(ask,1300);prog()}
+   else{prog();gameSay(rnd(["Pop!","Yes!","Good!"])+" "+b.it.en+"!")}}
+  else{sndBad();boom(b,"❌");gameSay(thatIs(T,b.it)+" "+q(tgt()))}
+ }
+ function loop(now){
+  if(SEQ!==my||done)return;
+  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+  spawnT-=dt;if(spawnT<=0){spawn();spawnT=.85+Math.random()*.6}
+  for(let i=list.length-1;i>=0;i--){const b=list[i];if(b.dead){list.splice(i,1);continue}
+   b.y-=b.sp*dt;b.wob+=dt*2;b.el.style.top=b.y+"px";b.el.style.left=(b.x+Math.sin(b.wob)*10)+"px";
+   if(b.y<-150){b.el.remove();list.splice(i,1)}}
+  requestAnimationFrame(loop);
+ }
+ on("#rep",()=>gameSay(q(tgt())));
+ later(()=>{ask();requestAnimationFrame(loop)},250);
+}
+// ---------- 🃏 memória ----------
+function scMemory(){
+ const T=rnd(KID.filter(t=>t.type!=="count"));const items=shuffle(T.items).slice(0,6);
+ const cards=shuffle([...items,...items]);let open=[],matched=0,lock=false,moves=0;
+ render(topbar(`<span style="font-size:34px">🃏</span>`)+`<div class="body center"><div class="blipwrap">${blipSVG("sm")}</div>
+  <div class="mgrid">${cards.map((it,k)=>`<button class="mcard" data-k="${k}"><div class="mback"><img src="${MG.face}" alt=""></div><div class="mfront">${pic(it)}</div></button>`).join("")}</div></div>`);
+ on(".mcard",el=>{
+  if(lock||el.classList.contains("flip"))return;const it=cards[+el.dataset.k];
+  el.classList.add("flip");sndTap();gameSay(it.en);open.push([el,it]);
+  if(open.length<2)return;
+  lock=true;moves++;const [a,b]=open;open=[];
+  if(a[1]===b[1]){later(()=>{a[0].classList.add("done");b[0].classList.add("done");sndOk();confetti(10);gameSay("Match! "+cap(it.en)+"!");matched++;lock=false;
+    if(matched===items.length){markDone("g_mem");later(()=>gameEnd(moves<=10?5:moves<=14?4:3),1600)}},600)}
+  else later(()=>{a[0].classList.remove("flip");b[0].classList.remove("flip");lock=false},1200);
+ });
+ sayAll([["say","Find the pairs!"],["pt","Encontre os pares iguais!"]]);
+}
+// ---------- 🍽️ dar comida ao Blip ----------
+const FOODS="🍦|ice cream;🎂|cake;🍎|apple;🍌|banana;🍕|pizza;🥕|carrot;🍉|watermelon;🍪|cookie;🥛|milk;🍇|grapes;🍓|strawberry;🍞|bread;🧀|cheese;🍔|hamburger;🍿|popcorn;🍩|donut;🌽|corn;🍐|pear;🍊|orange;🍰|cake".split(";").map(s=>{const [e,n]=s.split("|");return {e,n,food:1}});
+const NOFOOD="💻|computer;📱|phone;🧦|sock;👟|shoe;🔑|key;📖|book;📺|TV;⏰|clock;🧸|teddy bear;⚽|ball;✏️|pencil;🔨|hammer;🚗|car;☂️|umbrella;🎸|guitar;🧼|soap;🖥️|computer;🎮|video game".split(";").map(s=>{const [e,n]=s.split("|");return {e,n,food:0}});
+function petGet(){let p=load("pet",null)||{food:60,fun:60,clean:60,energy:70,t:Date.now()};
+ const h=Math.max(0,(Date.now()-p.t)/3.6e6);p.food=Math.max(0,p.food-h*8);p.fun=Math.max(0,p.fun-h*6);p.clean=Math.max(0,p.clean-h*4);p.energy=Math.max(0,p.energy-h*5);p.t=Date.now();save("pet",p);return p}
+function petAdd(k,v){const p=petGet();p[k]=Math.max(0,Math.min(100,p[k]+v));save("pet",p);return p}
+function petMood(p){if(p.energy<25)return "sleep";if(p.food<30||p.fun<25||p.clean<20)return "sad";return "idle"}
+function scFeed(){
+ const TOTAL=22;let spawned=0,eaten=0,hearts=3,done=false,okPass=0,spawnT=1.2;
+ render(topbar(`<span style="font-size:34px">🍽️</span>`,{right:`<div class="stars" id="fsc">😋 0</div>`})+`<div class="feed" id="fd">
+  <div class="fhud"><span id="hearts">❤️❤️❤️</span><div class="hbar"><i id="hbi"></i></div></div>
+  <div class="fminigu" id="fm">${blipSVG("")}<div class="fbub" id="fbub"></div></div>
+  <div class="belt"></div>
+  <div class="fhint">👆 comida → Blip &nbsp; 🚫 💻📱🧦</div></div>`);
+ const fd=document.getElementById("fd"),fm=document.getElementById("fm"),fb=document.getElementById("fbub"),list=[],my=SEQ;let last=0;
+ const upd=()=>{document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🤍".repeat(3-hearts);document.getElementById("hbi").style.width=Math.min(100,eaten/14*100)+"%";document.getElementById("fsc").textContent="😋 "+eaten};
+ let moodT=null;const mood=(m,ms)=>{setMood(fm,m);clearTimeout(moodT);if(ms)moodT=setTimeout(()=>setMood(fm,"idle"),ms)};
+ const bub=(t,ms)=>{fb.textContent=t;fb.classList.add("on");clearTimeout(bub.t);bub.t=setTimeout(()=>fb.classList.remove("on"),ms||1200)};
+ const flt=(t,x,y)=>{const s=document.createElement("div");s.className="float";s.textContent=t;s.style.left=x+"px";s.style.top=y+"px";fd.appendChild(s);setTimeout(()=>s.remove(),950)};
+ function spawn(){
+  spawned++;const it=Math.random()<.36?rnd(NOFOOD):rnd(FOODS);
+  const el=document.createElement("button");el.className="fitem";el.textContent=it.e;
+  const b={el,it,x:fd.clientWidth+10,y:fd.clientHeight-70-24-78-4,sp:70+spawned*3.2,dead:false};
+  el.style.left=b.x+"px";el.style.top=b.y+"px";
+  el.addEventListener("pointerdown",e=>{e.preventDefault();give(b)});
+  fd.appendChild(el);list.push(b);
+ }
+ function give(b){
+  if(b.dead||done)return;b.dead=true;
+  const fr=fm.getBoundingClientRect(),dr=fd.getBoundingClientRect();
+  const mx=fr.left-dr.left+fr.width/2-39,my2=fr.top-dr.top+fr.height*.2-39;
+  b.el.classList.add("fly");b.el.style.left=mx+"px";b.el.style.top=my2+"px";
+  setTimeout(()=>{b.el.remove();
+   if(b.it.food){eaten++;sndChomp();mood("open",900);fm.classList.remove("shake2");bub(rnd(["😋","💛","✨"]),900);flt("+1",mx+60,my2);
+    petAdd("food",5);gameSay("Yummy! "+cap(b.it.n)+"!");upd();
+    if(eaten===14){confetti(20);gameSay("I'm full! Thank you!")}}
+   else{hearts--;sndYuck();mood("yuck",1500);fm.classList.remove("shake2");void fm.offsetWidth;fm.classList.add("shake2");bub("🤢",1500);
+    gameSay("Yuck! "+cap(art(b.it.n))+"? I can't eat that!");upd();
+    if(hearts<=0)finish()}
+  },400);
+ }
+ function passed(b){
+  b.dead=true;b.el.classList.add("gone");setTimeout(()=>b.el.remove(),320);
+  if(b.it.food){mood("sad",900);bub("😢",900);if(Math.random()<.5)gameSay("Oh no! My "+b.it.n+"!")}
+  else{okPass++;flt("👍",30,b.y-30);if(okPass%2===1)gameSay("Good! I can't eat "+art(b.it.n)+"!")}
+ }
+ function finish(){if(done)return;done=true;markDone("g_feed");
+  later(()=>gameEnd(Math.max(1,Math.min(10,Math.round(eaten/2)+hearts))),1400);
+  if(hearts<=0)gameSay("Oh no! My tummy hurts! Let's try again!");else gameSay("Thank you! I'm so happy!")}
+ function loop(now){
+  if(SEQ!==my||done)return;
+  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+  if(spawned<TOTAL){spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(1.05,2.3-spawned*.06)}}
+  for(let i=list.length-1;i>=0;i--){const b=list[i];if(b.dead){list.splice(i,1);continue}
+   b.x-=b.sp*dt;b.el.style.left=b.x+"px";if(b.x<-86){list.splice(i,1);passed(b)}}
+  if(spawned>=TOTAL&&!list.length)finish();
+  requestAnimationFrame(loop);
+ }
+ upd();
+ later(async()=>{await sayAll([["say","I'm hungry! Give me food!"],["pt","Toque na comida para dar ao Blip. Mas não dê o que não é de comer!"],["say","But not a computer!"]]);if(SEQ===my)requestAnimationFrame(loop)},300);
+}
+// ---------- 🐣 cuidar do Blip ----------
+function scPet(){
+ let p=petGet(),busy=false;const my=SEQ;
+ render(topbar(`<span style="font-size:22px">Blip</span>`)+`<div class="body center" style="justify-content:flex-start"><div id="night"><span class="moon">🌙</span></div>
+  <div class="needs pet-front">${[["food","🍔"],["clean","🛁"],["fun","⚽"],["energy","😴"]].map(([k,i])=>`<div class="need"><span>${i}</span><div class="nbar"><i id="n_${k}"></i></div></div>`).join("")}</div>
+  <div class="pstage pet-front" id="ps"><div class="pfx" id="pfx"></div>${blipSVG("",petMood(p))}</div>
+  <div class="grid4 pet-front">
+   <button class="card pa" id="a_eat"><span class="emo">🍽️</span></button>
+   <button class="card pa" id="a_bath"><span class="emo">🛁</span></button>
+   <button class="card pa" id="a_play"><span class="emo">⚽</span></button>
+   <button class="card pa" id="a_sleep"><span class="emo">🛏️</span></button>
+  </div></div>`);
+ const ps=document.getElementById("ps"),fx=document.getElementById("pfx"),night=document.getElementById("night");
+ const bars=()=>{for(const k of ["food","clean","fun","energy"]){const i=document.getElementById("n_"+k);i.style.width=Math.round(p[k])+"%";i.classList.toggle("low",p[k]<30)}};
+ const btns=on=>APP.querySelectorAll(".card.pa").forEach(b=>b.disabled=!on);
+ const needLine=()=>p.food<40?["I'm hungry!","Estou com fome!"]:p.energy<35?["I'm sleepy...","Estou com sono..."]:p.clean<40?["I need a bath!","Preciso de um banho!"]:p.fun<40?["Let's play!","Vamos brincar!"]:null;
+ const refresh=()=>{p=petGet();bars();if(!busy)setMood(ps,petMood(p))};
+ bars();
+ ps.querySelector(".blip").addEventListener("click",()=>{if(busy)return;const n=needLine();sndTap();
+  const r=n||rnd([["I love you!","Eu te amo!"],["You are my best friend!","Você é meu melhor amigo!"],["High five!","Toca aqui!"],["I'm happy!","Estou feliz!"],["Hello! I'm Blip!","Oi! Eu sou o Blip!"]]);
+  setMood(ps,"open");setTimeout(()=>{if(!busy)setMood(ps,petMood(p))},800);sayAll([["say",r[0]],["pt",r[1]]])});
+ on("#a_eat",()=>{sndTap();go(scFeed)});
+ on("#a_bath",async()=>{if(busy)return;busy=true;btns(false);stopAll();const m2=SEQ;
+  setMood(ps,"idle");sndSplash();
+  const iv=setInterval(()=>{const b=document.createElement("div");b.className="bub";b.style.left=(25+Math.random()*50)+"%";b.style.width=b.style.height=(14+Math.random()*26)+"px";fx.appendChild(b);setTimeout(()=>b.remove(),2300)},120);
+  await sayAll([["say","Bath time!"],["say","Scrub, scrub, scrub!"],["pt","Hora do banho!"]]);sndSplash();
+  await sayAll([["say","Now I'm clean! Thank you!"]]);clearInterval(iv);
+  if(SEQ!==m2)return;p=petAdd("clean",100);busy=false;btns(true);bars();setMood(ps,petMood(p));confetti(12)});
+ on("#a_play",async()=>{if(busy)return;busy=true;btns(false);stopAll();const m2=SEQ;let k=0;
+  const ball=document.createElement("button");ball.className="ball";ball.textContent="⚽";fx.parentNode.appendChild(ball);
+  await sayAll([["say","Let's play! Kick the ball!"],["pt","Chute a bola!"]]);
+  const nums=["One!","Two!","Three!"];
+  ball.onclick=()=>{if(SEQ!==m2||k>=3)return;k++;ball.classList.remove("kick");void ball.offsetWidth;ball.classList.add("kick");sndPop();setMood(ps,"open");gameSay(nums[k-1]);
+   if(k>=3)setTimeout(async()=>{if(SEQ!==m2)return;ball.remove();confetti(20);sndOk();setMood(ps,"idle");await sayAll([["say","Goal! That was fun!"]]);
+    if(SEQ!==m2)return;p=petAdd("fun",45);petAdd("energy",-8);p=petGet();busy=false;btns(true);bars();setMood(ps,petMood(p))},800)};
+ });
+ on("#a_sleep",async()=>{if(busy)return;busy=true;btns(false);stopAll();const m2=SEQ;
+  night.classList.add("on");setMood(ps,"sleep");sndLull();
+  const iv=setInterval(()=>{const z=document.createElement("div");z.className="zz";z.textContent=rnd(["Z","z","Zz"]);z.style.left=(55+Math.random()*15)+"%";z.style.bottom="200px";fx.appendChild(z);setTimeout(()=>z.remove(),2500)},700);
+  await sayAll([["slow","Good night!"],["say","Sweet dreams!"],["pt","Boa noite!"]]);
+  await sleep(2500);clearInterval(iv);if(SEQ!==m2)return;
+  night.classList.remove("on");p=petAdd("energy",100);setMood(ps,"open");sndOk();
+  await sayAll([["say","Good morning! I feel great!"],["pt","Bom dia! Estou ótimo!"]]);
+  if(SEQ!==m2)return;busy=false;btns(true);bars();setMood(ps,petMood(p))});
+ const iv=setInterval(()=>{if(SEQ!==my&&!document.getElementById("ps")){clearInterval(iv);return}if(document.getElementById("ps")===ps)refresh();else clearInterval(iv)},30000);
+ later(()=>{const n=needLine();sayAll(n?[["say","Hi! "+n[0]],["pt",n[1]]]:[["say","Hi! I'm so happy to see you!"],["pt","Oi! Que bom te ver!"]])},300);
+}
+
+/* ======================= INÍCIO ======================= */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});
+go(scHome);
+</script>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pagode Bomba"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Pagode Bomba", "produto": "com.heguapps.pagodebomba"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script>
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pagode Bomba">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#0b1a3a">
 <meta name="theme-color" content="#14173d">
 <title>HeGu Pagode Bomba</title>
 <style>
@@ -235,7 +235,7 @@ button:focus-visible,.btn:focus,.seg button:focus,.card:focus{outline:3px solid 
       <button class="btn" id="bCreate">📡 Criar sala</button>
       <button class="btn" id="bJoin">🔑 Entrar com código</button>
     </div>
-    <div class="netNote warn" id="netWarn" style="display:none">A sala em rede funciona só no <b>app Android</b> (o APK). No iPhone e no navegador dá para jogar contra os robôs e, com <b>controles de videogame</b>, até 4 pessoas na mesma tela.</div>
+    <div class="netNote warn" id="netWarn" style="display:none">A sala em rede funciona só no <b>app Android</b> (o APK). No iPhone dá para jogar contra os robôs e, com <b>controles de videogame</b>, até 4 pessoas na mesma tela.</div>
     <button class="btn alt" id="bNetBack" style="margin-top:8px">◀ Voltar</button>
   </div></div>
 
@@ -1557,6 +1557,5 @@ volApply();
 setMuted(muted); buildTitle(); fit(); requestAnimationFrame(loop);
 if(auto){ selChar=0; setTimeout(startMatch,100) }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>

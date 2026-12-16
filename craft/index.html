@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HeGu Craft"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Craft", "produto": "com.heguapps.craft"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script>
+
+<meta name="theme-color" content="#1e160e">
+<title>HeGu Craft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="view active">
+  <header class="hero">
+    <button id="musicHome" class="mbtn" aria-label="Música">🔊</button>
+    <div class="logo-row">
+      <canvas id="logoBlock" width="32" height="64"></canvas>
+      <div>
+        <h1 class="logo">HEGU<span>CRAFT</span></h1>
+        <p class="tag">Guia de blocos, itens e ferramentas</p>
+      </div>
+    </div>
+    <form id="searchForm" class="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Descreva o que procura..." enterkeyhint="search" aria-label="Buscar">
+      <button type="submit" class="sbtn" aria-label="Buscar"><img id="searchIcon" alt=""></button>
+    </form>
+    <div id="examples" class="examples"></div>
+  </header>
+
+  <div class="bigbtns">
+    <button class="pbtn big green" id="btnBuilds"><img id="icBuilds" alt=""><span>8 CONSTRUÇÕES<small>passo a passo</small></span></button>
+    <button class="pbtn big blue" id="btnGame"><img id="icGame" alt=""><span>JOGAR<small>construa seu mundo</small></span></button>
+    <button class="pbtn big purple span2" id="btnMulti"><span class="bigemoji">👥</span><span>JOGAR JUNTO<small>personagem • salvar e abrir mundos</small></span></button>
+  </div>
+
+  <nav id="cats" class="cats"></nav>
+  <h2 id="resTitle" class="sect">Todos os elementos</h2>
+  <div id="results" class="grid"></div>
+  <p id="noRes" class="nores hidden">Nada encontrado. Tente outras palavras, como <b>"bloco verde que pula"</b> ou <b>"ferramenta para cavar"</b>.</p>
+  <footer class="foot">Guia não oficial feito por fãs. Não é afiliado à Mojang ou à Microsoft. Ilustrações em pixel art originais do app.</footer>
+</section>
+
+<!-- ============ JOGAR JUNTO ============ -->
+<section id="multi" class="view sheet">
+  <div class="topbar"><button class="back" data-back>◀</button><span class="crumb">Jogar junto</span></div>
+  <div class="dscroll">
+    <p id="mpStatus" class="mpstatus hidden"></p>
+    <div class="panel"><h3>🎭 Escolha seu personagem</h3><div id="mpSkins" class="skingrid"></div></div>
+    <div class="panel"><h3>😀 Seu nome no jogo</h3><input id="mpName" class="mpinput" maxlength="12" autocomplete="off"></div>
+    <div class="panel"><h3>👥 Sala no Wi-Fi</h3><p class="mphint">Jogar junto em sala, cada um no seu celular, é só no app Android. No iPhone dá para escolher o personagem e salvar e abrir mundos.</p></div>
+    <div class="panel" style="display:none"><h3>🏠 Criar uma sala</h3>
+      <p class="mphint">Escolha o que vão jogar juntos:</p>
+      <div id="mpTuts" class="mptuts"></div>
+      <label class="mpcheck"><input type="checkbox" id="mpPvp" checked> ⚔️ Batalha: um pode acertar o outro</label>
+      <button id="mpHost" class="pbtn wide green">CRIAR SALA</button>
+      <p id="mpHostInfo" class="mphint"></p>
+    </div>
+    <div class="panel" style="display:none"><h3>🔎 Entrar numa sala</h3>
+      <p class="mphint">Os celulares precisam estar no mesmo Wi-Fi (ou um conectado no roteador do outro).</p>
+      <div id="mpRooms" class="mprooms"></div>
+      <div class="mpip"><input id="mpIp" class="mpinput" inputmode="decimal" placeholder="ou digite o número da sala"><button id="mpJoinIp" class="pbtn blue">ENTRAR</button></div>
+    </div>
+    <div class="panel"><h3>💾 Mundos no celular</h3>
+      <p class="mphint">Salve o mundo onde quiser (você escolhe a pasta e o nome) e abra depois para continuar.</p>
+      <button id="mpSave" class="pbtn wide blue">💾 SALVAR MUNDO (ARQUIVOS)</button>
+      <button id="mpOpen" class="pbtn wide">📂 ABRIR MUNDO (ARQUIVOS)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETALHE ============ -->
+<section id="detail" class="view sheet">
+  <div class="topbar"><button class="back" data-back>◀</button><span id="dCat" class="crumb"></span></div>
+  <div class="dscroll">
+    <div class="frame"><div class="rays"></div><img id="dImg" alt=""></div>
+    <h2 id="dName" class="dname"></h2>
+    <p id="dEn" class="den"></p>
+    <p id="dDesc" class="ddesc"></p>
+    <div class="panel"><h3>📋 Características</h3><table id="dAttrs" class="attrs"></table></div>
+    <div class="panel"><h3>⛏️ Como conseguir</h3><ol id="dObt" class="list obt"></ol></div>
+    <div class="panel"><h3>💡 Dicas de uso</h3><ul id="dTips" class="list tips"></ul></div>
+    <button id="dTry" class="pbtn wide blue hidden">🎮 Testar no Modo Construção</button>
+    <div id="dRelWrap" class="panel"><h3>🔗 Relacionados</h3><div id="dRel" class="rel"></div></div>
+  </div>
+</section>
+
+<!-- ============ CONSTRUÇÕES ============ -->
+<section id="builds" class="view sheet">
+  <div class="topbar"><button class="back" data-back>◀</button><span class="crumb">8 Construções</span></div>
+  <div class="dscroll">
+    <p class="lead">Escolha uma construção para ver o passo a passo — e depois monte no Modo Construção com o guia de blocos transparentes!</p>
+    <div id="buildList" class="blist"></div>
+  </div>
+</section>
+
+<section id="buildDetail" class="view sheet">
+  <div class="topbar"><button class="back" data-back>◀</button><span id="bdCrumb" class="crumb"></span></div>
+  <div class="dscroll">
+    <div class="preview"><canvas id="bdCanvas"></canvas></div>
+    <h2 id="bdName" class="dname"></h2>
+    <div id="bdMeta" class="meta"></div>
+    <p id="bdIntro" class="ddesc"></p>
+    <div class="row2">
+      <button id="bdShow" class="pbtn green">👀 Ver pronta em 3D</button>
+      <button id="bdGuide" class="pbtn blue">🎮 Tutorial jogável</button>
+    </div>
+    <div class="panel"><h3>🎒 Materiais</h3><ul id="bdMat" class="list mats"></ul></div>
+    <div class="panel"><h3>🛠️ Passo a passo</h3><ol id="bdSteps" class="list steps"></ol></div>
+    <div class="panel"><h3>💡 Dicas</h3><ul id="bdTips" class="list tips"></ul></div>
+  </div>
+</section>
+
+<!-- ============ MINIGAME ============ -->
+<section id="game" class="view">
+  <div id="gameCanvas"></div>
+  <div id="crosshair"></div>
+  <div id="portalFx" class="portalfx"></div>
+  <div id="hurtFx" class="hurtfx"></div>
+  <div id="hud" class="hud"></div>
+  <div id="effects" class="effects"></div>
+  <div class="gtop">
+    <button class="gbtn" data-back>◀</button>
+    <div class="gtools">
+      <button class="gbtn" id="gMusic" title="Música">🔊</button>
+      <button class="gbtn" id="gMode" title="Trocar câmera">🎥</button>
+      <button class="gbtn" id="gUndo" title="Desfazer">↶</button>
+      <button class="gbtn" id="gRot" title="Girar bloco">⟳</button>
+      <button class="gbtn" id="gCam" title="Centralizar">⌖</button>
+      <button class="gbtn" id="gClear" title="Menu">☰</button>
+    </div>
+  </div>
+  <div id="netBadge" class="netbadge"></div>
+  <div id="gMenuBox" class="gmenu">
+    <div class="gmenubox">
+      <div class="gmhead">MENU<button class="gbtn" id="gmClose">✕</button></div>
+      <p id="gmInfo" class="mpdlg hidden"></p>
+      <button class="pbtn wide blue" id="gmSave">💾 Salvar mundo no celular</button>
+      <button class="pbtn wide" id="gmOpen">📂 Abrir mundo do celular</button>
+      <button class="pbtn wide green" id="gmSkin">🎭 Trocar personagem</button>
+      <button class="pbtn wide purple" id="gmRoom">👥 Jogar junto</button>
+      <button class="pbtn wide red hidden" id="gmPvp">⚔️ Ligar batalha</button>
+      <button class="pbtn wide red" id="gmClear">🗑 Recomeçar / apagar</button>
+    </div>
+  </div>
+  <div id="skinBox" class="gmenu">
+    <div class="gmenubox">
+      <div class="gmhead">PERSONAGEM<button class="gbtn" id="skinClose">✕</button></div>
+      <div id="gSkins" class="skingrid"></div>
+    </div>
+  </div>
+  <div id="mpDialog" class="gmenu">
+    <div class="gmenubox">
+      <div class="gmhead" id="mpDlgTitle">Sair da sala</div>
+      <p id="mpDlgText" class="mpdlg"></p>
+      <button class="pbtn wide green" id="mpDlgSave">💾 Salvar no celular e sair</button>
+      <button class="pbtn wide" id="mpDlgLeave">Sair sem salvar</button>
+    </div>
+  </div>
+  <div id="guideBar" class="guidebar"></div>
+  <div class="ghelp">Toque: colocar • Segurar: quebrar<br>Arrastar a tela: girar a câmera • Joystick: andar</div>
+  <div id="joy" class="joy"><div id="joyKnob" class="knob"></div></div>
+  <button id="gJump" class="gjump">⤒<small>PULAR</small></button>
+  <div id="gameToast" class="gtoast"></div>
+  <div class="gbottom">
+    <div id="hotbar" class="hotbar"></div>
+    <button class="gbtn inv" id="gInv">🎒</button>
+  </div>
+  <div id="inventory" class="inventory">
+    <div class="invhead"><div id="invTabs" class="itabs"><button class="on" data-tab="blocos">CRIATIVO</button><button data-tab="itens">MEUS ITENS</button><button data-tab="magicos">MÁGICOS</button></div><button class="gbtn" id="invClose">✕</button></div>
+    <div id="invGrid" class="invgrid"></div>
+    <div id="invItems" class="invgrid" style="display:none"></div>
+    <div id="invMagic" class="invgrid" style="display:none"></div>
+  </div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/minigu.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/music.js"></script>
+<script src="js/data.js"></script>
+<script src="js/data2.js"></script>
+<script src="js/builds.js"></script>
+<script src="js/craft.js"></script>
+<script src="js/game.js"></script>
+<script src="js/net.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
