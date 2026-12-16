@@ -122,6 +122,7 @@ footer a{color:#fff}
 @media (max-width:620px){.portas{grid-template-columns:1fr}}
 .selo{display:inline-block;font:700 12px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--verm);margin-bottom:6px}
 .etq.vid{background:rgba(216,18,42,.12);color:var(--verm)}
+.etq.ios{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .ficha video{width:100%;max-height:62vh;border-radius:16px;background:#000;margin:14px 0 4px;display:block}
 .biz{background:var(--tinta);color:#fff}
 .biz .tit p,.biz .sol p,.biz .sol small{color:#c9daea}
@@ -210,7 +211,7 @@ footer a{color:#fff}
 <div><b>Atualize por cima</b><br>Para uma versão nova, baixe e instale por cima. Seus dados continuam no celular.</div>
 </div>
 <div class="regras">
-<p><b>No iPhone:</b> o HeGu Diagnósticos e o HeGu Pagode Bomba funcionam no navegador, e os convidados do HeGu DJ e do HeGuKÊ entram pelo link do convite.</p>
+<p><b>No iPhone:</b> o HeGu Agenda instala na tela de início pelo Safari (<a class="lk" href="agenda/instalar.html">veja o passo a passo</a>), o HeGu Diagnósticos e o HeGu Pagode Bomba funcionam no navegador, e os convidados do HeGu DJ e do HeGuKÊ entram pelo link do convite.</p>
 <p><b>O que o código SHA-256 prova:</b> que o arquivo que você baixou é igual ao publicado pela HeGu, sem nenhuma mudança no caminho. Ele não prova sozinho que um app é seguro. Por isso, todas as versões de cada app são assinadas com a mesma chave da HeGu, e o Android só instala uma atualização por cima se a assinatura for a mesma.</p>
 <p><b>Sem senha e sem cartão por mensagem:</b> a HeGu Apps nunca pede senha, código ou dados de cartão por WhatsApp, Instagram ou e-mail.</p>
 </div>
@@ -250,7 +251,7 @@ function filtros(){
   $("#filtros").innerHTML=["Todos",...GRUPOS].map(g=>`<button type="button" aria-pressed="${g===filtro}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
 }
 function etiquetas(a){
-  let t=a.plat.map(p=>`<span class="etq">${esc(p)}</span>`).join("");
+  let t=a.plat.map(p=>p==="iPhone"&&a.iphone?`<span class="etq ios" role="link" data-ir="${esc(a.iphone)}">iPhone</span>`:`<span class="etq">${esc(p)}</span>`).join("");
   if(a.video) t+=`<span class="etq vid">▶ Vídeo</span>`;
   if(!a.download) t+=`<span class="etq breve">${a.preparo?"Em preparação":"Em breve"}</span>`;
   if(a.download&&a.download.preco) t+=`<span class="etq">R$ ${Number(a.download.preco).toFixed(2).replace(".",",")}${PROMO?" na estreia":""}</span>`;
@@ -306,6 +307,7 @@ function abrir(id){
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("#filtros button"); if(f){filtro=f.dataset.g;filtros();lista();return}
+  const ir=e.target.closest("[data-ir]"); if(ir){location.href=ir.dataset.ir;return}
   const c=e.target.closest(".card"); if(c){location.hash=c.dataset.id;return}
   if(e.target.closest("[data-pix]")){navigator.clipboard.writeText(PIX).then(()=>aviso("Chave Pix copiada"),()=>aviso("Chave Pix: "+PIX));return}
 });

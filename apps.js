@@ -401,7 +401,13 @@ window.APPS=[
   "nome": "HeGu Agenda",
   "grupo": "Seu negócio",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "agenda/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "agenda/instalar.html"
   ],
   "frase": "Seu cliente marca o horário pelo link e você só confirma.",
   "texto": "Para salão, barbearia, manicure, lava-rápido e outros negócios com hora marcada. Você cadastra serviços, preços e horários, manda o link e o cliente escolhe um horário livre.",
