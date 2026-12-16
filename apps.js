@@ -24,7 +24,7 @@ window.APPS=[
   "icone": "icones/hegu-dj.png",
   "download": {
    "versao": "2.16",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 623690,
    "sha256": "b9cb75fb8d45456e87d4e8440c2f2e89ca8cac7772d56dcbaa021adb55314e3d",
    "preco": 10
@@ -52,7 +52,7 @@ window.APPS=[
   "icone": "icones/hegu-ke.png",
   "download": {
    "versao": "1.22",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 175545,
    "sha256": "c0a2e1a9099170dee3cb894ace43ca37f2ed2d70faec177ec100f1959d771222",
    "preco": 10
@@ -80,7 +80,7 @@ window.APPS=[
   "icone": "icones/hegu-ke-tv.png",
   "download": {
    "versao": "1.22",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 191673,
    "sha256": "ce63f0e71d126f109d499dc5133671b5adeca858ddb1e33b5d80231813e7c5a2",
    "preco": 10
@@ -96,11 +96,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "part/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "part/instalar.html"
-  ],
   "frase": "Comanda do bar, placar do truco e conta do churrasco.",
   "texto": "Anote o que cada mesa consome e divida a conta, marque os pontos do truco ou de qualquer jogo, calcule quanto comprar para o churrasco e ache brincadeiras para cada idade.",
   "itens": [
@@ -109,10 +104,15 @@ window.APPS=[
    "Quanto comprar de carne, bebida e carvão",
    "Jogos de festa por faixa de idade"
   ],
+  "extra": [
+   "Como instalar no iPhone",
+   "part/instalar.html"
+  ],
+  "iphone": "part/instalar.html",
   "icone": "icones/hegu-part.png",
   "download": {
    "versao": "1.8",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 207290,
    "sha256": "6518a1a7cc630f9961e2e90cde80c13ec4b649436a7d7bcc195d6799e445beb5",
    "preco": 10
@@ -128,11 +128,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "cifras/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "cifras/instalar.html"
-  ],
   "frase": "A cifra rola sozinha no ritmo da música.",
   "texto": "Monte seu repertório, escolha o instrumento e toque sem encostar na tela. O modo que segue o canto (no Android) acelera ou segura a rolagem conforme você canta.",
   "itens": [
@@ -142,10 +137,15 @@ window.APPS=[
    "Afinador"
   ],
   "acesso": "Microfone, para o afinador e para seguir o canto.",
+  "extra": [
+   "Como instalar no iPhone",
+   "cifras/instalar.html"
+  ],
+  "iphone": "cifras/instalar.html",
   "icone": "icones/hegu-cifras.png",
   "download": {
    "versao": "1.19",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 235623,
    "sha256": "ab91aeb90d9e82f69981d9790d56aca8c43e4bd1caa1f8f2147c642198e94d9a",
    "preco": 10
@@ -161,11 +161,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "pagode-bomba/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "pagode-bomba/instalar.html"
-  ],
   "frase": "Bombas, itens e a turma do pagode numa arena para até 4.",
   "texto": "Jogo de arena contra robôs ou com amigos: solte bombas, pegue itens e seja o último de pé. No Android dá para jogar em rede, cada um no seu celular.",
   "itens": [
@@ -175,10 +170,15 @@ window.APPS=[
    "Controle de videogame Bluetooth"
   ],
   "acesso": "Rede Wi-Fi, só para jogar com amigos.",
+  "extra": [
+   "Como instalar no iPhone",
+   "pagode-bomba/instalar.html"
+  ],
+  "iphone": "pagode-bomba/instalar.html",
   "icone": "icones/hegu-pagode-bomba.png",
   "download": {
    "versao": "5.6",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 214884,
    "sha256": "29dc21782f8266fc069f00da7bf81267b3485da75b9105752efe120d4c9861cf",
    "preco": 10
@@ -194,11 +194,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "pagode-kart/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "pagode-kart/instalar.html"
-  ],
   "frase": "Corrida de kart com a turma do pagode.",
   "texto": "Escolha o piloto, pegue os itens da pista e dispute contra os robôs ou com amigos numa sala, cada um no seu celular.",
   "itens": [
@@ -208,10 +203,15 @@ window.APPS=[
    "Sala para jogar com amigos (Android)"
   ],
   "acesso": "Rede Wi-Fi, só para jogar com amigos.",
+  "extra": [
+   "Como instalar no iPhone",
+   "pagode-kart/instalar.html"
+  ],
+  "iphone": "pagode-kart/instalar.html",
   "icone": "icones/hegu-pagode-kart.png",
   "download": {
    "versao": "3.7",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 221398,
    "sha256": "ced96fafee0e8fffcb932382c64de654550c9f1e48b3f2f313bcc5bac77aa1b8",
    "preco": 10
@@ -247,11 +247,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "craft/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "craft/instalar.html"
-  ],
   "frase": "Um mundo de blocos para construir com o próprio herói.",
   "texto": "A criança cria o herói com o nome e o visual dela, constrói, explora e aprende as receitas de cada bloco. Funciona sem internet e não tem anúncios nem chat com estranhos.",
   "itens": [
@@ -261,10 +256,15 @@ window.APPS=[
    "Sem anúncios e sem chat"
   ],
   "nota": "Jogo independente. Não é oficial nem tem ligação com o Minecraft ou a Mojang.",
+  "extra": [
+   "Como instalar no iPhone",
+   "craft/instalar.html"
+  ],
+  "iphone": "craft/instalar.html",
   "icone": "icones/hegu-craft.png",
   "download": {
    "versao": "2.8",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 523633,
    "sha256": "cb2e3e66bb9a4fc8ea3a1a27fa2c49fa0d2229a9bfc2018256288c736f88d0f2",
    "preco": 10
@@ -280,11 +280,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "ingles-kids/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "ingles-kids/instalar.html"
-  ],
   "frase": "Primeiras palavras e conversas em inglês, com o nome da criança.",
   "texto": "No começo é só imagem e voz, para quem ainda não lê. Depois vêm pequenas conversas com o mascote Blip, que chama a criança pelo nome.",
   "itens": [
@@ -294,10 +289,15 @@ window.APPS=[
    "Frases com o nome e a idade da criança"
   ],
   "acesso": "Microfone, para a criança responder falando.",
+  "extra": [
+   "Como instalar no iPhone",
+   "ingles-kids/instalar.html"
+  ],
+  "iphone": "ingles-kids/instalar.html",
   "icone": "icones/hegu-ingles.png",
   "download": {
    "versao": "1.5",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 68231,
    "sha256": "67c60a4a2d413c8499163aba5c20f13702a4cbd63756d0ecf630120223aadeb8",
    "preco": 10
@@ -313,11 +313,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "historinhas/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "historinhas/instalar.html"
-  ],
   "frase": "Histórias que fazem barulho quando a criança toca.",
   "texto": "Livrinhos separados por idade, de 1 a 6 anos, para ler junto. Cada figura responde ao toque: o porquinho ronca e o lobo sopra a casa.",
   "itens": [
@@ -326,10 +321,15 @@ window.APPS=[
    "Uma história com o nome da criança",
    "Tela em pé, fácil de segurar com a criança no colo"
   ],
+  "extra": [
+   "Como instalar no iPhone",
+   "historinhas/instalar.html"
+  ],
+  "iphone": "historinhas/instalar.html",
   "icone": "icones/hegu-historinhas.png",
   "download": {
    "versao": "1.8",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 117616,
    "sha256": "be475a24084dc1d15b6148bd38f57f202877cdf8f5d09f28c9170754793d0bf0",
    "preco": 10
@@ -357,7 +357,7 @@ window.APPS=[
   "icone": "icones/hegu-pequeno-heroi.png",
   "download": {
    "versao": "2.7",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 200241,
    "sha256": "27f237610e3bc0bc14c6e3ef44828d054b5b37f4865e5528aab69913eae91106",
    "preco": 10
@@ -407,7 +407,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "diagnosticos/app/instalar.html",
   "frase": "Da placa ao orçamento aprovado pelo WhatsApp, para oficinas.",
   "texto": "O balcão registra o carro, o mecânico faz o diagnóstico, o app monta o orçamento e o cliente aprova pelo WhatsApp. Cada oficina põe o nome, a logo e a cor dela no primeiro uso.",
   "itens": [
@@ -423,12 +422,13 @@ window.APPS=[
    "Página do app",
    "diagnosticos/"
   ],
+  "iphone": "diagnosticos/app/instalar.html",
   "icone": "icones/hegu-diagnosticos.png",
   "download": {
-   "versao": "1.4",
-   "data": "15/12/2026",
-   "tamanho": 128543,
-   "sha256": "10d86f1cac07df46f71f6093ce7700e7dd06d86fce26e00207b09caf07cebb0d",
+   "versao": "1.5",
+   "data": "16/12/2026",
+   "tamanho": 131691,
+   "sha256": "27a74e040d5f2f37f446e342ab4319630fb32fe2a01320992b510932f7a7a431",
    "preco": 10
   },
   "video": "videos/hegu-diagnosticos.mp4",
@@ -442,11 +442,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "agenda/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "agenda/instalar.html"
-  ],
   "frase": "Seu cliente marca o horário pelo link e você só confirma.",
   "texto": "Para salão, barbearia, manicure, lava-rápido e outros negócios com hora marcada. Você cadastra serviços, preços e horários, manda o link e o cliente escolhe um horário livre.",
   "itens": [
@@ -456,10 +451,15 @@ window.APPS=[
    "Demonstração antes de criar a conta"
   ],
   "acesso": "Internet e notificações. Pede uma conta com e-mail.",
+  "extra": [
+   "Como instalar no iPhone",
+   "agenda/instalar.html"
+  ],
+  "iphone": "agenda/instalar.html",
   "icone": "icones/hegu-agenda.png",
   "download": {
    "versao": "1.0.7",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 390299,
    "sha256": "718efd30dd35ec332cc2c4f8d656c30777a8c2d7a97152ab136cf5947388bd5d",
    "preco": 10
@@ -487,10 +487,10 @@ window.APPS=[
   "acesso": "Internet e câmera. Pede uma conta com e-mail.",
   "icone": "icones/hegu-obra.png",
   "download": {
-   "versao": "1.3.9",
-   "data": "15/12/2026",
-   "tamanho": 908172,
-   "sha256": "e1593ef81afc7afb65a480728af066258c885520b94d7f2d8c8501abde810600",
+   "versao": "1.4.0",
+   "data": "16/12/2026",
+   "tamanho": 904099,
+   "sha256": "71f021615c1416ee40598c34f218926fa8aa1c63185e8bafa0875dbce6dafd40",
    "preco": 10
   },
   "video": "videos/hegu-obra.mp4",
@@ -504,11 +504,6 @@ window.APPS=[
    "Android",
    "iPhone"
   ],
-  "iphone": "estruturas/instalar.html",
-  "extra": [
-   "Como instalar no iPhone",
-   "estruturas/instalar.html"
-  ],
   "frase": "Vigas, pilares e sapatas com a conta aberta, passo a passo.",
   "texto": "Escolha madeira, concreto ou aço, defina vãos e cargas e veja resistência, momento e flecha. A memória de cálculo abre trecho a trecho e sai em PDF.",
   "itens": [
@@ -518,10 +513,15 @@ window.APPS=[
    "Memória resumida ou passo a passo em PDF"
   ],
   "nota": "Ferramenta de apoio. O projeto precisa de responsável técnico habilitado.",
+  "extra": [
+   "Como instalar no iPhone",
+   "estruturas/instalar.html"
+  ],
+  "iphone": "estruturas/instalar.html",
   "icone": "icones/hegu-estruturas.png",
   "download": {
    "versao": "10.7",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 279407,
    "sha256": "6cf1d20712b7b8e2685d0cadbd3d94d999b3a3bcccf2508bf46321e44938a2d9",
    "preco": 10
@@ -549,7 +549,7 @@ window.APPS=[
   "icone": "icones/hegu-mandanozap.png",
   "download": {
    "versao": "2.6",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 249148,
    "sha256": "2e1781f72511777e8802cb03ede9ceee50b16e40fe6b6c3a9801571ebccf4854",
    "preco": 10
@@ -577,7 +577,7 @@ window.APPS=[
   "icone": "icones/hegu-metadodia.png",
   "download": {
    "versao": "2.1",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 386317,
    "sha256": "c91a397c5da3ab757e5a532ac60196ab7ee35f28fa44cbb125e707858a86636c",
    "preco": 10
@@ -590,7 +590,8 @@ window.APPS=[
   "nome": "HeGu Ponto",
   "grupo": "Seu negócio",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
   ],
   "frase": "O funcionário digita o código e o ponto fica registrado na hora.",
   "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa e aparecem nos computadores das lojas em até 1 minuto.",
@@ -602,6 +603,11 @@ window.APPS=[
    "Planilha Excel do mês e folha de ponto em PDF"
   ],
   "acesso": "Internet. Usa uma planilha do Google na conta da sua empresa; os dados ficam com você.",
+  "extra": [
+   "Como instalar no iPhone",
+   "ponto/instalar.html"
+  ],
+  "iphone": "ponto/instalar.html",
   "icone": "icones/hegu-ponto.png",
   "download": {
    "versao": "1.0.1",
@@ -632,7 +638,7 @@ window.APPS=[
   "icone": "icones/hegu-gastos.png",
   "download": {
    "versao": "1.3",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 146077,
    "sha256": "655e935e4133411f6b98f6a219a1aa7ec2fab125ae9a54249dd9b25f661e758a",
    "preco": 10
@@ -659,7 +665,7 @@ window.APPS=[
   "icone": "icones/hegu-listas.png",
   "download": {
    "versao": "1.4",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 150951,
    "sha256": "2c43a7594448b45b8813a8e43543de827c9be00b71f05d97b967329b4dccbab3",
    "preco": 10
@@ -686,7 +692,7 @@ window.APPS=[
   "icone": "icones/hegu-limpeza.png",
   "download": {
    "versao": "1.3",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 197556,
    "sha256": "936bb0c11ffc8b2e41f546fcf3238276a29dc9be3f41a3343e29548520c1fc70",
    "preco": 10
@@ -713,10 +719,10 @@ window.APPS=[
   "nota": "Informativo. Não substitui médico, nutricionista ou educador físico.",
   "icone": "icones/hegu-saude.png",
   "download": {
-   "versao": "1.3",
-   "data": "15/12/2026",
-   "tamanho": 190436,
-   "sha256": "659266154e6ae2d4cf7e45327318af08ec8dc6b185f10c5d35e9c23e21e3775a",
+   "versao": "1.4",
+   "data": "16/12/2026",
+   "tamanho": 193504,
+   "sha256": "20872d24b51e3f10a2d5e86b8332e678c933c795298287593cdaa84ca659b129",
    "preco": 10
   },
   "video": "videos/hegu-saude.mp4",
@@ -742,7 +748,7 @@ window.APPS=[
   "icone": "icones/hegu-acoes.png",
   "download": {
    "versao": "1.3",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 157149,
    "sha256": "7abfb27aa5c0789a11bed8f4cbbe895a5ca70746d0e8a1807c0cae45767940e3",
    "preco": 10
@@ -770,7 +776,7 @@ window.APPS=[
   "icone": "icones/hegu-retro.png",
   "download": {
    "versao": "1.1",
-   "data": "15/12/2026",
+   "data": "16/12/2026",
    "tamanho": 39094968,
    "sha256": "05435b1fdfc6e447aee6cb468619aaf3e62cbf32930273e8c407356815464f77",
    "url": "baixar/HeGuRetro-1.1.apk"

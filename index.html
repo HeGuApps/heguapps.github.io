@@ -121,6 +121,7 @@ footer a{color:#fff}
 .porta:hover{background:rgba(255,255,255,.14)}
 @media (max-width:620px){.portas{grid-template-columns:1fr}}
 .selo{display:inline-block;font:700 12px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--verm);margin-bottom:6px}
+.leve{margin:10px 0 0;font-size:15px;opacity:.92}.leve b{color:#5cc8ff}
 .etq.vid{background:rgba(216,18,42,.12);color:var(--verm)}
 .etq.ios{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .ficha video{width:100%;max-height:62vh;border-radius:16px;background:#000;margin:14px 0 4px;display:block}
@@ -159,6 +160,7 @@ footer a{color:#fff}
 <div>
 <h1>Apps <em>prontos</em> para usar e apps <i>sob medida</i> para o seu negócio</h1>
 <p>Escolha um app pronto, veja o vídeo e baixe direto daqui. Ou peça um app com o nome, a logo e as cores da sua empresa.</p>
+<p class="leve"><b>Leves e práticos:</b> quase todos têm menos de 1 MB, ocupam pouco espaço no celular e resolvem o dia a dia sem complicação.</p>
 <p class="promo" id="promo" hidden></p>
 <div class="portas"><a class="porta" href="#apps"><b>HeGu Apps</b><span>Apps prontos para a festa, a família, o trabalho e o dia a dia.</span></a><a class="porta biz" href="#business"><b>HeGu Business</b><span>O app da sua empresa, com a sua marca e do seu jeito.</span></a></div>
 </div>
@@ -169,7 +171,7 @@ footer a{color:#fff}
 
 <main>
 <section id="apps"><div class="wrap">
-<div class="tit"><div><span class="selo">HeGu Apps</span><h2>Apps prontos para usar</h2><p>Toque num app para ver o vídeo, o que ele faz e como baixar.</p></div>
+<div class="tit"><div><span class="selo">HeGu Apps</span><h2>Apps prontos para usar</h2><p>Apps leves e eficientes: quase todos têm menos de 1 MB. Toque num app para ver o vídeo, o que ele faz e como baixar.</p></div>
 <div class="f" id="filtros" role="group" aria-label="Filtrar por tipo"></div></div>
 <div class="grade" id="combos" hidden></div>
 <div id="lista"></div>
@@ -253,6 +255,7 @@ function filtros(){
 function etiquetas(a){
   let t=a.plat.map(p=>p==="iPhone"&&a.iphone?`<span class="etq ios" role="link" data-ir="${esc(a.iphone)}">iPhone</span>`:`<span class="etq">${esc(p)}</span>`).join("");
   if(a.video) t+=`<span class="etq vid">▶ Vídeo</span>`;
+  if(a.download&&a.download.tamanho<1048576) t+=`<span class="etq">Menos de 1 MB</span>`;
   if(!a.download) t+=`<span class="etq breve">${a.preparo?"Em preparação":"Em breve"}</span>`;
   if(a.download&&a.download.preco) t+=`<span class="etq">R$ ${Number(a.download.preco).toFixed(2).replace(".",",")}${PROMO?" na estreia":""}</span>`;
   else if(a.download) t+=`<span class="etq">Grátis</span>`;
