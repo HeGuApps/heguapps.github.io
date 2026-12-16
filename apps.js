@@ -342,7 +342,8 @@ window.APPS=[
   "nome": "HeGu Pequeno Herói",
   "grupo": "Família e crianças",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
   ],
   "frase": "Tarefas da rotina viram estrelas, e estrelas viram prêmio.",
   "texto": "A criança cumpre a rotina, a família confirma e as estrelas são trocadas por prêmios que vocês escolhem, como tempo de tela. Com a Família ao vivo, o mesmo herói aparece no celular do pai e da mãe.",
@@ -351,9 +352,15 @@ window.APPS=[
    "Confirmação pelos pais",
    "Família ao vivo: o mesmo herói em dois celulares",
    "Tempo de tela com aviso antes de acabar",
-   "Personagem em pixel para cada criança"
+   "Personagem em pixel para cada criança",
+   "No iPhone, o alarme só toca com o app aberto e não desliga a TV nem outros apps: os pais precisam ficar atentos a ele"
   ],
   "acesso": "Uso dos apps do celular, para controlar o tempo de tela combinado. Quem libera são os pais.",
+  "extra": [
+   "Como instalar no iPhone",
+   "pequeno-heroi/instalar.html"
+  ],
+  "iphone": "pequeno-heroi/instalar.html",
   "icone": "icones/hegu-pequeno-heroi.png",
   "download": {
    "versao": "2.7",
