@@ -13,7 +13,7 @@ window.SOLUCOES=[
  muda:["Prazos de retorno","Texto do lembrete","Serviços oferecidos"],serve:"revisão de carro, clínica, pet shop, salão, ótica e qualquer negócio que vive de cliente que volta",
  tela:["Retornos da semana",["Hoje","4 clientes"],["Esta semana","11 clientes"],["Lembretes enviados","9"],["Sem resposta","2"]],bt:"Mandar lembretes"},
 {id:"meta-do-dia",ramo:"Metas da equipe",nome:"Meta do Dia",app:"hegu-metadodia",frase:"Cada responsável recebe a meta de manhã e responde com um toque.",
- itens:["Metas por pessoa ou por setor","Envio pelo Telegram","Aviso de falta de gente ou de material","O gestor decide o que não foi cumprido"],
+ itens:["Metas por pessoa ou por setor","Envio pelo WhatsApp ou pelo Telegram","Aviso de falta de gente ou de material","O gestor decide o que não foi cumprido"],
  muda:["Equipes e responsáveis","Horário de envio","Planilha de registro"],serve:"lojas, cozinhas, equipes de entrega, de campo e de obra",
  tela:["Metas de hoje",["Vitrine nova","Cumpri"],["Estoque do sábado","Falta material"],["Entregas da manhã","Cumpri"],["Limpeza geral","Aguardando"]],bt:"Ver pendências"},
 {id:"relatos",ramo:"Relatos da equipe",nome:"Relatos pelo WhatsApp",app:"hegu-mandanozap",frase:"O que a equipe manda no WhatsApp vira registro e gráfico.",

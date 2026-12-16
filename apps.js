@@ -570,23 +570,24 @@ window.APPS=[
   "grupo": "Seu negócio",
   "plat": [
    "Android",
+   "WhatsApp",
    "Telegram"
   ],
   "frase": "Cada responsável recebe a meta de manhã e responde com um toque.",
-  "texto": "O gestor define as metas, cada responsável recebe a sua pelo Telegram e responde se cumpriu. O que não foi cumprido volta para o gestor decidir. Serve para loja, cozinha, equipe de entrega ou de obra.",
+  "texto": "O gestor define as metas, cada responsável recebe a sua pelo WhatsApp ou pelo Telegram e responde se cumpriu. O que não foi cumprido volta para o gestor decidir. Serve para loja, cozinha, equipe de entrega ou de obra.",
   "itens": [
-   "Meta enviada pelo Telegram",
+   "Meta enviada pelo WhatsApp, ou pelo Telegram se você quiser",
    "Aviso de falta de equipe ou material",
    "O gestor decide a meta não cumprida",
    "Tudo registrado no Google Planilhas"
   ],
-  "acesso": "Internet. Usa a sua conta do Google e um robô do Telegram.",
+  "acesso": "Internet. Usa a sua conta do Google. O robô do Telegram é opcional: sem ele, as metas vão pelo WhatsApp.",
   "icone": "icones/hegu-metadodia.png",
   "download": {
-   "versao": "2.1",
+   "versao": "2.3",
    "data": "16/12/2026",
-   "tamanho": 386317,
-   "sha256": "c91a397c5da3ab757e5a532ac60196ab7ee35f28fa44cbb125e707858a86636c",
+   "tamanho": 395869,
+   "sha256": "13469af70da395b70c058c37e70b242d723356d971e665b5ac0eb8f8dd6c7a47",
    "preco": 10
   },
   "video": "videos/hegu-metadodia.mp4",
