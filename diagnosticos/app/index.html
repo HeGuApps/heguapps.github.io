@@ -2,15 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icone-180.png">
-<link rel="icon" href="icone-192.png">
-<meta name="theme-color" content="#1565C0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="HeGu Diag">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><meta name="theme-color" content="#0b1f3a">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diagnósticos"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Diagnósticos", "produto": "com.heguapps.diagnosticos"};window.HEGU_IOS.livre=function(){return /^#[JZ][A-Za-z0-9_-]{8,}$/.test(location.hash||'')};</script><script src="hegu-ios.js"></script>
+
 <title>HeGu Diagnósticos</title>
 <style>
 :root{--verde:#1E88E5;--verde-esc:#1565C0;--verde-claro:#E3F2FD;--cor-rgb:30,136,229;--cor-esc-rgb:21,101,192;--tinta:#16213a;--cinza:#66708a;--borda:#dde3ee;--fundo:#f4f6fb;--erro:#c0392b}
@@ -121,6 +117,16 @@ input.data{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .fipe-op{display:block;width:100%;text-align:left;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px;color:var(--tinta)}
 .fipe-op b{display:block;font-size:15px}.fipe-op span{color:var(--cinza);font-size:12px}
 .fipe-op.sel{border-color:var(--verde);background:var(--verde-claro);box-shadow:inset 0 0 0 1px var(--verde)}
+#oscBox .oscLinha{display:flex;gap:8px;align-items:center;margin:6px 0}
+#oscBox .oscLinha input{flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:700;text-align:center}
+#oscBox .oscTeste{padding:8px 10px;border-radius:12px;background:var(--fundo);margin:6px 0;font-size:14px;line-height:1.4}
+#oscBox .oscTeste b{display:block}
+#oscBox .oscTeste.ok{border-left:5px solid #2e7d32}
+#oscBox .oscTeste.atencao{border-left:5px solid #f9a825}
+#oscBox .oscTeste.falha{border-left:5px solid var(--erro)}
+#oscBox .oscPeca{display:flex;gap:10px;align-items:center;font-size:15px;margin:6px 0}
+#oscBox .oscPeca input{width:22px;height:22px;flex:0 0 22px}
+#oscBox .oscResumo{white-space:pre-wrap;font-size:14px;line-height:1.45;background:var(--verde-claro);border-radius:12px;padding:10px;margin:8px 0}
 small.nota{display:block;color:var(--cinza);font-size:12px;margin-top:6px}
 .ini-topo{display:flex;align-items:center;gap:14px;padding:6px 2px 10px}
 .ini-topo img{width:64px;height:64px;border-radius:50%;box-shadow:0 6px 18px rgba(var(--cor-rgb),.35)}
@@ -265,6 +271,7 @@ body[data-fz="2"] .item .q,body[data-fz="3"] .item .q{padding:10px 4px}
 <header>
   <img src="logo.png" alt="" class="logo-of">
   <div class="marca"><b id="hdrLoja">HeGu Diagnósticos</b><span id="hdrSub">Diagnóstico de entrada</span></div>
+  <button id="btnInicio" aria-label="Voltar ao início" style="display:none">🏠</button>
   <button id="btnCfg" aria-label="Configurações">⚙</button>
 </header>
 <div class="passos" id="passos"></div>
@@ -294,7 +301,7 @@ body[data-fz="2"] .item .q,body[data-fz="3"] .item .q{padding:10px 4px}
     <input id="iniBusca" placeholder="🔍 Buscar placa, cliente, telefone ou nº" style="margin:6px 0 8px">
     <div id="listaOS"></div>
   </div>
-  <div class="status" style="font-size:12px;opacity:.7;text-align:center">HeGu Diagnósticos · versão 1.2<br>HeGu Apps · Aplicativos para festas, família e seu negócio</div>
+  <div class="status" style="font-size:12px;opacity:.7;text-align:center">HeGu Diagnósticos · versão 1.5<br>HeGu Apps · Aplicativos para festas, família e seu negócio</div>
 </section>
 
 <!-- RECEBER -->
@@ -347,6 +354,7 @@ body[data-fz="2"] .item .q,body[data-fz="3"] .item .q{padding:10px 4px}
     <div class="fotos" id="osFotos"></div>
     <button class="btn sec" id="osFotosEnv">📤 Enviar as fotos pelo WhatsApp</button>
   </div>
+  <button class="btn pri" id="osInicio" style="flex-direction:column;gap:2px;font-size:19px;padding:18px;margin-top:16px">🏠 Voltar ao início<span style="font-size:13px;font-weight:500;opacity:.92">Novo atendimento ou buscar outro orçamento</span></button>
   <button class="btn lin" id="osExcluir" style="color:var(--erro)">🗑 Excluir este orçamento</button>
 </section>
 
@@ -482,6 +490,20 @@ body[data-fz="2"] .item .q,body[data-fz="3"] .item .q{padding:10px 4px}
     <div class="linha" style="display:none"><button class="btn sec" id="servAdd">🎤 Falar mais</button><button class="btn sec" id="servAddDig">⌨ Digitar mais</button></div>
     <button class="btn lin" id="servLimpa">↺ Refazer a lista</button>
     <button class="btn pri" id="servOk">✔ Continuar</button>
+  </div>
+  <div class="card" id="oscBox">
+    <label>🔌 Teste com osciloscópio (PC)</label>
+    <div id="oscPar" style="display:none">
+      <small class="nota" style="margin-top:0">Abra o HeGu Osciloscópio no computador. Ele mostra um código de 8 letras e números. Digite aqui uma vez só.</small>
+      <div class="oscLinha"><input id="oscCod" maxlength="9" placeholder="ABCD-1234" autocapitalize="characters" aria-label="Código do PC"><button class="btn sec" id="oscParBtn" style="flex:0 0 auto;width:auto;margin:0">Ligar</button></div>
+    </div>
+    <div id="oscLig" style="display:none">
+      <small class="nota" style="margin-top:0" id="oscPc"></small>
+      <button class="btn sec" id="oscPedir">🔌 Mandar este carro para o osciloscópio</button>
+      <div id="oscRes"></div>
+      <button class="btn lin" id="oscTroca" style="font-size:13px;padding:8px">Trocar de computador</button>
+    </div>
+    <div class="status" id="oscSt"></div>
   </div>
 </section>
 
@@ -837,6 +859,7 @@ function ir(id,semPilha){
   else if(id==='tJuntar')sub.textContent='Juntar orçamentos';
   else if(id==='tRel')sub.textContent='Relatório do mês';
   else sub.textContent=D.placa?('Orçamento '+D.id+' · '+D.placa):'Novo orçamento';
+  if($('btnInicio'))$('btnInicio').style.display=(id==='tIni'||id==='tBv')?'none':'';
   if(id==='tIni')desenhaInicio();
 }
 function irHub(){if(typeof trocaPlaca!=='undefined')trocaPlaca=false;pilha=pilha.filter(t=>t==='tIni');ir('tOS',true);pilha=['tIni'];desenhaHub()}
@@ -2133,7 +2156,7 @@ function desenhaNavMod(id,md,i){
   const sec=$(id); let nv=sec.querySelector('.nav-mod');
   if(!nv){nv=document.createElement('div');nv.className='nav-mod';sec.appendChild(nv)}
   const ant=md.l[i-1], prox=md.l[i+1];
-  nv.innerHTML='<button class="na"'+(ant?'':' disabled')+'>◀ '+(ant?ROTULO[ant]:'')+'</button><button class="np">🏠 Painel</button><button class="nx"'+(prox?'':' disabled')+'>'+(prox?ROTULO[prox]:'')+' ▶</button>';
+  nv.innerHTML='<button class="na"'+(ant?'':' disabled')+'>◀ '+(ant?ROTULO[ant]:'')+'</button><button class="np">📋 Painel</button><button class="nx"'+(prox?'':' disabled')+'>'+(prox?ROTULO[prox]:'')+' ▶</button>';
   nv.querySelector('.na').onclick=()=>ant&&vaiPara(ant);
   nv.querySelector('.nx').onclick=()=>{if(!prox)return;if(id==='t1'&&!D.placa){toast('Informe a placa primeiro.');return}vaiPara(prox)};
   nv.querySelector('.np').onclick=painelOS;
@@ -2448,6 +2471,127 @@ function linkNoEndereco(){if(temAndroid)return;const h=location.hash||'';if(!/^#
   if(!cfg('papel')||!cfg('loja')){cfg('linkPendente',u);toast('Configure a oficina primeiro. Depois o orçamento abre sozinho.',4500);return}
   recebe(u,'link')}
 
+
+// ---------- versão 1.4: voltar ao início de qualquer tela, guardando o que já foi preenchido
+function vaiInicio(){
+  const md=moduloDe(telaAtual);
+  if(md){guardaTela(telaAtual);
+    if(!D.placa){if(D.id&&!confirm('Este orçamento ainda não tem placa e não será salvo. Voltar ao início?'))return}
+    else salvaOS()}
+  pararCamera(); pilha=[]; ir('tIni',true);
+}
+$('btnInicio').onclick=vaiInicio;
+$('osInicio').onclick=vaiInicio;
+
+
+// ---------- versão 1.5: teste com osciloscópio no PC (HeGu Osciloscópio, Hantek 6074BE)
+const OSC_URL='https://dffdtvgfdwglefnijezf.supabase.co/rest/v1/rpc/', OSC_KEY='sb_publishable_31Bw3JlwRffZCtzQpRxUkQ_vSgPehD4';
+async function oscRpc(fn,dados){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await fetch(OSC_URL+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:OSC_KEY},body:JSON.stringify(dados),signal:ctl.signal});
+    if(!r.ok)throw new Error('http '+r.status); return await r.json()}finally{clearTimeout(t)}
+}
+function oscToken(){
+  let t=cfg('osc_token');
+  if(!t||t.length<32){const a=new Uint8Array(24);crypto.getRandomValues(a);t=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');cfg('osc_token',t)}
+  return t;
+}
+const OSC_MOTIVO={codigo:'Código não encontrado. Confira o código que aparece no computador.',espere:'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',cheio:'Esse computador já tem celulares demais ligados.',grande:'Dados grandes demais para mandar.',dados:'Dados inválidos.'};
+function oscErro(j){return OSC_MOTIVO[j&&j.motivo]||'O servidor recusou ('+((j&&j.motivo)||'erro')+').'}
+function oscMostra(){
+  if(!$('oscBox'))return;
+  const par=cfg('osc_par');
+  $('oscPar').style.display=par?'none':'block'; $('oscLig').style.display=par?'block':'none';
+  st($('oscSt'),'');
+  if(!par)return;
+  $('oscPc').textContent='Ligado ao computador: '+par;
+  const o=D.osc;
+  $('oscPedir').textContent=o&&o.id?'🔌 Mandar de novo para o osciloscópio':'🔌 Mandar este carro para o osciloscópio';
+  oscDesenhaRes();
+  if(o&&o.id&&o.status!=='pronto'&&o.status!=='cancelado')oscConsulta();
+}
+function oscDesenhaRes(){
+  const box=$('oscRes'), o=D.osc; box.innerHTML='';
+  if(!o||!o.id)return;
+  if(o.status!=='pronto'||!o.resultado){
+    const txt={novo:'Pedido enviado. Abra o pedido no computador para começar os testes.',testando:'O computador está fazendo os testes. O resultado aparece aqui sozinho.',cancelado:'Pedido cancelado.'}[o.status]||'Aguardando o computador.';
+    box.innerHTML='<div class="oscResumo">⏳ '+esc(txt)+'</div>'+(o.status==='cancelado'?'':'<button class="btn lin" id="oscAtualiza" style="font-size:14px;padding:10px">↻ Ver resultado</button>');
+    if($('oscAtualiza'))$('oscAtualiza').onclick=()=>oscConsulta(true);
+    return;
+  }
+  const r=o.resultado, ic={ok:'✅',atencao:'⚠️',falha:'❌'};
+  let h='<label>Resultado do osciloscópio</label>';
+  if(r.resumo)h+='<div class="oscResumo">'+esc(r.resumo)+'</div>';
+  (r.testes||[]).forEach(t=>{
+    const c=(t.conclusoes||[]).map(x=>esc(String(x).split(': ').slice(1).join(': ')||x)).join('<br>');
+    h+='<div class="oscTeste '+esc(t.status)+'"><b>'+(ic[t.status]||'•')+' '+esc(t.nome)+'</b>'+(c||(t.status==='ok'?'Dentro do esperado.':''))+(t.obs?'<br><i>'+esc(t.obs)+'</i>':'')+'</div>';
+  });
+  const pecas=(r.pecas||[]).filter(Boolean);
+  if(pecas.length){
+    h+='<label>Peças que o teste aponta</label>';
+    pecas.forEach((p,i)=>{h+='<label class="oscPeca" style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--tinta)"><input type="checkbox" checked data-i="'+i+'"> '+esc(p)+'</label>'});
+    h+='<button class="btn sec" id="oscPecasBtn">＋ Pôr as marcadas na lista de itens</button>';
+  }
+  if(r.resumo)h+='<button class="btn lin" id="oscExplBtn">💬 Usar o resumo nas explicações</button>';
+  box.innerHTML=h;
+  if($('oscPecasBtn'))$('oscPecasBtn').onclick=()=>{
+    const marc=[...box.querySelectorAll('.oscPeca input:checked')].map(x=>pecas[+x.dataset.i]);
+    if(!marc.length){toast('Marque pelo menos uma peça.');return}
+    const ja=new Set(lerServ().map(x=>x.d.toLowerCase()));
+    let n=0; marc.forEach(p=>{if(!ja.has(p.toLowerCase())){linhaServ('1',p);n++}});
+    $('servBox').style.display='block';
+    toast(n?n+(n>1?' peças incluídas':' peça incluída')+' na lista. Confira as quantidades.':'Essas peças já estão na lista.');
+  };
+  if($('oscExplBtn'))$('oscExplBtn').onclick=()=>{
+    const t='Teste com osciloscópio:\n'+r.resumo;
+    if((D.expl||'').includes(r.resumo)){toast('O resumo já está nas explicações.');return}
+    D.expl=(D.expl?D.expl.trim()+'\n\n':'')+t; if($('inExpl'))$('inExpl').value=D.expl; salvaOS();
+    toast('Resumo guardado. Ele aparece na tela de explicações.');
+  };
+}
+async function oscConsulta(manual){
+  const o=D.osc; if(!o||!o.id)return;
+  if(manual)st($('oscSt'),'<span class="spin"></span> Consultando...');
+  try{
+    const j=await oscRpc('osc_cel_pedidos',{p_token:oscToken(),p_ids:[o.id]});
+    if(!j.ok){if(j.motivo==='parear'){cfg('osc_par','');oscMostra();st($('oscSt'),'Este celular foi desligado do computador. Digite o código de novo.','erro')}else st($('oscSt'),oscErro(j),'erro');return}
+    const p=(j.pedidos||[]).find(x=>x.id===o.id);
+    if(!p){st($('oscSt'),manual?'O pedido não foi encontrado no servidor (pedidos ficam 30 dias).':'');return}
+    const mudou=p.status!==o.status;
+    o.status=p.status; if(p.resultado)o.resultado=p.resultado; salvaOS();
+    if(D.osc===o&&telaAtual==='t4'){oscDesenhaRes();st($('oscSt'),'');if(mudou&&p.status==='pronto')toast('Chegou o resultado do osciloscópio.')}
+  }catch(e){if(manual)st($('oscSt'),'Sem internet agora. Tente de novo daqui a pouco.','erro')}
+}
+$('oscParBtn').onclick=async()=>{
+  const c=$('oscCod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length!==8){toast('O código tem 8 letras e números, como ABCD-1234.');return}
+  st($('oscSt'),'<span class="spin"></span> Ligando ao computador...');
+  try{const nome=[cfg('nome'),cfg('loja')].filter(Boolean).join(' · ')||'Celular';
+    const j=await oscRpc('osc_cel_parear',{p_token:oscToken(),p_nome:nome,p_codigo:c});
+    if(!j.ok){st($('oscSt'),oscErro(j),'erro');return}
+    cfg('osc_par',j.pc||'PC'); $('oscCod').value=''; oscMostra(); toast('Celular ligado ao computador '+(j.pc||'')+'.');
+  }catch(e){st($('oscSt'),'Sem internet agora. Tente de novo daqui a pouco.','erro')}
+};
+$('oscTroca').onclick=()=>{if(!confirm('Ligar este celular a outro computador? Você vai digitar o código do novo PC.'))return;cfg('osc_par','');oscMostra()};
+$('oscPedir').onclick=async()=>{
+  const o=D.osc;
+  if(o&&o.id&&o.status!=='cancelado'&&!confirm(o.status==='pronto'?'Este carro já tem resultado do osciloscópio. Mandar um pedido novo?':'Já existe um pedido aberto para este carro. Cancelar esse e mandar de novo?'))return;
+  const its=lerServ().map(x=>x.q+' '+x.d);
+  const dados={marca:D.marca||'',modelo:D.modelo||'',ano:D.ano||'',motor:(D.extras||'').split('\n').filter(x=>x.trim()).slice(0,6).join(' · ').slice(0,300),placa:D.placa||'',
+    queixa:(D.demandas||'').slice(0,600),itens:its.slice(0,30).join('; ').slice(0,600),km:D.km||''};
+  if(!dados.marca&&!dados.modelo&&!dados.placa){toast('Preencha os dados do veículo antes.');return}
+  st($('oscSt'),'<span class="spin"></span> Mandando para o computador...');
+  try{
+    if(o&&o.id&&(o.status==='novo'||o.status==='testando'))await oscRpc('osc_cel_cancelar',{p_token:oscToken(),p_id:o.id}).catch(()=>{});
+    const j=await oscRpc('osc_cel_pedir',{p_token:oscToken(),p_os:String(D.id||''),p_dados:dados});
+    if(!j.ok){if(j.motivo==='parear'){cfg('osc_par','');oscMostra();st($('oscSt'),'Este celular foi desligado do computador. Digite o código de novo.','erro')}else st($('oscSt'),oscErro(j),'erro');return}
+    D.osc={id:j.id,status:j.status||'novo',quando:Date.now()}; salvaOS(); oscMostra();
+    toast('Pedido enviado. No computador ele aparece na tela inicial.',3500);
+  }catch(e){st($('oscSt'),'Sem internet agora. Tente de novo daqui a pouco.','erro')}
+};
+{const _irAntes=ir; ir=function(id,semPilha){const r=_irAntes(id,semPilha); if(id==='t4')oscMostra(); return r}}
+setInterval(()=>{if(telaAtual==='t4'&&D.osc&&D.osc.id&&(D.osc.status==='novo'||D.osc.status==='testando'))oscConsulta()},15000);
+
 // ---------- inicio do app
 document.querySelectorAll('input,textarea').forEach(e=>e.setAttribute('autocomplete','off'));
 if(!cfg('papel')||!cfg('loja')){ir('tBv',true);ajustaBv()} else ir('tIni',true);
@@ -2455,6 +2599,5 @@ window.addEventListener('load',()=>setTimeout(()=>{verificaRetorno();aoLink();li
 setTimeout(()=>{carregaTess().then(()=>worker('eng')).catch(()=>{})},2500);
 
 </script>
-<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

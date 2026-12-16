@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0b1f3a">
+<!-- HeGu iPhone -->
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HeGu Cifras"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>window.HEGU_IOS={"nome": "HeGu Cifras", "produto": "com.heguapps.cifras"};window.HEGU_IOS.livre=function(){return false};</script><script src="hegu-ios.js"></script>
+
+<title>HeGu Cifras</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="view active">
+    <header class="top">
+      <div class="brand"><span class="logo">⚡</span> HeGu Cifras</div>
+      <button class="chip" id="instChip" onclick="UI.pickInstrument()">🎸 Violão</button>
+      <button class="icon" onclick="UI.openSettings()" aria-label="Configurações">⚙</button>
+    </header>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Buscar música, artista, trecho da letra…" autocomplete="off">
+      <button class="icon" id="qClear" onclick="UI.clearSearch()">✕</button>
+    </div>
+    <nav class="tabs">
+      <button data-tab="songs" class="on">Músicas</button>
+      <button data-tab="lists">Listas</button>
+      <button data-tab="tuner">🎯 Afinador</button>
+      <button data-tab="online">Online</button>
+    </nav>
+    <main class="scroll" id="homeBody">
+      <div id="tab-songs" class="tab on">
+        <div class="sortbar">
+          <span id="songCount"></span>
+          <select id="sortSel">
+            <option value="recent">Recentes</option>
+            <option value="title">A–Z título</option>
+            <option value="artist">A–Z artista</option>
+            <option value="used">Mais tocadas</option>
+          </select>
+        </div>
+        <div id="songList"></div>
+      </div>
+      <div id="tab-lists" class="tab">
+        <div id="listList"></div>
+      </div>
+      <div id="tab-tuner" class="tab">
+        <div class="tuner">
+          <div class="tinsts" id="tInsts"></div>
+          <div class="trow"><button class="chip" id="tInst" onclick="Tuner.pickInst()"></button>
+            <button class="chip" id="tMode" onclick="Tuner.toggleMode()">Auto</button>
+            <button class="chip" id="tRef" onclick="Tuner.refSheet()">A4 = 440 Hz</button></div>
+          <svg id="tGauge" viewBox="0 0 300 170" class="tgauge"></svg>
+          <div class="tnote"><span id="tNote">—</span><sub id="tOct"></sub></div>
+          <div class="tinfo"><span id="tCents">toque uma corda</span><span id="tHz"></span></div>
+          <div class="tstrings" id="tStrings"></div>
+          <div class="tlevel"><div id="tLevel"></div></div>
+          <button class="btn primary" id="tBtn" onclick="Tuner.toggle()" style="width:100%">🎤 Ligar afinador</button>
+          <p class="muted small" style="text-align:center">Toque numa corda acima para ouvir o tom de referência. Em <b>Auto</b> o afinador reconhece a corda sozinho.</p>
+        </div>
+      </div>
+      <div id="tab-online" class="tab">
+        <div class="card">
+          <p class="muted">Busque no Cifra Club ou no Banana Cifras direto pelo app. Toque no resultado para importar a cifra (com tom original). Se a busca rápida falhar, use o navegador interno e toque em <b>⬇ Importar cifra</b> na página da música. Se ainda faltar algum trecho, selecione o texto da cifra na página (toque e segure, arraste até o fim) e toque em ⬇ Importar: o app importa exatamente o que foi selecionado.</p>
+          <div class="row">
+            <input id="oq" type="search" placeholder="Ex.: Tocando em frente Almir Sater">
+            <button class="btn primary" onclick="Online.search()">Buscar</button>
+          </div>
+          <div class="row wrap">
+            <button class="btn" onclick="Online.openSite('cifraclub')">🌐 Abrir Cifra Club</button>
+            <button class="btn" onclick="Online.openSite('banana')">🍌 Banana Cifras</button>
+            <button class="btn" onclick="Online.openSite('google')">🔎 Google “cifra”</button>
+          </div>
+        </div>
+        <div id="onlineResults"></div>
+      </div>
+    </main>
+    <button class="fab" id="fab" onclick="UI.fab()">＋</button>
+  </section>
+
+  <!-- ============ LIST DETAIL ============ -->
+  <section id="listView" class="view">
+    <header class="top">
+      <button class="icon" onclick="App.back()">←</button>
+      <div class="title grow" id="lvTitle">Lista</div>
+      <button class="icon" onclick="Lists.menu()">⋮</button>
+    </header>
+    <div class="list-actions">
+      <button class="btn primary" onclick="Lists.play(0)">▶ Tocar repertório</button>
+      <button class="btn" onclick="Lists.addSongs()">＋ Músicas</button>
+      <button class="btn" id="lvReorder" onclick="Lists.toggleReorder()">↕ Ordenar</button>
+    </div>
+    <main class="scroll" id="lvBody"></main>
+  </section>
+
+  <!-- ============ VIEWER ============ -->
+  <section id="viewer" class="view">
+    <header class="top vtop" id="vTop">
+      <button class="icon" onclick="App.back()">←</button>
+      <div class="grow vtitle">
+        <div id="vTitle">—</div>
+        <div id="vSub" class="muted small">—</div>
+      </div>
+      <button class="icon mic" id="micBtn" onclick="Follow.toggle()" aria-label="Seguir o canto">🎤</button>
+      <button class="icon metro" id="metroBtn" onclick="Metro.toggle()" aria-label="Metrônomo">🥁</button>
+      <button class="icon" onclick="Viewer.editCurrent()" aria-label="Editar">✎</button>
+      <button class="icon" onclick="Viewer.menu()">⋮</button>
+    </header>
+    <div id="chordStrip" class="chordstrip"></div>
+    <div id="vScroll" class="vscroll">
+      <div id="vContent" class="sheet"></div>
+      <div id="vEnd" class="vend"></div>
+    </div>
+    <div id="countIn" class="countin"></div>
+    <div id="followLine" class="followline"></div>
+    <div id="followInfo" class="followinfo"></div>
+    <div id="beatDot" class="beatdot"></div>
+    <div class="vbar" id="vBar">
+      <div class="vgroup">
+        <button class="vb" onclick="Viewer.transpose(-1)">♭</button>
+        <div class="vlabel"><small>Tom</small><b id="vKey">—</b></div>
+        <button class="vb" onclick="Viewer.transpose(1)">♯</button>
+      </div>
+      <div class="vgroup">
+        <button class="vb" onclick="Viewer.speed(-1)">−</button>
+        <button class="vb play" id="playBtn" onclick="Viewer.toggleScroll()">▶</button>
+        <button class="vb" onclick="Viewer.speed(1)">+</button>
+        <div class="vlabel"><small id="bpmLbl">BPM</small><b id="vSpeed">—</b></div>
+      </div>
+      <div class="vgroup">
+        <button class="vb" onclick="Viewer.zoom(-1)" aria-label="Diminuir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>
+        <button class="vb" onclick="Viewer.zoom(1)" aria-label="Aumentar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
+      </div>
+    </div>
+    <div class="vnav" id="vNav">
+      <button class="btn" id="vPrev" onclick="Viewer.prevSong()">◀ </button>
+      <span id="vPos" class="muted small"></span>
+      <button class="btn" id="vNext" onclick="Viewer.nextSong()"> ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section id="editor" class="view">
+    <header class="top">
+      <button class="icon" onclick="App.back()">←</button>
+      <div class="title grow" id="edHead">Nova cifra</div>
+      <button class="btn primary" onclick="Editor.save()">Salvar</button>
+    </header>
+    <main class="scroll pad">
+      <label>Título<input id="edTitle" placeholder="Nome da música"></label>
+      <label>Artista<input id="edArtist" placeholder="Artista / banda"></label>
+      <div class="grid3">
+        <label>Tom original<input id="edKey" placeholder="auto"></label>
+        <label>BPM original<input id="edBpm" type="number" inputmode="numeric" placeholder="ex.: 92"></label>
+        <label>Duração<input id="edDur" placeholder="mm:ss"></label>
+      </div>
+      <div class="row wrap">
+        <button class="btn" id="tapBtn" onclick="Editor.tap()">👆 Tap tempo</button>
+        <button class="btn" onclick="Editor.findBpm()">🔎 Pesquisar BPM</button>
+        <label class="inline">Capo <select id="edCapo"></select></label>
+      </div>
+      <label>Cifra (acordes acima da letra, ou formato [C]letra)
+        <textarea id="edText" spellcheck="false" placeholder="[Intro] C  G  Am  F&#10;&#10;C              G&#10;Exemplo de letra aqui"></textarea>
+      </label>
+      <p class="muted small">Dica: cole a cifra copiada de qualquer site. O app reconhece linhas de acordes, seções [Refrão], tablaturas e o formato ChordPro.</p>
+      <button class="btn danger" id="edDel" onclick="Editor.remove()">Excluir música</button>
+    </main>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="settings" class="view">
+    <header class="top">
+      <button class="icon" onclick="App.back()">←</button>
+      <div class="title grow">Configurações</div>
+    </header>
+    <main class="scroll pad" id="setBody"></main>
+  </section>
+
+</div>
+
+<!-- modal / sheet -->
+<div id="sheetBg" class="sheetbg" onclick="UI.closeSheet()"></div>
+<div id="sheet" class="bsheet"></div>
+<div id="toast" class="toast"></div>
+
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

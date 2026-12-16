@@ -125,10 +125,16 @@ window.APPS=[
   "nome": "HeGu Cifras",
   "grupo": "Festa e música",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "cifras/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "cifras/instalar.html"
   ],
   "frase": "A cifra rola sozinha no ritmo da música.",
-  "texto": "Monte seu repertório, escolha o instrumento e toque sem encostar na tela. O modo que segue o canto acelera ou segura a rolagem conforme você canta.",
+  "texto": "Monte seu repertório, escolha o instrumento e toque sem encostar na tela. O modo que segue o canto (no Android) acelera ou segura a rolagem conforme você canta.",
   "itens": [
    "Violão, cavaquinho, ukulele, baixo, teclado e outros",
    "Mudança de tom e capotraste",
@@ -399,8 +405,9 @@ window.APPS=[
   "grupo": "Seu negócio",
   "plat": [
    "Android",
-   "Navegador"
+   "iPhone"
   ],
+  "iphone": "diagnosticos/app/instalar.html",
   "frase": "Da placa ao orçamento aprovado pelo WhatsApp, para oficinas.",
   "texto": "O balcão registra o carro, o mecânico faz o diagnóstico, o app monta o orçamento e o cliente aprova pelo WhatsApp. Cada oficina põe o nome, a logo e a cor dela no primeiro uso.",
   "itens": [
@@ -494,7 +501,13 @@ window.APPS=[
   "nome": "HeGu Estruturas NBR",
   "grupo": "Seu negócio",
   "plat": [
-   "Android"
+   "Android",
+   "iPhone"
+  ],
+  "iphone": "estruturas/instalar.html",
+  "extra": [
+   "Como instalar no iPhone",
+   "estruturas/instalar.html"
   ],
   "frase": "Vigas, pilares e sapatas com a conta aberta, passo a passo.",
   "texto": "Escolha madeira, concreto ou aço, defina vãos e cargas e veja resistência, momento e flecha. A memória de cálculo abre trecho a trecho e sai em PDF.",
