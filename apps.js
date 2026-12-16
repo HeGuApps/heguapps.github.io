@@ -422,7 +422,8 @@ window.APPS=[
    "Orçamento e relatório em PDF com a sua logo",
    "Cotação em várias autopeças",
    "Modo para quem trabalha sozinho",
-   "Histórico do carro e lembrete de revisão"
+   "Histórico do carro e lembrete de revisão",
+   "Teste com osciloscópio Hantek pelo computador (programa para Windows incluso)"
   ],
   "acesso": "Câmera, para ler a placa e fotografar o carro.",
   "extra": [
@@ -602,13 +603,13 @@ window.APPS=[
    "iPhone"
   ],
   "frase": "O funcionário digita o código e o ponto fica registrado na hora.",
-  "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa e aparecem nos computadores das lojas em até 1 minuto.",
+  "texto": "Um celular ou tablet fica na loja e a equipe bate o ponto com o próprio código. As batidas vão para uma planilha do Google na conta da sua empresa, e você acompanha tudo pelo navegador. Vem com o kit da nuvem e um guia passo a passo.",
   "itens": [
    "Entrada e saída com o código do funcionário",
    "Batida repetida em menos de 2 minutos é recusada",
    "Sem internet, a batida fica guardada e é enviada depois",
    "Várias lojas na mesma planilha",
-   "Planilha Excel do mês e folha de ponto em PDF"
+   "Painel do mês e folha de ponto em PDF pelo navegador"
   ],
   "acesso": "Internet. Usa uma planilha do Google na conta da sua empresa; os dados ficam com você.",
   "extra": [
