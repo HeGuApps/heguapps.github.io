@@ -595,6 +595,33 @@ window.APPS=[
   "capa": "videos/hegu-metadodia.jpg"
  },
  {
+  "id": "hegu-cronograma",
+  "nome": "HeGu Cronograma",
+  "grupo": "Seu negócio",
+  "plat": [
+   "Android"
+  ],
+  "frase": "O cronograma da obra vira a meta de cada equipe, todo dia.",
+  "texto": "Monte o cronograma pelas plantas ou importe um pronto do Excel ou do MS Project. O app calcula as datas por dias úteis e emite a programação diária, que chega sozinha no HeGu Obra e no HeGu Meta do Dia.",
+  "itens": [
+   "Cronograma montado no app ou importado do Excel ou MS Project",
+   "Datas por dias úteis e caminho crítico",
+   "Programação diária por encarregado",
+   "Ligado ao HeGu Obra e ao HeGu Meta do Dia",
+   "Revisões do cronograma guardadas"
+  ],
+  "acesso": "Internet. Usa a mesma conta do HeGu Obra.",
+  "nota": "Funciona junto com o HeGu Obra (conta da obra) e, se quiser, com a planilha do HeGu Meta do Dia.",
+  "icone": "icones/hegu-cronograma.png",
+  "download": {
+   "versao": "1.1",
+   "data": "17/12/2026",
+   "tamanho": 1039592,
+   "sha256": "d250ca4568555954b1db2b360e867b629b776813e2af298912464fe2eb23944e",
+   "preco": 10
+  }
+ },
+ {
   "id": "hegu-ponto",
   "nome": "HeGu Ponto",
   "grupo": "Seu negócio",
