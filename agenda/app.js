@@ -768,7 +768,7 @@ async function loadPub(){$('#app').innerHTML=telaEspera('Abrindo a agenda…');
  try{const{data,error}=await sb.rpc('agenda_publica',{p_slug:SLUG});if(error)throw error;
   if(!data){MODE='erro';ERRO='Essa agenda não existe ou mudou de endereço. Peça o link novo ao estabelecimento.';render();return}
   PUB=data;S={negocio:data.negocio,servicos:data.servicos,profissionais:data.profissionais,reservas:[],bloqueios:[],clientes:{},msgs:{...MSGS},envios:{},camp:{}};
-  S.negocio.pix=S.negocio.pix||{};document.title=S.negocio.nome+' · agendar';MODE='cliente';render()}
+  try{normalize()}catch(x){}S.negocio.pix=S.negocio.pix||{};document.title=S.negocio.nome+' · agendar';MODE='cliente';render()}
  catch(e){MODE='erro';ERRO=erroPt(e);render()}}
 async function buscaMinha(cod,el){el.disabled=true;el.textContent='Buscando…';
  const{data,error}=await sb.rpc('agenda_minha_reserva',{p_slug:SLUG,p_codigo:cod,p_fone:cs.fone});
