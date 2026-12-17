@@ -456,6 +456,7 @@ window.APPS=[
    "Link de agendamento para o cliente",
    "Serviços, preços e horários editáveis",
    "Aviso de novo agendamento",
+   "Mudar horário ou cancelar avisando o cliente no WhatsApp",
    "Demonstração antes de criar a conta"
   ],
   "acesso": "Internet e notificações. Pede uma conta com e-mail.",
@@ -466,10 +467,10 @@ window.APPS=[
   "iphone": "agenda/instalar.html",
   "icone": "icones/hegu-agenda.png",
   "download": {
-   "versao": "1.0.9",
+   "versao": "1.2.0",
    "data": "17/12/2026",
-   "tamanho": 390489,
-   "sha256": "ffb30b40556a7320e0c4b17961b7b57844ae799b929eabc24bb4d92640c0fad5",
+   "tamanho": 393647,
+   "sha256": "a7701268e99e6396d0c9fdb242f68ab85db1e3f327737256620412b9144e6ec4",
    "preco": 10
   },
   "video": "videos/hegu-agenda.mp4",

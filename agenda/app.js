@@ -4,6 +4,7 @@ const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DIASL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const ST={pendente:'A confirmar',confirmada:'Confirmada',concluida:'Concluída',cancelada:'Cancelada',faltou:'Não veio'};
+const stLbl=r=>r.status==='pendente'&&r.proposta?'Aguardando cliente':ST[r.status];
 const FORMAS=['Pix','Dinheiro','Cartão de débito','Cartão de crédito'];
 const CORES=['#1aa7ec','#e63946','#7b4fd6','#d6338a','#1f9d55','#f08c00','#0f1e2a','#8a5a3b'];
 const ICONS={
@@ -44,6 +45,8 @@ const slugify=s=>String(s||'meu-negocio').normalize('NFD').replace(/[̀-ͯ]/g,''
 function horPadrao(){const h={};for(let i=0;i<7;i++)h[i]=i===0?{on:false,ini:'09:00',fim:'18:00',pi:'',pf:''}:i===6?{on:true,ini:'09:00',fim:'15:00',pi:'',pf:''}:{on:true,ini:'09:00',fim:'19:00',pi:'12:00',pf:'13:00'};return h}
 
 const MSGS={
+ proposta:'Olá, {nome}! Sobre o seu pedido em {negocio} para {data_pedida} às {hora_pedida}: {motivo}. Posso te atender {data} às {hora} ({servico}) com {profissional}? Se estiver bom, responda SIM que eu confirmo.',
+ cancelamento:'Olá, {nome}. Sua reserva em {negocio} para {data} às {hora} ({servico}) foi cancelada. {motivo} Pedimos desculpas. Se quiser marcar outro horário, é só escolher aqui: {link}',
  confirmacao:'Olá, {nome}! Sua reserva em {negocio} está confirmada: {data} às {hora} ({servico}) com {profissional}. Código {codigo}. Se precisar remarcar ou cancelar: {gerenciar}',
  lembrete:'Oi, {nome}! Passando para lembrar do seu horário em {negocio}: {data} às {hora}. Até lá! Se precisar remarcar: {gerenciar}',
  avaliacao:'Oi, {nome}! Obrigado pela visita ao {negocio}. Se gostou, deixa uma avaliação pra gente no Google? Leva um minutinho: {avaliacao}',
@@ -88,7 +91,7 @@ function seed(){
 const SEED_NAMES=new Set(['Ana Souza','Bruno Lima','Camila Rocha','Diego Alves','Elaine Costa','Fábio Nunes','Gabi Martins','Heitor Dias']);
 let S=null,MODE='',SLUG='',PUB=null,CFG={},sb=null,USER=null;
 const KEYR='hegu-agenda-real',KEYM='hegu-agenda-modo';
-function normalize(){S.reservas=S.reservas||[];S.bloqueios=S.bloqueios||[];S.servicos=S.servicos||[];S.profissionais=S.profissionais||[];S.espera=S.espera||[];
+function normalize(){S.reservas=S.reservas||[];S.reservas.forEach(r=>{if(r&&r.proposta&&r.status!=='pendente')delete r.proposta});S.bloqueios=S.bloqueios||[];S.servicos=S.servicos||[];S.profissionais=S.profissionais||[];S.espera=S.espera||[];
  S.clientes=S.clientes||{};const n=S.negocio;n.fidelidade=n.fidelidade||{on:false,n:10,premio:'1 atendimento grátis'};if(n.avaliacao==null)n.avaliacao='';if(n.cancelarAte==null)n.cancelarAte=3;if(n.clienteMexe==null)n.clienteMexe=true;if(n.avisosOn==null)n.avisosOn=true;
  S.profissionais.forEach(p=>{if(p.comissao==null)p.comissao=0});S.msgs={...MSGS,...(S.msgs||{})};S.envios=S.envios||{};S.camp=S.camp||{id:'',txt:'',pub:'todos'};S.negocio.avisoHora=S.negocio.avisoHora||'08:00';S.negocio.pix=S.negocio.pix||{tipo:'Celular',chave:'',nome:'',cidade:'',cobranca:'nenhuma',sinalPct:30};
  S.reservas.forEach(r=>{if(!r.nomes)r.nomes=r.servicos.map(id=>S.servicos.find(x=>x.id===id)?.nome||'Serviço')})}
@@ -105,6 +108,8 @@ const servNomes=r=>(r.nomes&&r.nomes.length?r.nomes:r.servicos.map(id=>serv(id)?
 const first=n=>String(n||'').trim().split(/\s+/)[0];
 const fill=(t,v)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
 const rv=r=>({nome:first(r.cliente.nome),negocio:N().nome,data:dExt(r.data),hora:r.ini,servico:servNomes(r),profissional:prof(r.profId)?.nome||'',codigo:r.codigo,link:link(),gerenciar:`${link()}&r=${r.codigo}`,avaliacao:N().avaliacao||''});
+const rvP=r=>{const d=(r.proposta&&r.proposta.de)||{};return{...rv(r),motivo:String((r.proposta&&r.proposta.motivo)||'').trim().replace(/[\s.!;,]+$/,''),data_pedida:d.data?dExt(d.data):'',hora_pedida:d.ini||''}};
+const msgCanc=(r,mot)=>{mot=String(mot||'').trim().replace(/[\s.!;,]+$/,'');return fill(S.msgs.cancelamento,{...rv(r),motivo:mot?(/^motivo/i.test(mot)?mot:'Motivo: '+mot)+'.':''}).replace(/ {2,}/g,' ').replace(/ ([.,!?])/g,'$1')};
 const waHref=(fone,msg)=>`https://wa.me/${waNum(fone)}?text=${encodeURIComponent(msg)}`;
 const chaveCli=(nome,fone)=>digits(fone)||String(nome||'').toLowerCase();
 const fmtN=v=>(Math.round((Number(v)||0)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -129,7 +134,7 @@ function closeSheet(){const s=$('#sheet');s.hidden=true;s.innerHTML=''}
 function hideSheet(){if($('#sheet').hidden)return;if(history.state&&history.state.sheet)history.back();else closeSheet()}
 
 /* ---------- horários livres ---------- */
-function slots(pid,data,dur){
+function slots(pid,data,dur,ign){
  const p=prof(pid);if(!p||!p.ativo||!dur)return[];
  const t=today();if(data<t||data>addD(t,N().diasFrente))return[];
  if((p.folgas||[]).includes(data))return[];
@@ -137,7 +142,7 @@ function slots(pid,data,dur){
  let win=[[toM(h.ini),toM(h.fim)]];const pi=toM(h.pi),pf=toM(h.pf);
  if(pi!=null&&pf!=null&&pf>pi)win=[[toM(h.ini),pi],[pf,toM(h.fim)]];
  const now=new Date();const cut=data===t?now.getHours()*60+now.getMinutes()+N().antecedencia*60:0;
- const busy=MODE==='cliente'?PUB.ocupado.filter(o=>(o.p===pid||o.p==='todos')&&o.d===data).map(o=>[toM(o.i),toM(o.f)]):S.reservas.filter(r=>r.profId===pid&&r.data===data&&(r.status==='pendente'||r.status==='confirmada'||r.status==='concluida')).map(r=>[toM(r.ini),toM(r.fim)])
+ const busy=MODE==='cliente'?PUB.ocupado.filter(o=>(o.p===pid||o.p==='todos')&&o.d===data).map(o=>[toM(o.i),toM(o.f)]):S.reservas.filter(r=>r.id!==ign&&r.profId===pid&&r.data===data&&(r.status==='pendente'||r.status==='confirmada'||r.status==='concluida')).map(r=>[toM(r.ini),toM(r.fim)])
   .concat(S.bloqueios.filter(b=>(b.profId==='todos'||b.profId===pid)&&b.data===data).map(b=>[toM(b.ini),toM(b.fim)]));
  const out=[],st=Number(N().intervalo)||30;
  for(const[a,b]of win)for(let m=a;m+dur<=b;m+=st){if(m<cut)continue;if(busy.some(([x,y])=>m<y&&m+dur>x))continue;out.push(m)}
@@ -167,14 +172,14 @@ function renderPainel(){
  <main class="wrap" id="pv">${({agenda:vAgenda,vendas:vVendas,clientes:vClientes,ajustes:vAjustes})[tab]()}</main>
  <nav class="nav" aria-label="Seções"><div class="wrap">${tabs.map(([k,l,i])=>`<button data-act="tab" data-v="${k}" aria-current="${tab===k}">${ic(i,22)}${l}${k==='agenda'&&pend?`<span class="badge">${pend}</span>`:''}</button>`).join('')}</div></nav>`;
 }
-function resCard(r){const p=prof(r.profId);return `<button class="res ${r.status==='cancelada'?'off':''}" style="--c:${esc(p?.cor||'')}" data-act="open" data-v="${r.id}"><span class="hr">${r.ini}</span><span><b>${esc(r.cliente.nome)}</b><small>${esc(servNomes(r))} · ${esc(p?.nome||'—')}</small></span><span class="pill st-${r.status}">${ST[r.status]}</span></button>`}
+function resCard(r){const p=prof(r.profId);return `<button class="res ${r.status==='cancelada'?'off':''}" style="--c:${esc(p?.cor||'')}" data-act="open" data-v="${r.id}"><span class="hr">${r.ini}</span><span><b>${esc(r.cliente.nome)}</b><small>${esc(servNomes(r))} · ${esc(p?.nome||'—')}</small></span><span class="pill st-${r.status}">${stLbl(r)}</span></button>`}
 function vAgenda(){
  const t=today();
  const pend=S.reservas.filter(r=>r.status==='pendente'&&r.data>=t).sort((a,b)=>(a.data+a.ini).localeCompare(b.data+b.ini));
  const day=S.reservas.filter(r=>r.data===dia&&(fProf==='todos'||r.profId===fProf)).sort((a,b)=>a.ini.localeCompare(b.ini));
  const bl=S.bloqueios.map((b,i)=>({...b,i})).filter(b=>b.data===dia&&(fProf==='todos'||b.profId==='todos'||b.profId===fProf));
  const prev=day.filter(r=>r.status==='confirmada'||r.status==='pendente').reduce((a,r)=>a+r.total,0);
- return `${pend.length?`<section class="pend"><h3>Aguardando sua confirmação (${pend.length})</h3>${pend.map(r=>`<div class="li"><div class="grow"><b>${esc(r.cliente.nome)}</b><br><small class="mute">${dExt(r.data)} · ${r.ini} · ${esc(servNomes(r))}</small></div><button class="btn sm" data-act="conf" data-v="${r.id}">Confirmar</button><button class="btn sm out" data-act="open" data-v="${r.id}">Ver</button></div>`).join('')}</section>`:''}
+ return `${pend.length?`<section class="pend"><h3>Aguardando sua confirmação (${pend.length})</h3>${pend.map(r=>`<div class="li"><div class="grow"><b>${esc(r.cliente.nome)}</b><br><small class="mute">${dExt(r.data)} · ${r.ini} · ${esc(servNomes(r))}${r.proposta?' · novo horário, aguardando o cliente':''}</small></div>${r.proposta?'':`<button class="btn sm" data-act="conf" data-v="${r.id}">Confirmar</button>`}<button class="btn sm out" data-act="open" data-v="${r.id}">Ver</button></div>`).join('')}</section>`:''}
 ${(()=>{const n=avisos(clientes()).length;return n?`<section class="tip row"><div class="grow"><b>${n} mensage${n>1?'ns':'m'} sugerida${n>1?'s':''} para hoje</b><br><small class="mute">Clientes na época de voltar e aniversariantes.</small></div><button class="btn sm" data-act="tab" data-v="clientes">Ver</button></section>`:''})()}
  ${secLembretes()}${secEspera()}
  <div class="dnav"><button class="ib" data-act="dprev" aria-label="Dia anterior">${ic('left')}</button><div class="lbl">${dia===t?'Hoje, ':''}${dExt(dia)}</div><button class="ib" data-act="dnext" aria-label="Próximo dia">${ic('right')}</button></div>
@@ -211,14 +216,16 @@ function openRes(id){
  const msgC=fill(S.msgs.confirmacao,rv(r));
  const msgL=fill(S.msgs.lembrete,rv(r));
  const a=[];
- if(r.status==='pendente')a.push(`<button class="btn" data-act="conf" data-v="${r.id}">${ic('check')}Confirmar</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar</button>`);
+ if(r.status==='pendente'&&!r.proposta)a.push(`<button class="btn" data-act="conf" data-v="${r.id}">${ic('check')}Confirmar</button><button class="btn out" data-act="mudar" data-v="${r.id}">${ic('clock')}Mudar horário</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar</button>`);
+ if(r.status==='pendente'&&r.proposta)a.push(`<button class="btn full" data-act="propok" data-v="${r.id}">${ic('check')}Cliente aceitou, confirmar</button>${digits(r.cliente.fone).length>=10?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waHref(r.cliente.fone,fill(S.msgs.proposta,rvP(r))))}">${ic('chat')}Reenviar pedido</a>`:''}<button class="btn out" data-act="mudar" data-v="${r.id}">Outro horário</button><button class="btn out" data-act="propvolta" data-v="${r.id}">Voltar ao horário pedido</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar</button>`);
  if(r.status==='confirmada')a.push(`<button class="btn full" data-act="concluir" data-v="${r.id}">${ic('check')}Atendimento concluído</button><button class="btn out" data-act="faltou" data-v="${r.id}">Não veio</button><button class="btn out" data-act="cancelar" data-v="${r.id}">Cancelar</button>`);
  if(r.serie&&(r.status==='confirmada'||r.status==='pendente'))a.push(`<button class="btn out full" data-act="cancserie" data-v="${r.id}">Cancelar esta e as próximas do horário fixo</button>`);
  if(r.status==='concluida'&&n.avaliacao&&digits(r.cliente.fone).length>=10&&!S.envios['aval:'+r.id])a.push(`<a class="btn wa full" target="_blank" rel="noopener" data-act="avalok" data-v="${r.id}" href="${esc(waHref(r.cliente.fone,fill(S.msgs.avaliacao,rv(r))))}">${ic('estrela')}Pedir avaliação no Google</a>`);
  if(['concluida','faltou','cancelada'].includes(r.status))a.push(`<button class="btn out full" data-act="reabrir" data-v="${r.id}">Reabrir reserva</button>`);
  if(r.sinal&&!r.sinalPago&&r.status!=='cancelada')a.push(`<button class="btn out full" data-act="pixok" data-v="${r.id}">Marcar Pix antecipado como recebido</button>`);
- sheet(`<span class="pill st-${r.status}">${ST[r.status]}</span><h2 style="margin-top:10px">${esc(r.cliente.nome)}</h2><p class="mute" style="margin:4px 0 12px">${esc(r.cliente.fone)} · código ${r.codigo}${r.origem==='painel'?' · lançado no painel':' · pelo link'}</p>
+ sheet(`<span class="pill st-${r.status}">${stLbl(r)}</span><h2 style="margin-top:10px">${esc(r.cliente.nome)}</h2><p class="mute" style="margin:4px 0 12px">${esc(r.cliente.fone)} · código ${r.codigo}${r.origem==='painel'?' · lançado no painel':' · pelo link'}</p>
  <div class="kv"><span>Quando</span><b>${dExt(r.data)}, ${r.ini}–${r.fim}</b></div>
+ ${r.proposta&&r.status==='pendente'?(()=>{const d=r.proposta.de||{};return `<section class="tip"><b>Novo horário sugerido ao cliente</b><br><small class="mute">Ele pediu ${d.data?dExt(d.data):''} às ${esc(d.ini||'')}${d.profId&&d.profId!==r.profId?' com '+esc(prof(d.profId)?.nome||''):''}. Motivo: ${esc(String(r.proposta.motivo||'').trim().replace(/[\s.!;,]+$/,''))}. Quando ele responder SIM, toque em "Cliente aceitou".</small></section>`})():''}
  <div class="kv"><span>Profissional</span><b>${esc(p?.nome||'—')}</b></div>
  ${r.servicos.map(id=>`<div class="kv"><span>${esc(serv(id)?.nome)}</span><b>${serv(id)?.preco!=null?R(serv(id).preco):'a combinar'}</b></div>`).join('')}
  <div class="kv"><span>Total</span><b>${R(r.total)}</b></div>
@@ -230,7 +237,7 @@ function openRes(id){
  ${r.status==='cancelada'&&r.canceladoCliente?`<p class="err">O cliente cancelou pelo link.</p>`:''}
  ${r.obs?`<p><b>Obs. do cliente:</b> ${esc(r.obs)}</p>`:''}
  <div class="acts">${a.join('')}
- <a class="btn wa" href="https://wa.me/${waNum(r.cliente.fone)}?text=${encodeURIComponent(msgC)}" target="_blank" rel="noopener">${ic('chat')}Confirmação</a><a class="btn wa" href="https://wa.me/${waNum(r.cliente.fone)}?text=${encodeURIComponent(msgL)}" target="_blank" rel="noopener">${ic('chat')}Lembrete</a>
+ ${r.status!=='pendente'&&r.status!=='confirmada'||r.proposta?'':`<a class="btn wa" href="https://wa.me/${waNum(r.cliente.fone)}?text=${encodeURIComponent(msgC)}" target="_blank" rel="noopener">${ic('chat')}Confirmação</a>`}${r.status==='pendente'||r.status==='confirmada'?`<a class="btn wa" href="https://wa.me/${waNum(r.cliente.fone)}?text=${encodeURIComponent(msgL)}" target="_blank" rel="noopener">${ic('chat')}Lembrete</a>`:''}${r.status==='cancelada'&&!r.canceladoCliente&&digits(r.cliente.fone).length>=10?`<a class="btn wa full" href="${esc(waHref(r.cliente.fone,msgCanc(r,r.motivoCanc)))}" target="_blank" rel="noopener">${ic('chat')}Avisar o cliente do cancelamento</a>`:''}
  <button class="btn out full" data-act="cedit" data-v="${esc(k)}">${ic('users')}Ficha do cliente</button></div>`);
 }
 function openConcluir(id){const r=S.reservas.find(x=>x.id===id);const k=chaveCli(r.cliente.nome,r.cliente.fone),fid=fidOf(k),pk=pacotesDe(k).filter(x=>x.resta>0&&r.servicos.includes(x.serv));
@@ -251,6 +258,40 @@ function openNovo(pre){pre=pre||{};const sv=S.servicos.filter(s=>s.ativo);
  <div class="row"><label class="f grow"><span>Data</span><input id="nd" type="date" value="${dia}"></label><label class="f grow"><span>Hora</span><input id="nh" type="time" value="09:00" step="300"></label></div>
  <div class="row"><label class="f grow"><span>Horário fixo</span><select id="nrep"><option value="0">Só esta vez</option><option value="7">Toda semana</option><option value="14">A cada 2 semanas</option><option value="28">A cada 4 semanas</option></select></label><label class="f grow"><span>Quantas vezes</span><select id="nvez">${[4,8,12,26].map(v=>`<option value="${v}">${v} vezes</option>`).join('')}</select></label></div>
  <div id="nerr" class="err"></div><div class="acts"><button class="btn full" data-act="novook">Salvar agendamento</button></div>`)}
+let mud=null;
+function openMudar(id){const r=S.reservas.find(x=>x.id===id);if(!r)return;mud={id};const de=(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,profId:r.profId};
+ const ps=profsFor(r.servicos),lista=ps.some(p=>p.id===r.profId)||!prof(r.profId)?ps:ps.concat(prof(r.profId));
+ sheet(`<h2>Mudar horário</h2><p class="mute">${esc(r.cliente.nome)} pediu ${dExt(de.data)} às ${esc(de.ini)}. Escolha outro horário e escreva o motivo. A mensagem vai pelo seu WhatsApp e o novo horário fica guardado até o cliente responder.</p>
+ <label class="f"><span>Profissional</span><select id="mp">${lista.map(p=>`<option value="${p.id}" ${p.id===r.profId?'selected':''}>${esc(p.nome)}</option>`).join('')}</select></label>
+ <label class="f"><span>Data</span><input id="md" type="date" value="${r.data}"></label>
+ <div id="mslots" class="slots"></div>
+ <label class="f"><span>Ou digite a hora</span><input id="mh" type="time" step="300" value=""></label>
+ <label class="f"><span>Motivo (vai na mensagem)</span><textarea id="mm" placeholder="Ex.: nesse horário já tenho outro cliente">${esc((r.proposta&&r.proposta.motivo)||'')}</textarea></label>
+ <div id="mprev" class="mute" style="white-space:pre-wrap;font-size:.9em;margin:6px 0"></div><div id="merr" class="err"></div>
+ <div class="acts"><a id="menv" class="btn wa full" target="_blank" rel="noopener" data-act="mudok" data-v="${r.id}">${ic('chat')}Enviar no WhatsApp</a></div>`);
+ mudarUpd()}
+function mudarUpd(){const r=mud&&S.reservas.find(x=>x.id===mud.id);if(!r||!$('#md'))return;
+ const pid=$('#mp').value,data=$('#md').value,dur=toM(r.fim)-toM(r.ini),h=$('#mh').value||'';
+ const sl=data?slots(pid,data,dur,r.id):[];
+ $('#mslots').innerHTML=data?(sl.length?sl.map(m=>`<button class="slot" data-act="mhora" data-v="${toH(m)}" aria-pressed="${toH(m)===h}">${toH(m)}</button>`).join(''):'<small class="mute">Sem horário livre nesse dia para essa duração. Pode digitar a hora assim mesmo.</small>'):'';
+ const mot=$('#mm').value.trim(),fone=digits(r.cliente.fone).length>=10;let err='';
+ if(!data||!h)err='Escolha o dia e a hora.';else if(data===r.data&&h===r.ini&&pid===r.profId)err='Escolha um horário diferente do atual.';else if(!mot)err='Escreva o motivo da mudança.';
+ const fora=!err&&!sl.includes(toM(h));
+ const novo={...r,data:data||r.data,ini:h||r.ini,profId:pid,proposta:{de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId},motivo:mot}};
+ const msg=fill(S.msgs.proposta,rvP(novo));
+ $('#mprev').textContent=err?'':msg;
+ $('#merr').textContent=err||(fora?'Atenção: esse horário não está livre na agenda. Se enviar assim mesmo, ele fica marcado.':'');
+ const b=$('#menv');b.dataset.ok=err?'':'1';
+ if(!err&&fone)b.setAttribute('href',waHref(r.cliente.fone,msg));else b.removeAttribute('href');
+ if(!fone){b.classList.remove('wa');b.textContent='Salvar novo horário (cliente sem WhatsApp)'}}
+let canc=null;
+function openCanc(id,rec){const r=S.reservas.find(x=>x.id===id);if(!r)return;canc={id};const fone=digits(r.cliente.fone).length>=10;
+ sheet(`<h2>${rec?'Recusar':'Cancelar'} reserva</h2><p class="mute">${esc(r.cliente.nome)} · ${dExt(r.data)} às ${r.ini}. ${fone?'Escreva o motivo e o aviso vai pronto para o WhatsApp do cliente.':'Este cliente não tem WhatsApp cadastrado, então avise por outro meio.'}</p>
+ <label class="f"><span>Motivo (vai na mensagem)</span><textarea id="xm" placeholder="Ex.: imprevisto com a profissional"></textarea></label>
+ <div id="xprev" class="mute" style="white-space:pre-wrap;font-size:.9em;margin:6px 0"></div>
+ <div class="acts">${fone?`<a id="xenv" class="btn wa full" target="_blank" rel="noopener" data-act="cancok" data-v="${r.id}">${ic('chat')}${rec?'Recusar':'Cancelar'} e avisar no WhatsApp</a>`:''}<button class="btn ${fone?'out':'red'} full" data-act="cancok" data-v="${r.id}">${fone?(rec?'Recusar':'Cancelar')+' sem avisar':(rec?'Recusar':'Cancelar')+' reserva'}</button><button class="btn out full" data-act="open" data-v="${r.id}">Voltar</button></div>`);
+ cancUpd()}
+function cancUpd(){const r=canc&&S.reservas.find(x=>x.id===canc.id);if(!r||!$('#xm'))return;const msg=msgCanc(r,$('#xm').value);if($('#xprev'))$('#xprev').textContent=$('#xenv')?msg:'';const b=$('#xenv');if(b)b.setAttribute('href',waHref(r.cliente.fone,msg))}
 function openBloq(){
  sheet(`<h2>Bloquear horário</h2><p class="mute">O período some da página de reservas (almoço, compromisso, feriado).</p>
  <label class="f"><span>Quem</span><select id="bp"><option value="todos">Todos</option>${S.profissionais.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label>
@@ -371,7 +412,7 @@ function openCliente(k,pk){const c=clientes().find(x=>x.k===k);if(!c)return;cons
   <div class="row"><label class="f grow"><span>Sessões</span><input id="kses" type="number" min="1" max="100" value="4"></label><label class="f grow"><span>Valor pago (R$)</span><input id="kval" type="number" inputmode="decimal" min="0" step="0.01"></label></div>
   <label class="f"><span>Forma de pagamento</span><select id="kfor">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></label><div id="kerr" class="err"></div>
   <div class="acts"><button class="btn full" data-act="pacok" data-v="${esc(k)}">Salvar pacote</button></div></div>`:`<button class="btn sm out" data-act="pacnovo" data-v="${esc(k)}">${ic('plus')}Vender pacote</button>`}
- ${fut.length?`<h3 style="margin-top:16px">Próximos horários</h3>${fut.map(r=>`<div class="li"><span class="grow">${dExt(r.data)} · ${r.ini}<br><small class="mute">${esc(servNomes(r))} · ${esc(prof(r.profId)?.nome||'')}</small></span><span class="pill st-${r.status}">${ST[r.status]}</span></div>`).join('')}`:''}
+ ${fut.length?`<h3 style="margin-top:16px">Próximos horários</h3>${fut.map(r=>`<div class="li"><span class="grow">${dExt(r.data)} · ${r.ini}<br><small class="mute">${esc(servNomes(r))} · ${esc(prof(r.profId)?.nome||'')}</small></span><span class="pill st-${r.status}">${stLbl(r)}</span></div>`).join('')}`:''}
  <h3 style="margin-top:16px">Histórico</h3>${pas.slice(0,30).map(r=>`<div class="li"><span class="grow">${dBr(r.data)}/${r.data.slice(2,4)} · ${esc(servNomes(r))}<br><small class="mute">${esc(prof(r.profId)?.nome||'')} · ${ST[r.status]}${r.premio?' · prêmio':''}${r.pacote?' · pacote':''}</small></span><b style="white-space:nowrap">${r.status==='concluida'?R(r.valorFinal):''}</b></div>`).join('')||'<p class="mute" style="margin:4px 0">Ainda sem atendimentos.</p>'}${pas.length>30?`<p class="mute"><small>Mostrando os 30 mais recentes. A planilha de reservas tem todos.</small></p>`:''}
  <h3 style="margin-top:18px">Dados do cliente</h3>
  <label class="f"><span>Nome</span><input id="cn" value="${esc(c.nome)}"></label>
@@ -425,8 +466,8 @@ function vAjustes(){
  <details class="cfg" data-id="profs"${op('profs')}><summary>Profissionais e horários (${S.profissionais.length})</summary><div>${S.profissionais.map(p=>`<div class="li"><span style="width:14px;height:14px;border-radius:50%;background:${esc(p.cor)}"></span><div class="grow"><b>${esc(p.nome)}</b>${p.ativo?'':' <small class="mute">(pausado)</small>'}<br><small class="mute">${[1,2,3,4,5,6,0].filter(d=>p.horarios[d]?.on).map(d=>DIAS[d]).join(', ')}</small></div><button class="btn sm out" data-act="pedit" data-v="${p.id}">Editar</button></div>`).join('')}
  <button class="btn sm" data-act="pedit" data-v="">${ic('plus')}Novo profissional</button></div></details>
  <details class="cfg" data-id="msgs"${op('msgs')}><summary>Mensagens do WhatsApp</summary><div><p class="mute" style="margin:0">Escreva do seu jeito. O app troca as palavras entre chaves pelos dados de cada cliente.</p>
- ${[['confirmacao','Confirmação da reserva'],['lembrete','Lembrete do horário'],['retorno','Convite de retorno (rotina do cliente)'],['aniversario','Aniversário'],['avaliacao','Pedido de avaliação no Google'],['espera','Aviso para quem está na lista de espera']].map(([k,l])=>`<label class="f"><span>${l}</span><textarea data-k="msgs.${k}">${esc(S.msgs[k])}</textarea></label>`).join('')}
- <p class="tags">Pode usar: <code>{nome}</code> <code>{negocio}</code> <code>{data}</code> <code>{hora}</code> <code>{servico}</code> <code>{profissional}</code> <code>{codigo}</code> <code>{link}</code> <code>{gerenciar}</code> (link para o cliente remarcar ou cancelar) <code>{avaliacao}</code> · no retorno também <code>{dias}</code> <code>{ultimo_servico}</code></p>
+ ${[['confirmacao','Confirmação da reserva'],['proposta','Novo horário sugerido ao cliente'],['cancelamento','Aviso de cancelamento ao cliente'],['lembrete','Lembrete do horário'],['retorno','Convite de retorno (rotina do cliente)'],['aniversario','Aniversário'],['avaliacao','Pedido de avaliação no Google'],['espera','Aviso para quem está na lista de espera']].map(([k,l])=>`<label class="f"><span>${l}</span><textarea data-k="msgs.${k}">${esc(S.msgs[k])}</textarea></label>`).join('')}
+ <p class="tags">Pode usar: <code>{nome}</code> <code>{negocio}</code> <code>{data}</code> <code>{hora}</code> <code>{servico}</code> <code>{profissional}</code> <code>{codigo}</code> <code>{link}</code> <code>{gerenciar}</code> (link para o cliente remarcar ou cancelar) <code>{avaliacao}</code> · no retorno também <code>{dias}</code> <code>{ultimo_servico}</code> · no cancelamento e no novo horário sugerido também <code>{motivo}</code> <code>{data_pedida}</code> <code>{hora_pedida}</code></p>
  
  <button class="btn sm out" style="margin-top:10px" data-act="msgreset">Voltar aos textos padrão</button></div></details>
  <details class="cfg" data-id="avisos"${op('avisos')}><summary>Avisos no celular</summary><div>
@@ -548,8 +589,20 @@ function act(a,v,el){
  case 'close':hideSheet();return;
  case 'tab':if(tab===v)return;tab=v;try{history.pushState({tab:v},'')}catch(e){}toTop=true;break;
  case 'open':openRes(v);return;
- case 'conf':r.status='confirmada';toast('Reserva confirmada. Avise o cliente pelo WhatsApp.');save();render();openRes(v);return;
- case 'recusar':case 'cancelar':{r.status='cancelada';const ne=esperaDe(r.data).filter(e=>!e.avisado).length;toast(ne?`Reserva cancelada. Tem ${ne} na lista de espera para esse dia.`:'Reserva cancelada; o horário voltou a ficar livre.');hideSheet();break}
+ case 'mudar':openMudar(v);return;
+ case 'mhora':$('#mh').value=v;mudarUpd();return;
+ case 'mudok':{if(!r)return;if(!el.dataset.ok){mudarUpd();toast($('#merr').textContent||'Confira os dados.');return}
+  const pid=$('#mp').value,data=$('#md').value,h=$('#mh').value,dur=toM(r.fim)-toM(r.ini),fone=digits(r.cliente.fone).length>=10;
+  r.proposta={de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId},motivo:$('#mm').value.trim(),em:Date.now()};
+  r.data=data;r.ini=h;r.fim=toH(toM(h)+dur);r.profId=pid;r.status='pendente';mud=null;save();
+  toast(fone?'Mensagem pronta no WhatsApp. Quando o cliente responder SIM, toque em "Cliente aceitou".':'Novo horário guardado. Avise o cliente e confirme quando ele aceitar.');setTimeout(()=>{render();openRes(v)},300);return}
+ case 'propok':if(!r)return;r.status='confirmada';delete r.proposta;toast('Reserva confirmada no novo horário. Avise o cliente pelo WhatsApp.');save();render();openRes(v);return;
+ case 'propvolta':{const de=r&&r.proposta&&r.proposta.de;if(!de)return;const dur=toM(r.fim)-toM(r.ini);
+  if(!slots(de.profId,de.data,dur,r.id).includes(toM(de.ini))&&!el.dataset.sure){el.dataset.sure=1;el.textContent='O horário pedido não está livre. Toque de novo para voltar assim mesmo';return}
+  r.data=de.data;r.ini=de.ini;r.fim=de.fim||toH(toM(de.ini)+dur);r.profId=de.profId||r.profId;delete r.proposta;toast('Voltou ao horário que o cliente pediu. Ainda falta confirmar.');save();render();openRes(v);return}
+ case 'conf':r.status='confirmada';delete r.proposta;toast('Reserva confirmada. Avise o cliente pelo WhatsApp.');save();render();openRes(v);return;
+ case 'recusar':case 'cancelar':openCanc(v,a==='recusar');return;
+ case 'cancok':{if(!r)return;r.status='cancelada';delete r.proposta;r.motivoCanc=($('#xm')&&$('#xm').value.trim())||'';canc=null;const ne=esperaDe(r.data).filter(e=>!e.avisado).length;toast(ne?`Reserva cancelada. Tem ${ne} na lista de espera para esse dia.`:'Reserva cancelada; o horário voltou a ficar livre.');save();setTimeout(()=>{hideSheet();render()},300);return}
  case 'lembretes':openLembretes();return;
  case 'lemok':S.envios['lem:'+v]=t;save();setTimeout(()=>{if(!$('#sheet').hidden)openLembretes();render()},300);return;
  case 'espera':openEspera();return;
@@ -603,7 +656,7 @@ function act(a,v,el){
  case 'recarregar':location.reload();return;
  case 'sairdemo':try{localStorage.removeItem(KEYM)}catch(e){}MODE='';S=null;boot();return;
  case 'demo':try{localStorage.setItem(KEYM,'demo')}catch(e){}loadDemo();MODE='demo';tab='agenda';toTop=true;break;
- case 'entrar':case 'criarconta':entrar(a==='criarconta',el);return;
+ case 'esqueci':renderEsqueci();return;  case 'mandarcodigo':mandarCodigo(el);return;  case 'novasenha':novaSenha(el);return;  case 'voltarentrar':renderEntrar();return;  case 'entrar':case 'criarconta':entrar(a==='criarconta',el);return;
  case 'criar':criarAgenda(el);return;
  case 'slugok':trocarSlug(el);return;
  case 'reset':if(el.dataset.sure){S=seed();dia=t;toast('Dados de exemplo restaurados.')}else{el.dataset.sure=1;el.textContent='Toque de novo para apagar tudo';return}break;
@@ -733,6 +786,7 @@ function renderEntrar(){document.documentElement.style.setProperty('--pri','#1aa
  <label class="f"><span>Senha</span><input id="lp" type="password" autocomplete="current-password" minlength="6"></label>
  <div id="lerr" class="err"></div>
  <div class="acts"><button class="btn" data-act="entrar">Entrar</button><button class="btn out" data-act="criarconta">Criar conta</button></div>
+ <button class="btn out" style="width:100%;margin-top:10px" data-act="esqueci">Esqueci a senha</button>
  <p class="mute" style="text-align:center;margin:18px 0 6px"><small>Quer ver como funciona antes?</small></p><button class="btn out" style="width:100%" data-act="demo">Ver demonstração</button></div>
  <p class="mute" style="text-align:center"><small>HeGu Apps · Aplicativos para festas, família e seu negócio</small></p></main>`}
 async function entrar(criar,el){const e=$('#le').value.trim(),p=$('#lp').value,err=$('#lerr');err.textContent='';
@@ -742,6 +796,31 @@ async function entrar(criar,el){const e=$('#le').value.trim(),p=$('#lp').value,e
   if(!r.data.session){err.textContent='Enviamos um e-mail de confirmação. Confirme e depois toque em Entrar.';el.disabled=false;el.textContent=criar?'Criar conta':'Entrar';return}
   USER=r.data.session.user;await loadReal()}
  catch(x){err.textContent=erroPt(x);el.disabled=false;el.textContent=criar?'Criar conta':'Entrar'}}
+function renderEsqueci(){const e0=($('#le')&&$('#le').value.trim())||'';
+ $('#app').innerHTML=`${topoHeGu('Esqueci a senha','Vamos mandar um código para o seu e-mail')}<main class="wrap cl-body"><div class="card">
+ <label class="f"><span>E-mail da conta</span><input id="xe" type="email" inputmode="email" autocapitalize="off" value="${esc(e0)}"></label>
+ <div class="acts"><button class="btn" data-act="mandarcodigo">Mandar o código</button><button class="btn out" data-act="voltarentrar">Voltar</button></div>
+ <div id="xpasso2" hidden><p class="mute" style="margin:14px 0 0">Veja o e-mail (confira também o spam) e digite o código com a senha nova.</p>
+ <label class="f"><span>Código do e-mail</span><input id="xc" inputmode="numeric" autocomplete="one-time-code"></label>
+ <label class="f"><span>Senha nova</span><input id="xp" type="password" autocomplete="new-password" minlength="6"></label>
+ <label class="f"><span>Repita a senha nova</span><input id="xp2" type="password" autocomplete="new-password" minlength="6"></label>
+ <div class="acts"><button class="btn" data-act="novasenha">Trocar a senha</button></div></div>
+ <div id="xerr" class="err"></div></div></main>`}
+async function mandarCodigo(el){const e=$('#xe').value.trim(),err=$('#xerr');err.textContent='';
+ if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Confira o e-mail.';return}
+ el.disabled=true;el.textContent='Mandando…';
+ try{const r=await sb.auth.resetPasswordForEmail(e,location.protocol==='https:'?{redirectTo:location.origin+location.pathname}:{});if(r.error)throw r.error;
+  $('#xpasso2').hidden=false;el.textContent='Mandar de novo';toast('Código enviado para '+e)}
+ catch(x){err.textContent=erroPt(x);el.textContent='Mandar o código'}
+ el.disabled=false}
+async function novaSenha(el){const e=$('#xe').value.trim(),c=$('#xc').value.replace(/\s/g,''),p=$('#xp').value,err=$('#xerr');err.textContent='';
+ if(!c){err.textContent='Digite o código que chegou no e-mail.';return}
+ if(p.length<6){err.textContent='A senha nova precisa ter pelo menos 6 caracteres.';return}if(p!==$('#xp2').value){err.textContent='As duas senhas estão diferentes.';return}
+ el.disabled=true;el.textContent='Trocando…';
+ try{const v=await sb.auth.verifyOtp({email:e,token:c,type:'recovery'});if(v.error)throw v.error;
+  const u=await sb.auth.updateUser({password:p});if(u.error)throw u.error;
+  USER=(v.data.session&&v.data.session.user)||(u.data&&u.data.user);toast('Senha trocada.');await loadReal()}
+ catch(x){err.textContent=/expired|invalid|token/i.test(String(x&&x.message))?'Código errado ou vencido. Peça outro.':erroPt(x);el.disabled=false;el.textContent='Trocar a senha'}}
 function renderNovo(){$('#app').innerHTML=`${topoHeGu('Vamos montar sua agenda','Leva um minuto. Dá para mudar tudo depois.')}<main class="wrap cl-body"><div class="card">
  <label class="f"><span>Nome do negócio</span><input id="nn1" placeholder="Ex.: Barbearia do Zé"></label>
  <label class="f"><span>Tipo</span><select id="nt1">${Object.entries(MODELOS).map(([k,m])=>`<option value="${k}">${m.nome}</option>`).join('')}</select></label>
@@ -805,10 +884,13 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 function setK(el){const path=el.dataset.k.split('.');let o=S;while(path.length>1)o=o[path.shift()];
  if(el.type==='radio'&&!el.checked)return;let v=el.value;if(el.dataset.num)v=Number(v)||0;o[path[0]]=v;save();if(el.dataset.rr){applyTheme()}}
 document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='md'||el.id==='mh'||el.id==='mm')mudarUpd();
+ if(el.id==='xm')cancUpd();
  if(el.dataset.k){setK(el);if(el.dataset.k==='negocio.nome'){const h=$('.top h1');if(h)h.textContent=N().nome;const lb=$('.linkbox');if(lb)lb.textContent=link()}}
  if(el.dataset.c)cs[el.dataset.c]=el.value;
  if(el.id==='busca'){busca=el.value;const q=busca.toLowerCase();$('#clist').innerHTML=cl(clientes().filter(c=>!q||c.nome.toLowerCase().includes(q)||(digits(q)&&digits(c.fone).includes(digits(q)))).sort((a,b)=>(b.ult||'').localeCompare(a.ult||'')))}});
 document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='mp'||el.id==='md'||el.id==='mh')mudarUpd();
  if(el.id==='cmexe'&&S){N().clienteMexe=el.checked;save();render()}
  if(el.id==='fidon'&&S){N().fidelidade.on=el.checked;openSet.add('fid');save();render()}
  if(el.id==='avon'&&S){N().avisosOn=el.checked;save();ativarAvisos();render()}
