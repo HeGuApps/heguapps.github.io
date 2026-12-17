@@ -163,6 +163,10 @@ details.cfg>div{padding:0 16px 16px}
 <script src="qrcode.js"></script>
 <script src="app.js"></script>
 <script src="ativacao.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){var hgT0=Date.now(),hgTem=!!navigator.serviceWorker.controller,hgRec=false,hgPend=false;
+function hgRecarrega(){if(hgRec)return;hgRec=true;location.reload()}
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hgTem){hgTem=true;return}if(Date.now()-hgT0<20000&&!document.hidden)hgRecarrega();else hgPend=true});
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(hgPend){hgRecarrega();return}hgT0=Date.now();reg.update().catch(function(){})})}).catch(function(){})})}</script>
 </body>
 </html>

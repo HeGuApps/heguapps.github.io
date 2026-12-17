@@ -45,7 +45,7 @@ const slugify=s=>String(s||'meu-negocio').normalize('NFD').replace(/[̀-ͯ]/g,''
 function horPadrao(){const h={};for(let i=0;i<7;i++)h[i]=i===0?{on:false,ini:'09:00',fim:'18:00',pi:'',pf:''}:i===6?{on:true,ini:'09:00',fim:'15:00',pi:'',pf:''}:{on:true,ini:'09:00',fim:'19:00',pi:'12:00',pf:'13:00'};return h}
 
 const MSGS={
- proposta:'Olá, {nome}! Sobre o seu pedido em {negocio} para {data_pedida} às {hora_pedida}: {motivo}. Posso te atender {data} às {hora} ({servico}) com {profissional}? Se estiver bom, responda SIM que eu confirmo.',
+ proposta:'Olá, {nome}! Sobre o seu horário em {negocio} de {data_pedida} às {hora_pedida}: {motivo}. Posso te atender {data} às {hora} ({servico}) com {profissional}? Se estiver bom, responda SIM que eu confirmo.',
  cancelamento:'Olá, {nome}. Sua reserva em {negocio} para {data} às {hora} ({servico}) foi cancelada. {motivo} Pedimos desculpas. Se quiser marcar outro horário, é só escolher aqui: {link}',
  confirmacao:'Olá, {nome}! Sua reserva em {negocio} está confirmada: {data} às {hora} ({servico}) com {profissional}. Código {codigo}. Se precisar remarcar ou cancelar: {gerenciar}',
  lembrete:'Oi, {nome}! Passando para lembrar do seu horário em {negocio}: {data} às {hora}. Até lá! Se precisar remarcar: {gerenciar}',
@@ -91,9 +91,10 @@ function seed(){
 const SEED_NAMES=new Set(['Ana Souza','Bruno Lima','Camila Rocha','Diego Alves','Elaine Costa','Fábio Nunes','Gabi Martins','Heitor Dias']);
 let S=null,MODE='',SLUG='',PUB=null,CFG={},sb=null,USER=null;
 const KEYR='hegu-agenda-real',KEYM='hegu-agenda-modo';
+const MSGS_PROP_V120='Olá, {nome}! Sobre o seu pedido em {negocio} para {data_pedida} às {hora_pedida}: {motivo}. Posso te atender {data} às {hora} ({servico}) com {profissional}? Se estiver bom, responda SIM que eu confirmo.';
 function normalize(){S.reservas=S.reservas||[];S.reservas.forEach(r=>{if(r&&r.proposta&&r.status!=='pendente')delete r.proposta});S.bloqueios=S.bloqueios||[];S.servicos=S.servicos||[];S.profissionais=S.profissionais||[];S.espera=S.espera||[];
  S.clientes=S.clientes||{};const n=S.negocio;n.fidelidade=n.fidelidade||{on:false,n:10,premio:'1 atendimento grátis'};if(n.avaliacao==null)n.avaliacao='';if(n.cancelarAte==null)n.cancelarAte=3;if(n.clienteMexe==null)n.clienteMexe=true;if(n.avisosOn==null)n.avisosOn=true;
- S.profissionais.forEach(p=>{if(p.comissao==null)p.comissao=0});S.msgs={...MSGS,...(S.msgs||{})};S.envios=S.envios||{};S.camp=S.camp||{id:'',txt:'',pub:'todos'};S.negocio.avisoHora=S.negocio.avisoHora||'08:00';S.negocio.pix=S.negocio.pix||{tipo:'Celular',chave:'',nome:'',cidade:'',cobranca:'nenhuma',sinalPct:30};
+ S.profissionais.forEach(p=>{if(p.comissao==null)p.comissao=0});S.msgs={...MSGS,...(S.msgs||{})};if(S.msgs.proposta===MSGS_PROP_V120)S.msgs.proposta=MSGS.proposta;S.envios=S.envios||{};S.camp=S.camp||{id:'',txt:'',pub:'todos'};S.negocio.avisoHora=S.negocio.avisoHora||'08:00';S.negocio.pix=S.negocio.pix||{tipo:'Celular',chave:'',nome:'',cidade:'',cobranca:'nenhuma',sinalPct:30};
  S.reservas.forEach(r=>{if(!r.nomes)r.nomes=r.servicos.map(id=>S.servicos.find(x=>x.id===id)?.nome||'Serviço')})}
 function loadDemo(){S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!S||!S.negocio)S=seed();
@@ -139,8 +140,9 @@ function slots(pid,data,dur,ign){
  const t=today();if(data<t||data>addD(t,N().diasFrente))return[];
  if((p.folgas||[]).includes(data))return[];
  const h=p.horarios[pd(data).getDay()];if(!h||!h.on)return[];
- let win=[[toM(h.ini),toM(h.fim)]];const pi=toM(h.pi),pf=toM(h.pf);
- if(pi!=null&&pf!=null&&pf>pi)win=[[toM(h.ini),pi],[pf,toM(h.fim)]];
+ const hi=toM(h.ini),hf=toM(h.fim);if(hi==null||hf==null||hf<=hi)return[];
+ let win=[[hi,hf]];const pi=toM(h.pi),pf=toM(h.pf);
+ if(pi!=null&&pf!=null&&pf>pi&&pi<hf&&pf>hi)win=[[hi,Math.min(pi,hf)],[Math.max(pf,hi),hf]].filter(([a,b])=>b>a);
  const now=new Date();const cut=data===t?now.getHours()*60+now.getMinutes()+N().antecedencia*60:0;
  const busy=MODE==='cliente'?PUB.ocupado.filter(o=>(o.p===pid||o.p==='todos')&&o.d===data).map(o=>[toM(o.i),toM(o.f)]):S.reservas.filter(r=>r.id!==ign&&r.profId===pid&&r.data===data&&(r.status==='pendente'||r.status==='confirmada'||r.status==='concluida')).map(r=>[toM(r.ini),toM(r.fim)])
   .concat(S.bloqueios.filter(b=>(b.profId==='todos'||b.profId===pid)&&b.data===data).map(b=>[toM(b.ini),toM(b.fim)]));
@@ -216,16 +218,16 @@ function openRes(id){
  const msgC=fill(S.msgs.confirmacao,rv(r));
  const msgL=fill(S.msgs.lembrete,rv(r));
  const a=[];
- if(r.status==='pendente'&&!r.proposta)a.push(`<button class="btn" data-act="conf" data-v="${r.id}">${ic('check')}Confirmar</button><button class="btn out" data-act="mudar" data-v="${r.id}">${ic('clock')}Mudar horário</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar</button>`);
- if(r.status==='pendente'&&r.proposta)a.push(`<button class="btn full" data-act="propok" data-v="${r.id}">${ic('check')}Cliente aceitou, confirmar</button>${digits(r.cliente.fone).length>=10?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waHref(r.cliente.fone,fill(S.msgs.proposta,rvP(r))))}">${ic('chat')}Reenviar pedido</a>`:''}<button class="btn out" data-act="mudar" data-v="${r.id}">Outro horário</button><button class="btn out" data-act="propvolta" data-v="${r.id}">Voltar ao horário pedido</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar</button>`);
- if(r.status==='confirmada')a.push(`<button class="btn full" data-act="concluir" data-v="${r.id}">${ic('check')}Atendimento concluído</button><button class="btn out" data-act="faltou" data-v="${r.id}">Não veio</button><button class="btn out" data-act="cancelar" data-v="${r.id}">Cancelar</button>`);
+ if(r.status==='pendente'&&!r.proposta)a.push(`<button class="btn" data-act="conf" data-v="${r.id}">${ic('check')}Confirmar</button><button class="btn out" data-act="mudar" data-v="${r.id}">${ic('clock')}Mudar horário</button><button class="btn red" data-act="recusar" data-v="${r.id}">Recusar e avisar</button>`);
+ if(r.status==='pendente'&&r.proposta)a.push(`<button class="btn full" data-act="propok" data-v="${r.id}">${ic('check')}Cliente aceitou, confirmar</button>${digits(r.cliente.fone).length>=10?`<a class="btn wa" target="_blank" rel="noopener" href="${esc(waHref(r.cliente.fone,fill(S.msgs.proposta,rvP(r))))}">${ic('chat')}Reenviar pedido</a>`:''}<button class="btn out" data-act="mudar" data-v="${r.id}">Outro horário</button><button class="btn out" data-act="propvolta" data-v="${r.id}">${(r.proposta.de||{}).status==='confirmada'?'Voltar ao horário marcado antes':'Voltar ao horário pedido'}</button><button class="btn red" data-act="${(r.proposta.de||{}).status==='confirmada'?'cancelar':'recusar'}" data-v="${r.id}">${(r.proposta.de||{}).status==='confirmada'?'Cancelar e avisar':'Recusar e avisar'}</button>`);
+ if(r.status==='confirmada')a.push(`<button class="btn full" data-act="concluir" data-v="${r.id}">${ic('check')}Atendimento concluído</button><button class="btn out" data-act="mudar" data-v="${r.id}">${ic('clock')}Mudar horário</button><button class="btn out" data-act="faltou" data-v="${r.id}">Não veio</button><button class="btn red" data-act="cancelar" data-v="${r.id}">Cancelar e avisar</button>`);
  if(r.serie&&(r.status==='confirmada'||r.status==='pendente'))a.push(`<button class="btn out full" data-act="cancserie" data-v="${r.id}">Cancelar esta e as próximas do horário fixo</button>`);
  if(r.status==='concluida'&&n.avaliacao&&digits(r.cliente.fone).length>=10&&!S.envios['aval:'+r.id])a.push(`<a class="btn wa full" target="_blank" rel="noopener" data-act="avalok" data-v="${r.id}" href="${esc(waHref(r.cliente.fone,fill(S.msgs.avaliacao,rv(r))))}">${ic('estrela')}Pedir avaliação no Google</a>`);
  if(['concluida','faltou','cancelada'].includes(r.status))a.push(`<button class="btn out full" data-act="reabrir" data-v="${r.id}">Reabrir reserva</button>`);
  if(r.sinal&&!r.sinalPago&&r.status!=='cancelada')a.push(`<button class="btn out full" data-act="pixok" data-v="${r.id}">Marcar Pix antecipado como recebido</button>`);
  sheet(`<span class="pill st-${r.status}">${stLbl(r)}</span><h2 style="margin-top:10px">${esc(r.cliente.nome)}</h2><p class="mute" style="margin:4px 0 12px">${esc(r.cliente.fone)} · código ${r.codigo}${r.origem==='painel'?' · lançado no painel':' · pelo link'}</p>
  <div class="kv"><span>Quando</span><b>${dExt(r.data)}, ${r.ini}–${r.fim}</b></div>
- ${r.proposta&&r.status==='pendente'?(()=>{const d=r.proposta.de||{};return `<section class="tip"><b>Novo horário sugerido ao cliente</b><br><small class="mute">Ele pediu ${d.data?dExt(d.data):''} às ${esc(d.ini||'')}${d.profId&&d.profId!==r.profId?' com '+esc(prof(d.profId)?.nome||''):''}. Motivo: ${esc(String(r.proposta.motivo||'').trim().replace(/[\s.!;,]+$/,''))}. Quando ele responder SIM, toque em "Cliente aceitou".</small></section>`})():''}
+ ${r.proposta&&r.status==='pendente'?(()=>{const d=r.proposta.de||{};return `<section class="tip"><b>Novo horário sugerido ao cliente</b><br><small class="mute">${d.status==='confirmada'?'Estava marcado para':'Ele pediu'} ${d.data?dExt(d.data):''} às ${esc(d.ini||'')}${d.profId&&d.profId!==r.profId?' com '+esc(prof(d.profId)?.nome||''):''}. Motivo: ${esc(String(r.proposta.motivo||'').trim().replace(/[\s.!;,]+$/,''))}. Quando ele responder SIM, toque em "Cliente aceitou".</small></section>`})():''}
  <div class="kv"><span>Profissional</span><b>${esc(p?.nome||'—')}</b></div>
  ${r.servicos.map(id=>`<div class="kv"><span>${esc(serv(id)?.nome)}</span><b>${serv(id)?.preco!=null?R(serv(id).preco):'a combinar'}</b></div>`).join('')}
  <div class="kv"><span>Total</span><b>${R(r.total)}</b></div>
@@ -261,7 +263,7 @@ function openNovo(pre){pre=pre||{};const sv=S.servicos.filter(s=>s.ativo);
 let mud=null;
 function openMudar(id){const r=S.reservas.find(x=>x.id===id);if(!r)return;mud={id};const de=(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,profId:r.profId};
  const ps=profsFor(r.servicos),lista=ps.some(p=>p.id===r.profId)||!prof(r.profId)?ps:ps.concat(prof(r.profId));
- sheet(`<h2>Mudar horário</h2><p class="mute">${esc(r.cliente.nome)} pediu ${dExt(de.data)} às ${esc(de.ini)}. Escolha outro horário e escreva o motivo. A mensagem vai pelo seu WhatsApp e o novo horário fica guardado até o cliente responder.</p>
+ sheet(`<h2>Mudar horário</h2><p class="mute">${esc(r.cliente.nome)} ${(de.status||r.status)==='confirmada'?'tem horário marcado para':'pediu'} ${dExt(de.data)} às ${esc(de.ini)}. Escolha outro horário e escreva o motivo. A mensagem vai pelo seu WhatsApp e o novo horário fica guardado até o cliente responder.</p>
  <label class="f"><span>Profissional</span><select id="mp">${lista.map(p=>`<option value="${p.id}" ${p.id===r.profId?'selected':''}>${esc(p.nome)}</option>`).join('')}</select></label>
  <label class="f"><span>Data</span><input id="md" type="date" value="${r.data}"></label>
  <div id="mslots" class="slots"></div>
@@ -277,7 +279,7 @@ function mudarUpd(){const r=mud&&S.reservas.find(x=>x.id===mud.id);if(!r||!$('#m
  const mot=$('#mm').value.trim(),fone=digits(r.cliente.fone).length>=10;let err='';
  if(!data||!h)err='Escolha o dia e a hora.';else if(data===r.data&&h===r.ini&&pid===r.profId)err='Escolha um horário diferente do atual.';else if(!mot)err='Escreva o motivo da mudança.';
  const fora=!err&&!sl.includes(toM(h));
- const novo={...r,data:data||r.data,ini:h||r.ini,profId:pid,proposta:{de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId},motivo:mot}};
+ const novo={...r,data:data||r.data,ini:h||r.ini,profId:pid,proposta:{de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId,status:r.status},motivo:mot}};
  const msg=fill(S.msgs.proposta,rvP(novo));
  $('#mprev').textContent=err?'':msg;
  $('#merr').textContent=err||(fora?'Atenção: esse horário não está livre na agenda. Se enviar assim mesmo, ele fica marcado.':'');
@@ -593,13 +595,13 @@ function act(a,v,el){
  case 'mhora':$('#mh').value=v;mudarUpd();return;
  case 'mudok':{if(!r)return;if(!el.dataset.ok){mudarUpd();toast($('#merr').textContent||'Confira os dados.');return}
   const pid=$('#mp').value,data=$('#md').value,h=$('#mh').value,dur=toM(r.fim)-toM(r.ini),fone=digits(r.cliente.fone).length>=10;
-  r.proposta={de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId},motivo:$('#mm').value.trim(),em:Date.now()};
+  r.proposta={de:(r.proposta&&r.proposta.de)||{data:r.data,ini:r.ini,fim:r.fim,profId:r.profId,status:r.status},motivo:$('#mm').value.trim(),em:Date.now()};
   r.data=data;r.ini=h;r.fim=toH(toM(h)+dur);r.profId=pid;r.status='pendente';mud=null;save();
   toast(fone?'Mensagem pronta no WhatsApp. Quando o cliente responder SIM, toque em "Cliente aceitou".':'Novo horário guardado. Avise o cliente e confirme quando ele aceitar.');setTimeout(()=>{render();openRes(v)},300);return}
  case 'propok':if(!r)return;r.status='confirmada';delete r.proposta;toast('Reserva confirmada no novo horário. Avise o cliente pelo WhatsApp.');save();render();openRes(v);return;
  case 'propvolta':{const de=r&&r.proposta&&r.proposta.de;if(!de)return;const dur=toM(r.fim)-toM(r.ini);
   if(!slots(de.profId,de.data,dur,r.id).includes(toM(de.ini))&&!el.dataset.sure){el.dataset.sure=1;el.textContent='O horário pedido não está livre. Toque de novo para voltar assim mesmo';return}
-  r.data=de.data;r.ini=de.ini;r.fim=de.fim||toH(toM(de.ini)+dur);r.profId=de.profId||r.profId;delete r.proposta;toast('Voltou ao horário que o cliente pediu. Ainda falta confirmar.');save();render();openRes(v);return}
+  r.data=de.data;r.ini=de.ini;r.fim=de.fim||toH(toM(de.ini)+dur);r.profId=de.profId||r.profId;const vst=de.status==='confirmada'?'confirmada':'pendente';r.status=vst;delete r.proposta;toast(vst==='confirmada'?'Voltou ao horário marcado antes, que continua confirmado.':'Voltou ao horário que o cliente pediu. Ainda falta confirmar.');save();render();openRes(v);return}
  case 'conf':r.status='confirmada';delete r.proposta;toast('Reserva confirmada. Avise o cliente pelo WhatsApp.');save();render();openRes(v);return;
  case 'recusar':case 'cancelar':openCanc(v,a==='recusar');return;
  case 'cancok':{if(!r)return;r.status='cancelada';delete r.proposta;r.motivoCanc=($('#xm')&&$('#xm').value.trim())||'';canc=null;const ne=esperaDe(r.data).filter(e=>!e.avisado).length;toast(ne?`Reserva cancelada. Tem ${ne} na lista de espera para esse dia.`:'Reserva cancelada; o horário voltou a ficar livre.');save();setTimeout(()=>{hideSheet();render()},300);return}
@@ -669,6 +671,8 @@ function act(a,v,el){
  case 'fadd':readProf();{const d=$('#fnew').value;if(d&&!ep.folgas.includes(d))ep.folgas.push(d)}openProf(null,true);return;
  case 'fdel':readProf();ep.folgas.sort().splice(+v,1);openProf(null,true);return;
  case 'pok':readProf();if(!ep.nome){$('#perr').textContent='Informe o nome.';return}
+  {const ruim=[1,2,3,4,5,6,0].find(d=>{const h=ep.horarios[d];if(!h.on)return false;const a=toM(h.ini),b=toM(h.fim),x=toM(h.pi),y=toM(h.pf);if(a==null||b==null||b<=a)return true;if(x==null&&y==null)return false;return x==null||y==null||y<=x||x<a||y>b});
+   if(ruim!=null){$('#perr').textContent=`Confira o horário de ${DIASL[ruim]}: o fim precisa ser depois do início, e a pausa precisa ficar dentro do horário de atendimento (ou deixe a pausa em branco).`;return}}
   if(ep.id)Object.assign(prof(ep.id),ep);else{ep.id='p'+uid();S.profissionais.push(ep);S.servicos.forEach(s=>s.profs.push(ep.id))}hideSheet();break;
  case 'pdel':if(S.profissionais.length<2){$('#perr').textContent='Precisa ter pelo menos um profissional.';return}
   if(el.dataset.sure){const id=ep.id;S.profissionais=S.profissionais.filter(p=>p.id!==id);S.servicos.forEach(s=>s.profs=s.profs.filter(x=>x!==id));hideSheet()}else{el.dataset.sure=1;el.textContent='Confirmar exclusão';return}break;
