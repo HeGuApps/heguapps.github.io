@@ -572,9 +572,12 @@ function renderCliente(){
  }
  if(cs.rem&&!cs.done&&typeof cs.step==='number')body=`<p class="tip" style="margin:0 0 10px">Remarcando a reserva de ${dExt(cs.rem.data)} às ${cs.rem.ini}. <button class="btn sm out" data-act="cremx">Desistir</button></p>`+body;
  const stp=cs.done?4:typeof cs.step==='number'?Math.min(cs.step,4):0;
+ const dv0=$('#app .days'),dsx=dv0?dv0.scrollLeft:null;
  $('#app').innerHTML=`<header class="cl-top"><div class="wrap">${mark(64)}<div class="grow"><h1>${esc(n.nome)}</h1><div>${esc(n.segmento)}</div><small>${esc(n.endereco)}${n.insta?` · <a href="https://instagram.com/${encodeURIComponent(n.insta)}" target="_blank" rel="noopener">@${esc(n.insta)}</a>`:''}</small></div></div></header>
  <main class="wrap cl-body"><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=stp?'on':''}"></i>`).join('')}</div>${body}<p class="mute" style="text-align:center"><small>Agenda feita com HeGu Agenda</small></p></main>
  ${MODE==='demo'?'<a class="btn out proto" href="#painel" style="background:var(--card)">← Voltar ao painel (demonstração)</a>':''}`;
+ const dv=$('#app .days');if(dv){if(dsx!=null)dv.scrollLeft=dsx;const sel=dv.querySelector('[aria-pressed="true"]');
+  if(sel){const a=dv.getBoundingClientRect(),b=sel.getBoundingClientRect();if(dsx==null||b.left<a.left||b.right>a.right)dv.scrollLeft+=b.left-a.left-(a.width-b.width)/2}}
  drawQR();
 }
 function pixBox(v,tx){const p=pixPayload(v,tx);return `<div class="pix"><div id="qr" data-p="${esc(p)}"></div><div><b>Pix copia e cola</b><div class="code">${esc(p)}</div><button class="btn sm" style="margin-top:8px" data-act="copy" data-t="${esc(p)}">Copiar código</button><p class="mute" style="margin:6px 0 0"><small>${esc(N().pix.nome)} · chave ${esc(N().pix.chave)}</small></p></div></div>`}
