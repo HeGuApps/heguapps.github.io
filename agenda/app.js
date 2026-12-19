@@ -164,7 +164,10 @@ function pixPayload(valor,txid){
 function payNow(total){const P=N().pix;if(!P.chave||!total)return 0;if(P.cobranca==='total')return total;if(P.cobranca==='sinal')return Math.round(total*(Number(P.sinalPct)||0))/100;return 0}
 
 /* ---------- PAINEL ---------- */
-let tab='agenda',dia=today(),fProf='todos',per='mes',busca='';
+let tab='agenda',fProf='todos',per='mes',busca='';
+/* data escolhida no painel: fonte unica de verdade; 'hoje' so como padrao inicial ou botao explicito */
+let dia=(()=>{try{const d=sessionStorage.getItem('hegu-agenda-dia');return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:today()}catch(e){return today()}})();
+const setDia=d=>{dia=d;try{sessionStorage.setItem('hegu-agenda-dia',d)}catch(e){}};
 const openSet=new Set(['link']);const op=id=>openSet.has(id)?' open':'';
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.id){d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)}},true);
 function renderPainel(){
@@ -551,10 +554,10 @@ function renderCliente(){
   <div class="foot row"><button class="btn out" data-act="cback">Voltar</button><span class="grow"></span><button class="btn" data-act="cnext">Continuar</button></div></div>`;
  }else if(cs.step===3){
   const t=today(),days=[];for(let i=0;i<=n.diasFrente;i++)days.push(addD(t,i));
-  const has=days.map(d=>clientSlots(d).size>0);if(!cs.data||!has[days.indexOf(cs.data)])cs.data=days[has.indexOf(true)]||null;
+  const has=days.map(d=>clientSlots(d).size>0);if(!cs.data||!days.includes(cs.data))cs.data=days[has.indexOf(true)]||null; /* data escolhida nao volta para hoje/primeiro dia livre no re-render, mesmo se ficar sem horarios */
   const sl=cs.data?clientSlots(cs.data):new Map();
   body=`<div class="card"><h2>Escolha o dia e o horário</h2><div class="days" style="margin-top:12px">${days.map((d,i)=>{const dd=pd(d);return `<button class="day" data-act="cdia" data-v="${d}" aria-pressed="${cs.data===d}" ${has[i]?'':'disabled'}><small>${i===0?'Hoje':DIAS[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${MES[dd.getMonth()]}</small></button>`}).join('')}</div>
-  ${cs.data?`<h3 style="margin-top:10px">${DIASL[pd(cs.data).getDay()]}, ${pd(cs.data).getDate()} de ${MES[pd(cs.data).getMonth()]}</h3><div class="slots">${[...sl.keys()].map(m=>`<button class="slot" data-act="chora" data-v="${m}" aria-pressed="${cs.hora===m}">${toH(m)}</button>`).join('')}</div>`:'<p class="empty">Não há horários livres nos próximos dias. Chame no WhatsApp.</p>'}
+  ${cs.data?`<h3 style="margin-top:10px">${DIASL[pd(cs.data).getDay()]}, ${pd(cs.data).getDate()} de ${MES[pd(cs.data).getMonth()]}</h3>${sl.size?`<div class="slots">${[...sl.keys()].map(m=>`<button class="slot" data-act="chora" data-v="${m}" aria-pressed="${cs.hora===m}">${toH(m)}</button>`).join('')}</div>`:'<p class="empty">Sem horários livres neste dia. Escolha outro dia acima ou entre na lista de espera.</p>'}`:'<p class="empty">Não há horários livres nos próximos dias. Chame no WhatsApp.</p>'}
   <div class="foot row"><button class="btn out" data-act="cback">Voltar</button><span class="grow"></span><button class="btn" data-act="cnext" ${cs.hora!=null&&sl.has(cs.hora)?'':'disabled'}>Continuar</button></div></div>
   ${!cs.rem&&(MODE!=='cliente'||PUB.espera!==false)?`<p style="text-align:center"><button class="btn out sm" data-act="cesp">Não achou um bom horário? Entrar na lista de espera</button></p>`:''}`;
  }else{
@@ -576,8 +579,9 @@ function renderCliente(){
  $('#app').innerHTML=`<header class="cl-top"><div class="wrap">${mark(64)}<div class="grow"><h1>${esc(n.nome)}</h1><div>${esc(n.segmento)}</div><small>${esc(n.endereco)}${n.insta?` · <a href="https://instagram.com/${encodeURIComponent(n.insta)}" target="_blank" rel="noopener">@${esc(n.insta)}</a>`:''}</small></div></div></header>
  <main class="wrap cl-body"><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=stp?'on':''}"></i>`).join('')}</div>${body}<p class="mute" style="text-align:center"><small>Agenda feita com HeGu Agenda</small></p></main>
  ${MODE==='demo'?'<a class="btn out proto" href="#painel" style="background:var(--card)">← Voltar ao painel (demonstração)</a>':''}`;
- const dv=$('#app .days');if(dv){if(dsx!=null)dv.scrollLeft=dsx;const sel=dv.querySelector('[aria-pressed="true"]');
-  if(sel){const a=dv.getBoundingClientRect(),b=sel.getBoundingClientRect();if(dsx==null||b.left<a.left||b.right>a.right)dv.scrollLeft+=b.left-a.left-(a.width-b.width)/2}}
+ const dv=$('#app .days');if(dv){const posiciona=()=>{if(dsx!=null)dv.scrollLeft=dsx;const sel=dv.querySelector('.day[aria-pressed="true"]');
+   if(sel&&(dsx==null||sel.offsetLeft<dv.scrollLeft||sel.offsetLeft+sel.offsetWidth>dv.scrollLeft+dv.clientWidth))dv.scrollLeft=Math.max(0,sel.offsetLeft-(dv.clientWidth-sel.offsetWidth)/2)};
+  posiciona();requestAnimationFrame(posiciona)} /* sem isto a faixa reconstruida volta para hoje a cada toque num dia futuro */
  drawQR();
 }
 function pixBox(v,tx){const p=pixPayload(v,tx);return `<div class="pix"><div id="qr" data-p="${esc(p)}"></div><div><b>Pix copia e cola</b><div class="code">${esc(p)}</div><button class="btn sm" style="margin-top:8px" data-act="copy" data-t="${esc(p)}">Copiar código</button><p class="mute" style="margin:6px 0 0"><small>${esc(N().pix.nome)} · chave ${esc(N().pix.chave)}</small></p></div></div>`}
@@ -639,7 +643,7 @@ function act(a,v,el){
  case 'avalok':S.envios['aval:'+v]=t;save();setTimeout(()=>{hideSheet();render()},300);return;
  case 'cancserie':if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Toque de novo para cancelar todas as próximas';return}
   {let q=0;S.reservas.forEach(x=>{if(x.serie===r.serie&&x.data>=r.data&&(x.status==='confirmada'||x.status==='pendente')){x.status='cancelada';q++}});hideSheet();toast(`${q} horário${q>1?'s':''} cancelado${q>1?'s':''}.`)}break;
- case 'dprev':dia=addD(dia,-1);break;case 'dnext':dia=addD(dia,1);break;case 'dhoje':dia=t;break;
+ case 'dprev':setDia(addD(dia,-1));break;case 'dnext':setDia(addD(dia,1));break;case 'dhoje':setDia(t);break;
  case 'fprof':fProf=v;break;case 'per':per=v;break;
  case 'novo':openNovo();return;
  case 'novook':{const ids=[...document.querySelectorAll('.ns:checked')].map(e=>e.value),nm=$('#nn').value.trim(),d=$('#nd').value,h=$('#nh').value,pid=$('#np').value;
@@ -650,7 +654,7 @@ function act(a,v,el){
   for(let i=0;i<vez;i++){const dd=addD(d,i*rep);if(i>0&&bate(dd)){fora.push(dd);continue}
    const nr={id:uid(),codigo:code(),profId:pid,servicos:ids,nomes:ids.map(id=>serv(id).nome),data:dd,ini:h,fim:toH(ini+dur),cliente:{nome:nm,fone:$('#nf').value.trim()},obs:'',status:'confirmada',total:totOf(ids),sinal:0,sinalPago:false,valorFinal:null,forma:null,origem:'painel',criado:Date.now()};
    if(serie){nr.serie=serie;nr.repete=rep}S.reservas.push(nr);ok++}
-  dia=d;hideSheet();toast(rep?`Horário fixo criado: ${ok} data${ok>1?'s':''}.${fora.length?` Ficaram de fora por conflito: ${fora.map(dBr).join(', ')}.`:''}`:'Agendado.');break}
+  setDia(d);hideSheet();toast(rep?`Horário fixo criado: ${ok} data${ok>1?'s':''}.${fora.length?` Ficaram de fora por conflito: ${fora.map(dBr).join(', ')}.`:''}`:'Agendado.');break}
  case 'bloq':openBloq();return;
  case 'bloqok':{const i=$('#bi').value,f=$('#bf').value;if(!i||!f||toM(f)<=toM(i))return;S.bloqueios.push({profId:$('#bp').value,data:$('#bd').value,ini:i,fim:f,motivo:$('#bm').value.trim()});hideSheet();toast('Horário bloqueado.');break}
  case 'bdel':S.bloqueios.splice(+v,1);break;
@@ -664,7 +668,7 @@ function act(a,v,el){
  case 'esqueci':renderEsqueci();return;  case 'mandarcodigo':mandarCodigo(el);return;  case 'novasenha':novaSenha(el);return;  case 'voltarentrar':renderEntrar();return;  case 'entrar':case 'criarconta':entrar(a==='criarconta',el);return;
  case 'criar':criarAgenda(el);return;
  case 'slugok':trocarSlug(el);return;
- case 'reset':if(el.dataset.sure){S=seed();dia=t;toast('Dados de exemplo restaurados.')}else{el.dataset.sure=1;el.textContent='Toque de novo para apagar tudo';return}break;
+ case 'reset':if(el.dataset.sure){S=seed();setDia(t);toast('Dados de exemplo restaurados.')}else{el.dataset.sure=1;el.textContent='Toque de novo para apagar tudo';return}break;
  case 'sedit':openServ(v);return;
  case 'sok':{const nm=$('#sn').value.trim(),pf=[...document.querySelectorAll('.spf:checked')].map(e=>e.value);if(!nm||!pf.length){$('#serr').textContent='Dê um nome e escolha quem faz o serviço.';return}
   const pv=$('#sp').value,o={nome:nm,duracao:Math.max(5,parseInt($('#sd').value)||30),preco:pv===''?null:Math.max(0,parseFloat(pv)),mostrar:$('#sm').checked,ativo:$('#sa').checked,profs:pf,retorno:parseInt($('#sr').value)||null};
@@ -904,7 +908,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset&&el.dataset.k==='negocio.avisoHora'&&S)setTimeout(ativarAvisos,50);
  if((el.id==='cpr'||el.id==='cpk')&&$('#vf')){const z=($('#cpr')&&$('#cpr').checked)||($('#cpk')&&$('#cpk').value);$('#vf').value=z?0:$('#vf').dataset.tot}
  if(el.dataset.k){setK(el);if(el.type==='color'||el.type==='radio'||el.tagName==='SELECT')render()}
- if(el.id==='dpick'&&el.value){dia=el.value;render()}
+ if(el.id==='dpick'&&el.value){setDia(el.value);render()}
  if(el.id==='logoIn'&&el.files[0]){const f=el.files[0],img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,256/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);N().logo=c.toDataURL('image/webp',.9).startsWith('data:image/webp')?c.toDataURL('image/webp',.9):c.toDataURL('image/png');URL.revokeObjectURL(u);save();render();toast('Logo atualizado.')};img.onerror=()=>toast('Não consegui ler essa imagem.');img.src=u}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideSheet()});
 window.addEventListener('hashchange',()=>{closeSheet();toTop=true;render()});
