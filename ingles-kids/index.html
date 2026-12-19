@@ -177,6 +177,15 @@ body{background:linear-gradient(160deg,var(--bg1),var(--bg2));}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 .cele{font-size:90px;text-align:center;animation:pop .8s}
 .note{color:#fff;font-weight:700;text-align:center;font-size:14px;opacity:.9;margin-top:14px}
+
+/* ---- v1.6: atividades sem leitura ---- */
+.card.nr{aspect-ratio:auto;height:104px}
+.card.sel{outline:6px solid var(--sun);outline-offset:-6px;background:#fff6cf}
+.card.donepair{opacity:.45;pointer-events:none}
+.nrpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.silhouette .emo,.silhouette .shape,.silhouette .count{filter:brightness(0);opacity:.82}
+.card.basket{height:128px;font-size:64px}
+.card.basket .bask{font-size:30px;line-height:1}
 </style>
 </head>
 <body>
@@ -569,7 +578,7 @@ function scCfg(){
  <div class="toggle">Mostrar tradução nas conversas<button class="sw ${ST.showPt?"on":""}" id="t2"></button></div>
  <div class="toggle">Criança: ${kesc(KN())}${KAGE()?", "+KAGE()+" anos":""}<button class="btn" id="kidcfg" style="font-size:16px;padding:10px 14px">Trocar</button></div>
  <div class="toggle">Zerar estrelas e progresso<button class="btn" id="rz" style="font-size:16px;padding:10px 14px">Zerar</button></div>
- <div class="note">Dica: no nível Pequenos, toque nas figuras para ouvir de novo. Nos exercícios de voz o microfone abre sozinho depois que o Blip fala (aparece "🎤 Fale agora!" embaixo). Na primeira vez o celular pede permissão para usar o microfone.</div>
+ <div class="note">Dica: no nível Pequenos, toque nas figuras para ouvir de novo. Nos exercícios de voz o microfone abre sozinho depois que o Blip fala (aparece "🎤 Fale agora!" embaixo). Na primeira vez o celular pede permissão para usar o microfone. No nível Pequenos, além de olhar (👀), encontrar (👆) e falar (🎤), há atividades sem leitura: parear som e figura (🔊), repetir a sequência de sons (🎧), achar a sombra (🌑) e separar nas cestas (🧺). Todas falam as instruções e não exigem ler.</div>
  </div>`);
  on("#t1",el=>{ST.ptHelp=!ST.ptHelp;save("ptHelp",ST.ptHelp);el.classList.toggle("on",ST.ptHelp)});
  on("#t2",el=>{ST.showPt=!ST.showPt;save("showPt",ST.showPt);el.classList.toggle("on",ST.showPt)});
@@ -584,17 +593,23 @@ function scKidTopics(){
  sayAll([["pt","Escolha uma figura!"],["say","Choose a picture!"]]);
 }
 function scKidActs(t){
+ const acts=[["a1","👀","_l"],["a2","👆","_f"],["a3","🎤","_s"],["a4","🔊","_pair"],["a5","🎧","_seq"],["a6","🌑","_shadow"],["a7","🧺","_sort"]];
  render(topbar(`<span style="font-size:40px">${t.icon}</span>`)+`<div class="body center">
-  <div class="blipwrap">${blipSVG()}</div>
+  <div class="blipwrap" style="margin-bottom:6px">${blipSVG("sm")}</div>
   <div class="grid3" style="width:100%;max-width:520px">
-   <button class="card" id="a1"><span class="emo">👀</span>${ST.done["k_"+t.id+"_l"]?'<span class="badge">⭐</span>':""}</button>
-   <button class="card" id="a2"><span class="emo">👆</span>${ST.done["k_"+t.id+"_f"]?'<span class="badge">⭐</span>':""}</button>
-   <button class="card" id="a3"><span class="emo">🎤</span>${ST.done["k_"+t.id+"_s"]?'<span class="badge">⭐</span>':""}</button>
+   ${acts.map(([id,ico,suf])=>`<button class="card" id="${id}"><span class="emo">${ico}</span>${ST.done["k_"+t.id+suf]?'<span class="badge">⭐</span>':""}</button>`).join("")}
+   <button class="card" id="a8"><span class="emo">🎮</span></button>
+   <button class="card" data-a="home"><span class="emo">🏠</span></button>
   </div></div>`);
  on("#a1",()=>{sndTap();go(()=>scKidLearn(t,0))});
  on("#a2",()=>{sndTap();go(()=>scKidFind(t))});
  on("#a3",()=>{sndTap();go(()=>scKidSay(t))});
- sayAll([["say",t.en+"!"],["pt","Vamos aprender: "+t.pt.toLowerCase()+"! Olhe, toque ou fale!"]]);
+ on("#a4",()=>{sndTap();go(()=>scKidPair(t))});
+ on("#a5",()=>{sndTap();go(()=>scKidSeq(t))});
+ on("#a6",()=>{sndTap();go(()=>scKidShadow(t))});
+ on("#a7",()=>{sndTap();go(()=>scKidSort(t))});
+ on("#a8",()=>{sndTap();go(scGames)});
+ sayAll([["say",t.en+"!"],["pt","Vamos aprender: "+t.pt.toLowerCase()+"! Olhe, toque, fale e brinque!"]]);
 }
 // 👀 Aprender: figura grande, Blip fala a palavra
 function scKidLearn(t,i){
@@ -683,6 +698,164 @@ function scKidSay(t){
   on("#rep",()=>run("first"));on("#pic",()=>run("short"));on("#mic",()=>run("none"));
   on("#skip",()=>{stopAll();r++;round()});
   later(()=>run("first"),250);
+ }
+ round();
+}
+
+// ---------- 🔊🎧🌑🧺 atividades sem leitura (v1.6) ----------
+/*NR-LOGIC-START*/
+// Lógica pura das atividades sem leitura (testável fora do navegador).
+function nrShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nrPick(items,n){return nrShuffle(items).slice(0,Math.min(n,items.length))}
+function nrPairRound(items,n){const pairs=nrPick(items,n||3);return {pairs:pairs,sounds:nrShuffle(pairs),pics:nrShuffle(pairs)}}
+function nrPairJudge(a,b){return !!a&&!!b&&a.en===b.en}
+function nrSeqJudge(seq,pos,item){if(!seq||pos<0||pos>=seq.length||!item)return "bad";if(seq[pos].en!==item.en)return "bad";return pos===seq.length-1?"done":"ok"}
+function nrSortQueue(t,other,per){const q=[...nrPick(t.items,per||4).map(it=>({it:it,topic:t})),...nrPick(other.items,per||4).map(it=>({it:it,topic:other}))];return nrShuffle(q)}
+function nrSortJudge(entry,basketTopicId){return !!entry&&entry.topic.id===basketTopicId}
+function nrOtherTopic(t,topics){const bad={numbers:["fruits"],fruits:["numbers"]};const pool=topics.filter(x=>x.id!==t.id&&!(bad[t.id]||[]).includes(x.id));return pool[Math.floor(Math.random()*pool.length)]}
+/*NR-LOGIC-END*/
+function nrHead(icon,total,cur){
+ return topbar(`<span style="font-size:36px">${icon}</span>`)+`<div class="body center">
+  <div class="dots">${Array.from({length:total},(_,k)=>`<i class="${k<cur?"done":k===cur?"on":""}"></i>`).join("")}</div>
+  <div class="blipwrap" style="margin-bottom:6px">${blipSVG("sm")}<button class="round" id="rep" style="width:64px;height:64px;font-size:30px" aria-label="Ouvir de novo">🔊</button></div>`;
+}
+function nrFinish(t,key,stars){
+ markDone(key);markDone("k_"+t.id);addStars(Math.max(1,stars));kidCele(t);
+}
+// 🔊 Parear: toque no som e depois na figura certa (ou ao contrário)
+function scKidPair(t){
+ const rd=nrPairRound(t.items,3);let matched=0,sel=null,lock=false;const missed=new Set();
+ render(nrHead("🔊",rd.pairs.length,0)+`
+  <div class="nrpair" style="width:100%;max-width:460px">
+   ${rd.sounds.map((it,k)=>`<button class="card nr snd" data-k="${k}" aria-label="Som"><span class="emo">🔊</span></button><button class="card nr pic2" data-k="${k}" style="font-size:64px">${pic(rd.pics[k])}</button>`).join("")}
+  </div>`);
+ const sndEls=[...APP.querySelectorAll(".snd")],picEls=[...APP.querySelectorAll(".pic2")];
+ const dots=APP.querySelectorAll(".dots i");
+ const instr=()=>sayAll([["pt","Toque no som e depois na figura certa!"],["say","Tap the sound, then the picture!"]]);
+ on("#rep",()=>{stopAll();instr()});
+ function clearSel(){if(sel)sel.el.classList.remove("sel");sel=null}
+ async function choose(kind,it,el){
+  if(lock||el.classList.contains("donepair"))return;
+  stopAll();sndTap();
+  if(!sel||sel.kind===kind){clearSel();sel={kind:kind,it:it,el:el};el.classList.add("sel");speak(it.en);return}
+  const first=sel;clearSel();
+  if(nrPairJudge(first.it,it)){
+   lock=true;first.el.classList.add("ok","donepair");el.classList.add("ok","donepair");
+   sndOk();confetti(12);matched++;dots.forEach((d,k)=>d.className=k<matched?"done":"");
+   await sayAll([["say",rnd(PRAISE)[0]+" "+it.en+"!"],["pt",it.pt+"!"]]);lock=false;
+   if(matched>=rd.pairs.length)nrFinish(t,"k_"+t.id+"_pair",rd.pairs.length-missed.size);
+  }else{
+   missed.add(first.it.en);missed.add(it.en);
+   [first.el,el].forEach(e=>{e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad")});
+   sndBad();await sayAll([["say",rnd(TRYAGAIN)[0]],["pt","Toque no som de novo!"]]);
+  }
+ }
+ sndEls.forEach((el,k)=>el.addEventListener("click",()=>choose("snd",rd.sounds[k],el)));
+ picEls.forEach((el,k)=>el.addEventListener("click",()=>choose("pic",rd.pics[k],el)));
+ later(instr,250);
+}
+// 🎧 Sequência: ouça as palavras e toque nas figuras na mesma ordem
+function scKidSeq(t){
+ const lens=[2,3,4];let r=0,score=0;
+ function round(){
+  if(r>=lens.length){nrFinish(t,"k_"+t.id+"_seq",score);return}
+  const seq=nrPick(t.items,lens[r]);
+  const extra=nrPick(t.items.filter(x=>!seq.includes(x)),Math.max(0,4-seq.length));
+  const opts=nrShuffle([...seq,...extra]);
+  let pos=0,lock=true,missed=false;
+  render(nrHead("🎧",lens.length,r)+`
+   <div class="grid2" style="width:100%;max-width:460px">${opts.map((o,k)=>`<button class="card nr" data-k="${k}" style="font-size:76px;height:128px">${pic(o)}</button>`).join("")}</div>
+   <div class="score" id="sc"></div>`);
+  const sc=document.getElementById("sc");
+  async function play(first){
+   lock=true;pos=0;sc.textContent="👂";
+   APP.querySelectorAll(".card").forEach(c=>c.classList.add("dim"));
+   const my=SEQ;
+   if(first){if(!(await sayAll([["pt","Ouça as palavras e toque nas figuras na mesma ordem!"],["say","Listen, then tap in the same order!"]])))return}
+   for(const it of seq){if(my!==SEQ)return;await speak(it.en);if(my!==SEQ)return;await sleep(280)}
+   if(my!==SEQ)return;
+   APP.querySelectorAll(".card").forEach(c=>c.classList.remove("dim"));
+   sc.textContent="👆";lock=false;
+   sayAll([["say","Your turn!"],["pt","Sua vez!"]]);
+  }
+  on("#rep",()=>{stopAll();play(false)});
+  on(".card",async el=>{
+   if(lock)return;const o=opts[+el.dataset.k];stopAll();
+   const res=nrSeqJudge(seq,pos,o);
+   if(res==="bad"){
+    missed=true;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");sndBad();
+    await sayAll([["say",rnd(TRYAGAIN)[0]],["pt","Ouça de novo!"]]);play(false);return;
+   }
+   el.classList.remove("ok");void el.offsetWidth;el.classList.add("ok");sndTap();pos++;
+   sc.textContent="⭐".repeat(pos);
+   if(res==="done"){
+    lock=true;if(!missed)score++;sndOk();confetti(16);
+    await sayAll([["say",rnd(PRAISE)[0]]]);r++;later(round,300);
+   }else speak(o.en);
+  });
+  later(()=>play(true),250);
+ }
+ round();
+}
+// 🌑 Sombra: de quem é essa sombra? (nas cores, ache a mesma cor)
+function scKidShadow(t){
+ const order=nrPick(t.items,Math.min(5,t.items.length));let r=0,score=0;
+ const isColor=t.type==="color";
+ function round(){
+  if(r>=order.length){nrFinish(t,"k_"+t.id+"_shadow",score);return}
+  const target=order[r];
+  const opts=nrShuffle([target,...nrPick(t.items.filter(x=>x!==target),2)]);
+  let miss=0,locked=false;
+  render(nrHead(isColor?"🎨":"🌑",order.length,r)+`
+   <div class="card bigpic nrprompt ${isColor?"":"silhouette"}" style="width:min(52vw,220px);height:min(52vw,220px);font-size:min(34vw,150px)">${pic(target)}</div>
+   <div class="grid3" style="width:100%;max-width:520px;margin-top:16px">${opts.map((o,k)=>`<button class="card" data-k="${k}" style="font-size:64px">${pic(o)}</button>`).join("")}</div>`);
+  const instr=()=>sayAll(isColor
+   ?[["pt","Ache a mesma cor!"],["say","Find the same color!"]]
+   :[["pt","De quem é essa sombra? Toque na figura igual!"],["say","Whose shadow is this?"]]);
+  on("#rep",()=>{stopAll();instr()});
+  on(".grid3 .card",async el=>{
+   if(locked)return;const o=opts[+el.dataset.k];stopAll();
+   if(o===target){
+    locked=true;el.classList.add("ok");sndOk();confetti(12);if(miss===0)score++;
+    const pr=APP.querySelector(".nrprompt");if(pr)pr.classList.remove("silhouette");
+    await sayAll([["say",rnd(PRAISE)[0]+" "+target.en+"!"],["pt",target.pt+"!"]]);r++;later(round,300);
+   }else{
+    miss++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");sndBad();
+    await sayAll([["say",thatIs(t,o)],["pt","Tente de novo!"]]);
+   }
+  });
+  later(instr,250);
+ }
+ round();
+}
+// 🧺 Cestas: toque na cesta certa para cada figura (tema atual + outro tema)
+function scKidSort(t){
+ const other=nrOtherTopic(t,KID);
+ const queue=nrSortQueue(t,other,4);let r=0,score=0;
+ function round(){
+  if(r>=queue.length){nrFinish(t,"k_"+t.id+"_sort",score);return}
+  const entry=queue[r];let miss=0,locked=false;
+  render(nrHead("🧺",queue.length,r)+`
+   <button class="card bigpic" id="pic" style="width:min(56vw,240px);height:min(56vw,240px);font-size:min(36vw,160px)">${pic(entry.it)}</button>
+   <div class="grid2" style="width:100%;max-width:520px;margin-top:16px">
+    <button class="card nr basket" data-topic="${t.id}"><span class="emo">${t.icon}</span><span class="bask">🧺</span></button>
+    <button class="card nr basket" data-topic="${other.id}"><span class="emo">${other.icon}</span><span class="bask">🧺</span></button>
+   </div>`);
+  const instr=()=>sayAll([["pt","Toque na cesta certa para cada figura!"],["say","Put it in the right basket!"],["say",entry.it.en+"!"]]);
+  on("#rep",()=>{stopAll();instr()});
+  on("#pic",()=>{stopAll();sayAll([["say",entry.it.en+"!"],["pt",entry.it.pt]])});
+  on(".basket",async el=>{
+   if(locked)return;stopAll();
+   if(nrSortJudge(entry,el.dataset.topic)){
+    locked=true;el.classList.add("ok");document.getElementById("pic").classList.add("ok");
+    sndOk();confetti(10);if(miss===0)score++;
+    await sayAll([["say",rnd(PRAISE)[0]+" "+entry.it.en+"!"]]);r++;later(round,250);
+   }else{
+    miss++;el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad");sndBad();
+    await sayAll([["say",thatIs(entry.topic,entry.it)],["pt","Tente a outra cesta!"],["say",entry.it.en+"!"]]);
+   }
+  });
+  later(instr,250);
  }
  round();
 }

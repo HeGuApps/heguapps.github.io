@@ -1,5 +1,5 @@
 /* HeGu Inglês Kids para iPhone: guarda os arquivos do app no aparelho para abrir rápido e sem internet. */
-const VERSAO='hegu-ingles-kids-iphone-1.5'; // troque a cada atualização dos arquivos
+const VERSAO='hegu-ingles-kids-iphone-1.6'; // troque a cada atualização dos arquivos
 const ANTIGOS=[]; // caches de versões antigas deste mesmo app (os de outros apps HeGu ficam)
 const ARQS=["./", "apple-touch-icon.png", "hegu-ios.js", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQS)).then(()=>self.skipWaiting()))});
