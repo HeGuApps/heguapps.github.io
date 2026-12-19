@@ -1,5 +1,5 @@
 /* HeGu Cifras para iPhone: guarda os arquivos do app no aparelho para abrir rápido e sem internet. */
-const VERSAO='hegu-cifras-iphone-1.19'; // troque a cada atualização dos arquivos
+const VERSAO='hegu-cifras-iphone-1.20'; // troque a cada atualização dos arquivos
 const ANTIGOS=[]; // caches de versões antigas deste mesmo app (os de outros apps HeGu ficam)
 const ARQS=["./", "app.js", "apple-touch-icon.png", "hegu-ios.js", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "music.js", "style.css"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQS)).then(()=>self.skipWaiting()))});

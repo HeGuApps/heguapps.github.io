@@ -28,7 +28,13 @@ const Store = {
     }
     this.data.settings = Object.assign({ ...DEFAULT_SETTINGS }, this.data.settings || {});
     if (!this.data.settings._fp2) { if (+this.data.settings.followPos >= 35) this.data.settings.followPos = 25; this.data.settings._fp2 = true; }
-    this.data.songs = this.data.songs || []; this.data.lists = this.data.lists || [];
+    if (!Array.isArray(this.data.songs)) this.data.songs = [];
+    if (!Array.isArray(this.data.lists)) this.data.lists = [];
+    const idOk = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(id);
+    this.data.songs = this.data.songs.filter(s => s && typeof s === 'object');
+    this.data.songs.forEach(s => { if (!idOk(s.id)) s.id = uid(); s.title = String(s.title || 'Sem título'); s.artist = String(s.artist || ''); s.text = String(s.text || ''); });
+    this.data.lists = this.data.lists.filter(l => l && typeof l === 'object');
+    this.data.lists.forEach(l => { if (!idOk(l.id)) l.id = uid(); l.name = String(l.name || 'Lista'); if (!Array.isArray(l.songIds)) l.songIds = []; l.songIds = l.songIds.filter(idOk); });
   },
   _t: null,
   save(now) {
@@ -255,7 +261,7 @@ const Home = {
         : `<div class="empty"><b>Sua biblioteca está vazia.</b><br>Toque em ＋ para colar uma cifra ou use <b>Buscar online</b>.</div>`;
       return;
     }
-    $('#songList').innerHTML = list.map(r => this.songItem(r.s, q, r.m)).join('');
+    $('#songList').innerHTML = list.slice(0, 300).map(r => this.songItem(r.s, q, r.m)).join('') + (list.length > 300 ? `<div class="empty">Mostrando 300 de ${list.length}. Use a busca para achar as outras. 🔎</div>` : '');
   },
   renderLists(q) {
     const bar = `<div class="list-actions" style="border:0;background:none"><button class="btn" onclick="Transfer.exportLists()">↗ Exportar todas</button><button class="btn" onclick="Transfer.importMenu()">⬇ Importar listas</button></div>`;
@@ -947,7 +953,7 @@ const Settings = {
     <button class="btn" onclick="$('#impFile').click()">⬆ Importar backup</button>
     <input type="file" id="impFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="Settings.importFile(this)"></div>
     <div class="row wrap"><button class="btn" onclick="Settings.restoreSamples()">＋ Recolocar exemplos</button></div>
-    <p class="muted small" style="margin-top:24px">HeGu Cifras 1.18 · ${Store.data.songs.length} músicas · ${Store.data.lists.length} listas</p>`;
+    <p class="muted small" style="margin-top:24px">HeGu Cifras 1.20 · ${Store.data.songs.length} músicas · ${Store.data.lists.length} listas</p>`;
     this.preview();
   },
   step(k, d, min, max) {
@@ -1024,7 +1030,8 @@ const Transfer = {
     this.run(d);
   },
   key(s) { return norm(s.title).replace(/[^a-z0-9]/g, '') + '|' + norm(s.artist || '').replace(/[^a-z0-9]/g, ''); },
-  body(s) { return Viewer.prepText(s.text || '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim(); },
+  _bc: new WeakMap(),
+  body(s) { let b = this._bc.get(s); if (b === undefined) { b = Viewer.prepText(s.text || '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim(); this._bc.set(s, b); } return b; },
   same(a, b) { return this.body(a) === this.body(b) && norm(a.title) === norm(b.title) && norm(a.artist || '') === norm(b.artist || ''); },
   run(d) {
     const st = { novas: 0, iguais: 0, minha: 0, trocadas: 0, ambas: 0, lNovas: 0, lIguais: 0, lJuntas: 0, lTrocadas: 0, lAmbas: 0, lMinha: 0 };
@@ -1047,7 +1054,7 @@ const Transfer = {
     this.resolveSongs(conflicts, 0, null, idMap, st, () => this.importLists(d.lists || [], idMap, st));
   },
   addSong(s) {
-    const n = { ...s, id: Store.song(s.id) ? uid() : (s.id || uid()), created: s.created || Date.now(), updated: Date.now() };
+    const n = { ...s, id: (/^[A-Za-z0-9_-]{1,64}$/.test(s.id || '') && !Store.song(s.id)) ? s.id : uid(), title: String(s.title || 'Sem título'), artist: String(s.artist || ''), text: String(s.text || ''), created: s.created || Date.now(), updated: Date.now() };
     Store.data.songs.push(n); return n;
   },
   // ---- diferença linha a linha (LCS) ----
@@ -1111,7 +1118,7 @@ const Transfer = {
     for (const l0 of lists) {
       const ids = (l0.songIds || []).map(id => idMap[id]).filter(Boolean).filter((v, k, a) => a.indexOf(v) === k);
       const ex = Store.data.lists.find(x => x.id === l0.id) || Store.data.lists.find(x => norm(x.name) === norm(l0.name));
-      if (!ex) { Store.data.lists.push({ id: Store.list(l0.id) ? uid() : (l0.id || uid()), name: l0.name, songIds: ids, created: l0.created || Date.now() }); st.lNovas++; }
+      if (!ex) { Store.data.lists.push({ id: (/^[A-Za-z0-9_-]{1,64}$/.test(l0.id || '') && !Store.list(l0.id)) ? l0.id : uid(), name: String(l0.name || 'Lista'), songIds: ids, created: l0.created || Date.now() }); st.lNovas++; }
       else if (ex.songIds.join(',') === ids.join(',')) st.lIguais++;
       else conflicts.push({ ex, name: l0.name, ids });
     }

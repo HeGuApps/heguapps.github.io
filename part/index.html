@@ -201,10 +201,10 @@ body.grande .time .pts{font-size:150px}body.grande .time .nm{font-size:24px}body
 .item .menos{font-size:18px}
 </style></head><body><div id="app"></div><script>'use strict';
 /* ===================== HeGu Part — um app HeGu Apps ===================== */
-const VERSAO='1.7';
+const VERSAO='1.9';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=(v,d=1)=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
 const parseNum=s=>{s=String(s??'').trim().replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=parseFloat(s);return isNaN(n)?0:n};
@@ -273,7 +273,10 @@ const PADRAO=()=>({
 let S;
 try{S=JSON.parse(localStorage.getItem('hegupart')||'null')}catch(e){S=null}
 if(!S||!S.v)S=PADRAO();
-(function migra(){const d=PADRAO();for(const k in d)if(S[k]===undefined)S[k]=d[k];if(!S.comandas.length)S.comandas.push(novaComanda());if(!S.comAtiva||!S.comandas.find(c=>c.id===S.comAtiva))S.comAtiva=S.comandas[0].id})();
+(function migra(){const d=PADRAO();for(const k in d)if(S[k]===undefined||typeof S[k]!==typeof d[k]||Array.isArray(d[k])!==Array.isArray(S[k]))S[k]=d[k];
+  for(const k of['truco','placar','churras','jogos']){for(const j in d[k])if(S[k][j]===undefined||typeof S[k][j]!==typeof d[k][j]||Array.isArray(d[k][j])!==Array.isArray(S[k][j]))S[k][j]=d[k][j]}
+  S.comandas=S.comandas.filter(c=>c&&Array.isArray(c.itens));S.comandas.forEach(c=>{if(!Array.isArray(c.log))c.log=[];if(!(c.pessoas>=1))c.pessoas=1});
+  if(!S.comandas.length)S.comandas.push(novaComanda());if(!S.comAtiva||!S.comandas.find(c=>c.id===S.comAtiva))S.comAtiva=S.comandas[0].id})();
 let _st;function salva(){clearTimeout(_st);_st=setTimeout(()=>{try{localStorage.setItem('hegupart',JSON.stringify(S))}catch(e){}},120)}
 function salvaJa(){try{localStorage.setItem('hegupart',JSON.stringify(S))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)salvaJa()});

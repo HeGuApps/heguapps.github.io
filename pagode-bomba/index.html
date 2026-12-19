@@ -1215,12 +1215,13 @@ window.NetHostEv=(type,id,data)=>{
   }
   let m; try{ m=JSON.parse(data) }catch(e){ return }
   if(m.t==='hello'){
+    if(NET.conns[id]!=null){ pushLobby(); return; }
     if(m.key!==NET.key){ netSendTo(id,{t:'err',m:'Código errado. Confira com quem criou a sala.'}); setTimeout(()=>AndroidNet.kick(id),300); return }
     if(NET.ingame){ netSendTo(id,{t:'err',m:'A partida já começou. Peça pro anfitrião voltar pra sala.'}); setTimeout(()=>AndroidNet.kick(id),300); return }
     const sl=NET.slots.findIndex(s=>s.kind==='cpu');
     if(sl<0){ netSendTo(id,{t:'err',m:'A sala está cheia (4 jogadores).'}); setTimeout(()=>AndroidNet.kick(id),300); return }
     const used=NET.slots.filter(s=>s.kind!=='cpu').map(s=>s.ci);
-    let ci=(m.ci>=0&&m.ci<CHARS.length&&!used.includes(m.ci))?m.ci:CHARS.findIndex((_,i)=>!used.includes(i));
+    let ci=(Number.isInteger(m.ci)&&m.ci>=0&&m.ci<CHARS.length&&!used.includes(m.ci))?m.ci:CHARS.findIndex((_,i)=>!used.includes(i));
     const nm=String(m.nm||CHARS[ci].name).slice(0,12);
     NET.slots[sl]={kind:'remote',id,ci,nm}; NET.conns[id]=sl; sfx('item'); netMsg('🎉 '+nm+' entrou na sala!');
     pushLobby(); return;

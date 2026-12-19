@@ -1603,10 +1603,11 @@ window.NetHostEv=function(type,id,data){
   NET.seen=NET.seen||{}; NET.seen[id]=performance.now(); if(NET.lag&&NET.lag[id]){ NET.lag[id]=0; const sl=NET.slots.find(s=>s.id===id&&s.kind==='remote'); if(sl) netBanner('✅ '+sl.nm+' voltou a responder',true,1800) }
   let m; try{ m=JSON.parse(data) }catch(e){ return }
   if(m.t==='hello'){
+    if(NET.slots.some(s=>s.id===id&&s.kind==='remote')){ netLobbyBroadcast(); return; }
     if(m.key!==NET.key){ hostSend(id,{t:'err',m:'Código errado.'}); return }
     if(appState==='race'){ hostSend(id,{t:'err',m:'A corrida já começou. Espere acabar e entre de novo.'}); return }
     if(NET.slots.length>=MAXP){ hostSend(id,{t:'err',m:'A sala está cheia (6 pilotos).'}); return }
-    let ci=m.ci|0; if(NET.slots.some(s=>s.ci===ci)){ ci=CHARS.findIndex((_,i)=>!NET.slots.some(s=>s.ci===i)) }
+    let ci=m.ci|0; if(ci<0||ci>=CHARS.length||NET.slots.some(s=>s.ci===ci)){ ci=CHARS.findIndex((_,i)=>!NET.slots.some(s=>s.ci===i)) }
     NET.slots.push({kind:'remote',id,ci,vi:clamp(m.vi|0,0,VEHICLES.length-1),nm:(ci===(m.ci|0)&&m.nm?String(m.nm):CHARS[ci].name).slice(0,14)});
     sfx('got'); renderLobby(); netLobbyBroadcast(); return }
   if(m.t==='st'&&G&&appState!=='menu'){ const ki=NET.connKart[id]; if(ki==null) return; applyState(G.karts[ki],m.s); return }
@@ -1709,10 +1710,10 @@ function netEvent(e){
 }
 function applyFx(e,from){
   if(!G) return;
-  if(e.fx==='proj'){ if(G.proj.some(p=>p.id===e.p.id)) return; const p=Object.assign({},e.p,{y:e.p.type==='caneca'?.7:.9,life:e.p.type==='caneca'?6:12,age:0,bounce:0}); G.proj.push(p); sfx('throw',G.karts[p.owner]) }
-  else if(e.fx==='pud'){ if(!G.puddles.some(p=>p.id===e.p.id)) G.puddles.push(Object.assign({},e.p,{age:0})) }
+  if(e.fx==='proj'){ if(!e.p||G.proj.length>=60||G.proj.some(p=>p.id===e.p.id)) return; const p=Object.assign({},e.p,{y:e.p.type==='caneca'?.7:.9,life:e.p.type==='caneca'?6:12,age:0,bounce:0}); G.proj.push(p); sfx('throw',G.karts[p.owner]) }
+  else if(e.fx==='pud'){ if(e.p&&G.puddles.length<60&&!G.puddles.some(p=>p.id===e.p.id)) G.puddles.push(Object.assign({},e.p,{age:0})) }
   else if(e.fx==='kill'){ G.proj=G.proj.filter(p=>p.id!==e.id); G.puddles=G.puddles.filter(p=>p.id!==e.id) }
-  else if(e.fx==='surdo'){ G.rings.push({x:e.x,z:e.z,t:0,owner:e.k}); sfx('surdo',G.karts[e.k]);
+  else if(e.fx==='surdo'){ if(G.rings.length<30) G.rings.push({x:e.x,z:e.z,t:0,owner:e.k}); sfx('surdo',G.karts[e.k]);
     for(const o of G.karts){ if(o.i===e.k||o.kind==='remote') continue; if(o.kind==='cpu'&&!G.host) continue; if((o.x-e.x)**2+(o.z-e.z)**2<121) spinOut(o,'surdo') } }
   else if(e.fx==='spin'){ const k=G.karts[e.k]; if(k){ sfx('hit',k); burst(k.x,k.y+1,k.z,'p_spark',10,6) } }
   else if(e.fx==='mao'){ const k=G.karts[e.k]; if(k){ k.mao=8; sfx('plaft',k); toast('🖐️ '+k.nm+' VIROU A MÃO PRA BOLO!',1.6) } }
