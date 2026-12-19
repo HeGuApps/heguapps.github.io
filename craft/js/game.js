@@ -2686,8 +2686,13 @@
     netSend({ t: 'pos', sk: skinId, hp, d: dim, x: +P.pos.x.toFixed(2), y: +P.pos.y.toFixed(2), z: +P.pos.z.toFixed(2), yaw: +P.yaw.toFixed(2) });
   }
   // ---------- salvar ----------
-  function save() {
+  let saveTimer = null;
+  function save(immediate) {
     if (noSave) return;
+    // mundo grande: serializar tudo a cada bloco trava o jogo (cresce ao quadrado).
+    // Agrupa as gravações; saveState (fechar/ocultar/a cada 5s) grava na hora.
+    if (!immediate) { if (!saveTimer) saveTimer = setTimeout(() => { saveTimer = null; save(true); }, 800); return; }
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     const w = dim === 'home' ? world : home && home.world; if (!w) return;
     try {
       localStorage.setItem(KP + 'craftdex_world', homeBlocks());
@@ -2701,7 +2706,7 @@
       const st = { v: 2, dim, pos: [P.pos.x, P.pos.y, P.pos.z].map(n => +n.toFixed(2)), home: [hp0.x, hp0.y, hp0.z].map(n => +n.toFixed(2)), yaw: +P.yaw.toFixed(3), cam: [cam.theta, cam.phi, cam.dist].map(n => +n.toFixed(3)), camMode, hp, kills, diffs: {}, looted: {} };
       for (const d in dimDiffs) { st.diffs[d] = [...dimDiffs[d]]; st.looted[d] = [...lootedBy[d]]; }
       localStorage.setItem(KP + 'minigu_state', JSON.stringify(st));
-      save();
+      save(true);
     } catch (e) { }
   }
   function resumeState() {

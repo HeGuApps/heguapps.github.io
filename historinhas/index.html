@@ -2005,6 +2005,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const app = () => $('#app');
 let readSet = {};
 try { readSet = JSON.parse(localStorage.getItem('hh_read') || '{}'); } catch (e) {}
+if (!readSet || typeof readSet !== 'object' || Array.isArray(readSet)) readSet = {}; // dado corrompido não pode derrubar a tela inicial
 let bigText = false;
 try { bigText = localStorage.getItem('hh_big') === '1'; } catch (e) {}
 function saveRead() { try { localStorage.setItem('hh_read', JSON.stringify(readSet)); } catch (e) {} }
@@ -2088,7 +2089,7 @@ document.addEventListener('pointerdown', () => SFX.unlock(), { once: true });
 
 // ---------------- tela inicial
 function home() {
-  const stars = Object.keys(readSet).length;
+  const stars = STORIES.filter(b => readSet[b.id]).length; // só histórias que existem contam
   app().className = 'home';
   app().innerHTML = `
   <div class="hero">
@@ -2607,7 +2608,9 @@ function gameDone(again) {
   $('#again').onclick = () => { GAME.score = 0; again(); };
 }
 function answer(btn, ok, next, say) {
+  if (GAME.lock) return; // toque duplo da criança não conta estrela duas vezes
   if (ok) {
+    GAME.lock = true;
     btn.classList.add('right'); SFX.play('right'); GAME.score++;
     app().querySelectorAll('.gstars span').forEach((s, i) => s.classList.toggle('on', i < GAME.score));
     VOZ.say(say || ['Isso!', 'Muito bem!', 'Acertou!', 'Que legal!', 'Demais!'][GAME.score % 5]);
@@ -2615,6 +2618,7 @@ function answer(btn, ok, next, say) {
   } else { btn.classList.add('wrong'); SFX.play('wrong'); VOZ.say(say || 'Quase! Tente de novo.'); }
 }
 function gameLetters() {
+  GAME.lock = false;
   if (GAME.mode !== 'L') { GAME.mode = 'L'; GAME.score = 0; }
   const opts = shuffle(ABC).slice(0, 3); const target = opts[Math.floor(Math.random() * 3)];
   const ask = `Qual começa com a letra ${target[0]}?`;
@@ -2637,6 +2641,7 @@ function gameLetters() {
   });
 }
 function gameNumbers() {
+  GAME.lock = false;
   if (GAME.mode !== 'N') { GAME.mode = 'N'; GAME.score = 0; }
   const n = 1 + Math.floor(Math.random() * 6);
   const [art, opts, label, fem] = COUNTABLES[Math.floor(Math.random() * COUNTABLES.length)];
@@ -2788,7 +2793,9 @@ function hiddenMenu() {
   $('#mf').onclick = () => hiddenStart('figura');
 }
 function hiddenStart(mode) {
-  HG.mode = mode; HG.list = shuffle(HIDDEN).slice(0, 10); HG.i = 0; HG.score = 0;
+  HG.mode = mode; HG.i = 0; HG.score = 0;
+  HG.list = []; const _vistos = new Set();
+  for (const p of shuffle(HIDDEN)) { if (_vistos.has(p.h)) continue; _vistos.add(p.h); HG.list.push(p); if (HG.list.length === 10) break; }
   hiddenQ();
 }
 // opções erradas: escondidas que NÃO estão dentro da palavra

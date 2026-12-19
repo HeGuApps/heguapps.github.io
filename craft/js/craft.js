@@ -78,7 +78,12 @@
 
   // ---------- estado ----------
   let bag = {}, fuelLeft = 0;
-  try { const s = JSON.parse(localStorage.getItem('minigu_bag') || '{}'); bag = s.bag || {}; fuelLeft = s.fuel || 0; } catch (e) { }
+  try { const s = JSON.parse(localStorage.getItem('minigu_bag') || '{}');
+    // dado corrompido não pode quebrar a mochila nem virar texto ("3" + 1 = "31")
+    if (s && s.bag && typeof s.bag === 'object' && !Array.isArray(s.bag))
+      for (const id in s.bag) { const n = Math.floor(+s.bag[id]); if (n > 0) bag[id] = n; }
+    fuelLeft = Math.max(0, +((s && s.fuel) || 0)) || 0;
+  } catch (e) { }
   const save = () => { try { localStorage.setItem('minigu_bag', JSON.stringify({ bag, fuel: fuelLeft })); } catch (e) { } };
   const has = (id, n) => (bag[id] || 0) >= (n || 1);
   const add = (id, n) => { bag[id] = (bag[id] || 0) + n; if (bag[id] <= 0) delete bag[id]; save(); listeners.forEach(f => f()); };
@@ -185,6 +190,10 @@
     body.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => startSmelt(b.dataset.s, b.dataset.n === 'all' ? bag[b.dataset.s] : 1));
   }
   function takeFuel() {
+    // só consome se o combustível disponível alcança 1 item (1 graveto sozinho = 0,5: não some à toa)
+    let total = fuelLeft;
+    for (const [id, v] of FUEL) if (!(id === smelting)) total += (bag[id] || 0) * v;
+    if (total < 1) return false;
     for (const [id, v] of FUEL) if (has(id) && !(id === smelting)) { add(id, -1); fuelLeft += v; return true; }
     return false;
   }
