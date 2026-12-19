@@ -1,5 +1,5 @@
 /* HeGu Ações para iPhone: guarda os arquivos do app no aparelho para abrir rápido e sem internet. */
-const VERSAO='hegu-acoes-iphone-1.3'; // troque a cada atualização dos arquivos
+const VERSAO='hegu-acoes-iphone-1.4'; // troque a cada atualização dos arquivos
 const ANTIGOS=[]; // caches de versões antigas deste mesmo app (os de outros apps HeGu ficam)
 const ARQS=["./", "apple-touch-icon.png", "hegu-ios.js", "icone-192.png", "icone-512.png", "index.html", "manifest.webmanifest", "ponte-iphone.js", "v12.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQS)).then(()=>self.skipWaiting()))});

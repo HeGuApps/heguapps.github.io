@@ -60,7 +60,7 @@ function alternaEstudante(){ try{ localStorage.setItem(ESTK, estudante()?"0":"1"
 
 /* ---------------- E1: cálculos salvos ---------------- */
 const SALVK="hegu_estruturas_salvos";
-function salvos(){ try{ return JSON.parse(localStorage.getItem(SALVK)||"[]")||[]; }catch(e){ return []; } }
+function salvos(){ try{ const a=JSON.parse(localStorage.getItem(SALVK)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function gravarSalvos(a){ try{ localStorage.setItem(SALVK,JSON.stringify(a)); return true; }catch(e){ return false; } }
 function novoId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function salvarCalculo(nome,m,el,r){

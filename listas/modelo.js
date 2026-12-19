@@ -29,7 +29,10 @@ function qtyNumber(q) {
   if (q == null) return 1;
   var m = PLAIN_QTY.exec(String(q).trim());
   if (!m) return 1;
-  var v = parseFloat(m[1].replace(',', '.'));
+  var n = m[1];
+  if (/^\d{1,3}(\.\d{3})+$/.test(n)) n = n.replace(/\./g, ''); // "1.000" é mil
+  else n = n.replace(',', '.');
+  var v = parseFloat(n);
   return v > 0 ? v : 1;
 }
 function itemTotal(i) { return i.price > 0 ? i.price * qtyNumber(i.qty) : 0; }
@@ -86,15 +89,16 @@ function sectionOf(name) {
 /** Junta uma lista recebida pelo WhatsApp com a que já existe. Devolve [novos, marcados]. */
 function merge(into, from) {
   var added = 0, marked = 0;
+  var index = {};
+  into.groups.forEach(function (g) { g.items.forEach(function (ti) { var k = norm(ti.name); if (!(k in index)) index[k] = ti; }); });
   from.groups.forEach(function (fg) {
     var tg = into.findGroup(fg.name);
     fg.items.forEach(function (fi) {
-      var found = null, k = norm(fi.name), a, b;
-      if (tg) for (a = 0; a < tg.items.length; a++) if (norm(tg.items[a].name) === k) { found = tg.items[a]; break; }
-      if (!found) for (a = 0; a < into.groups.length && !found; a++) for (b = 0; b < into.groups[a].items.length; b++) if (norm(into.groups[a].items[b].name) === k) { found = into.groups[a].items[b]; break; }
+      var k = norm(fi.name), found = index[k] || null;
       if (!found) {
         if (!tg) { tg = new Group(fg.name); into.groups.push(tg); }
         var ni = new Item(fi.qty, fi.name, fi.done); ni.price = fi.price; tg.items.push(ni);
+        index[k] = ni;
         added++;
       } else {
         if (fi.done && !found.done) { found.done = true; marked++; }

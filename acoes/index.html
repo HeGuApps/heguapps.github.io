@@ -290,8 +290,8 @@ function demoData(n=500){const out=[];let p=32,t=Date.now()-n*86400000*1.4;const
     t+=86400000;const dw=new Date(t).getDay();if(dw===6)t+=2*86400000;if(dw===0)t+=86400000;out.push({t,o,h,l,c,v:Math.round(8e6*(1+Math.abs(M.randn())+Math.abs(r)*40))});p=c}return out}
 function parseCSV(txt){const lines=txt.trim().split(/\r?\n/).filter(l=>l.trim());const sep=lines[0].includes(";")?";":lines[0].includes("\t")?"\t":",";const dec=sep===";";const out=[];
   for(const ln of lines){const c=ln.split(sep).map(s=>s.trim().replace(/"/g,""));if(c.length<5)continue;const num=s=>parseFloat(dec?s.replace(/\./g,"").replace(",","."):s);
-    let d=c[0],t;if(/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(d)){const[a,b,y]=d.split("/");t=new Date(+(y.length===2?"20"+y:y),b-1,+a).getTime()}else t=Date.parse(d);
-    const o=num(c[1]),h=num(c[2]),l=num(c[3]),cl=num(c[4]),v=c[5]?num(c[5]):0;if(!isFinite(t)||![o,h,l,cl].every(isFinite))continue;out.push({t,o,h,l,c:cl,v:isFinite(v)?v:0})}
+    let d=c[0],t;if(/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(d)){const[a,b,y]=d.split("/");const dt=new Date(+(y.length===2?"20"+y:y),b-1,+a);if(dt.getDate()!==+a||dt.getMonth()!==b-1)continue;t=dt.getTime()}else t=Date.parse(d);
+    const o=num(c[1]),h=num(c[2]),l=num(c[3]),cl=num(c[4]),v=c[5]?num(c[5]):0;if(!isFinite(t)||![o,h,l,cl].every(x=>isFinite(x)&&x>0))continue;out.push({t,o,h,l,c:cl,v:isFinite(v)?v:0})}
   out.sort((a,b)=>a.t-b.t);return out}
 
 async function load(symIn){

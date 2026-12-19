@@ -234,11 +234,11 @@ function calcCarteira() {
     if (o.tipo === "C") { p.custo += o.qtd * o.preco + (o.custos || 0); p.qtd += o.qtd; continue; }
     if (o.qtd > p.qtd + 1e-9) { avisos.push(`Venda de ${o.qtd} ${o.sym} em ${o.data.split("-").reverse().join("/")} maior que a quantidade em carteira (${p.qtd}). Confira os lançamentos.`); }
     const q = Math.min(o.qtd, p.qtd), pm = p.qtd ? p.custo / p.qtd : 0;
-    const venda = o.qtd * o.preco - (o.custos || 0), lucro = venda - pm * o.qtd;
+    const venda = q * o.preco - (o.custos || 0) * (o.qtd ? q / o.qtd : 0), lucro = venda - pm * q;
     p.custo -= pm * q; p.qtd -= q; if (p.qtd < 1e-9) { p.qtd = 0; p.custo = 0; }
     const m = o.data.slice(0, 7), M_ = meses[m] || (meses[m] = { m, vendasAcao: 0, lAcao: 0, lOutros: 0, lFii: 0, vendas: 0 });
-    M_.vendas += o.qtd * o.preco;
-    if (o.cls === "acao") { M_.vendasAcao += o.qtd * o.preco; M_.lAcao += lucro; } else if (o.cls === "fii") M_.lFii += lucro; else M_.lOutros += lucro;
+    M_.vendas += q * o.preco;
+    if (o.cls === "acao") { M_.vendasAcao += q * o.preco; M_.lAcao += lucro; } else if (o.cls === "fii") M_.lFii += lucro; else M_.lOutros += lucro;
   }
   let prejC = 0, prejF = 0, acum = 0; const lista = Object.values(meses).sort((a, b) => a.m < b.m ? -1 : 1);
   for (const M_ of lista) {
