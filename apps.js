@@ -23,10 +23,10 @@ window.APPS=[
   "acesso": "Microfone, só se você quiser gravar falas nos pads.",
   "icone": "icones/hegu-dj.png",
   "download": {
-   "versao": "2.16",
-   "data": "16/12/2026",
-   "tamanho": 623690,
-   "sha256": "b9cb75fb8d45456e87d4e8440c2f2e89ca8cac7772d56dcbaa021adb55314e3d",
+   "versao": "2.18",
+   "data": "20/12/2026",
+   "tamanho": 628040,
+   "sha256": "a29791786863625cef25e948b7cf3af4e86bbac729e44ff2f125f4589b24098f",
    "preco": 10
   },
   "video": "videos/hegu-dj.mp4",
@@ -51,10 +51,10 @@ window.APPS=[
   "nota": "Para a tela grande, instale também o HeGuKÊ TV.",
   "icone": "icones/hegu-ke.png",
   "download": {
-   "versao": "1.22",
-   "data": "16/12/2026",
-   "tamanho": 175545,
-   "sha256": "c0a2e1a9099170dee3cb894ace43ca37f2ed2d70faec177ec100f1959d771222",
+   "versao": "1.24",
+   "data": "20/12/2026",
+   "tamanho": 181635,
+   "sha256": "5220015271d11ccf7703d738e7763d2ead53cc962c05e4935dce9eb52931fd37",
    "preco": 10
   },
   "video": "videos/hegu-ke.mp4",
@@ -79,10 +79,10 @@ window.APPS=[
   "acesso": "Microfone e rede Wi-Fi da casa, para os celulares se conectarem.",
   "icone": "icones/hegu-ke-tv.png",
   "download": {
-   "versao": "1.22",
-   "data": "16/12/2026",
-   "tamanho": 191673,
-   "sha256": "ce63f0e71d126f109d499dc5133671b5adeca858ddb1e33b5d80231813e7c5a2",
+   "versao": "1.24",
+   "data": "20/12/2026",
+   "tamanho": 198093,
+   "sha256": "c751a0313aa3af63701dbd6614eac98838ffc3ee1e9f37654ca1247f9ed135f7",
    "preco": 10
   },
   "video": "videos/hegu-ke.mp4",
@@ -111,10 +111,10 @@ window.APPS=[
   "iphone": "part/instalar.html",
   "icone": "icones/hegu-part.png",
   "download": {
-   "versao": "1.8",
-   "data": "16/12/2026",
-   "tamanho": 207290,
-   "sha256": "6518a1a7cc630f9961e2e90cde80c13ec4b649436a7d7bcc195d6799e445beb5",
+   "versao": "2.3",
+   "data": "20/12/2026",
+   "tamanho": 243036,
+   "sha256": "e2556fde87dc6155e03084d386628e917e25e2282d03cbcad57d8008772ce150",
    "preco": 10
   },
   "video": "videos/hegu-part.mp4",
@@ -144,10 +144,10 @@ window.APPS=[
   "iphone": "cifras/instalar.html",
   "icone": "icones/hegu-cifras.png",
   "download": {
-   "versao": "1.19",
-   "data": "16/12/2026",
-   "tamanho": 235623,
-   "sha256": "ab91aeb90d9e82f69981d9790d56aca8c43e4bd1caa1f8f2147c642198e94d9a",
+   "versao": "1.20",
+   "data": "20/12/2026",
+   "tamanho": 240170,
+   "sha256": "74cbe1ad19291ce294586d77e0acc0b11bae92516af4e680372a405200158551",
    "preco": 10
   },
   "video": "videos/hegu-cifras.mp4",
@@ -177,10 +177,10 @@ window.APPS=[
   "iphone": "pagode-bomba/instalar.html",
   "icone": "icones/hegu-pagode-bomba.png",
   "download": {
-   "versao": "5.6",
-   "data": "16/12/2026",
-   "tamanho": 214884,
-   "sha256": "29dc21782f8266fc069f00da7bf81267b3485da75b9105752efe120d4c9861cf",
+   "versao": "5.7",
+   "data": "20/12/2026",
+   "tamanho": 219515,
+   "sha256": "6d9589e3658250e823fece8d6d36b697a7d9a548e261976934d6c2b01d191926",
    "preco": 10
   },
   "video": "videos/hegu-pagode-bomba.mp4",
@@ -210,10 +210,10 @@ window.APPS=[
   "iphone": "pagode-kart/instalar.html",
   "icone": "icones/hegu-pagode-kart.png",
   "download": {
-   "versao": "3.7",
-   "data": "16/12/2026",
-   "tamanho": 221398,
-   "sha256": "ced96fafee0e8fffcb932382c64de654550c9f1e48b3f2f313bcc5bac77aa1b8",
+   "versao": "3.8",
+   "data": "20/12/2026",
+   "tamanho": 227701,
+   "sha256": "611798a566b72a4f7d442870402993affd98fa2cbcc787370fd8718004b20464",
    "preco": 10
   },
   "video": "videos/hegu-pagode-kart.mp4",
@@ -263,10 +263,10 @@ window.APPS=[
   "iphone": "craft/instalar.html",
   "icone": "icones/hegu-craft.png",
   "download": {
-   "versao": "2.8",
-   "data": "16/12/2026",
-   "tamanho": 523633,
-   "sha256": "cb2e3e66bb9a4fc8ea3a1a27fa2c49fa0d2229a9bfc2018256288c736f88d0f2",
+   "versao": "2.9",
+   "data": "20/12/2026",
+   "tamanho": 530416,
+   "sha256": "80b9d65f43d67c9c5c86800a335a6488652c86ee5c244b826237f675620ff5c6",
    "preco": 10
   },
   "video": "videos/hegu-craft.mp4",
@@ -296,10 +296,10 @@ window.APPS=[
   "iphone": "ingles-kids/instalar.html",
   "icone": "icones/hegu-ingles.png",
   "download": {
-   "versao": "1.5",
-   "data": "16/12/2026",
-   "tamanho": 68231,
-   "sha256": "67c60a4a2d413c8499163aba5c20f13702a4cbd63756d0ecf630120223aadeb8",
+   "versao": "1.6",
+   "data": "20/12/2026",
+   "tamanho": 74313,
+   "sha256": "a8dda3e7505740e45d61cade30db18b49c673f07817bcec0afc28c565a9c0b74",
    "preco": 10
   },
   "video": "videos/hegu-ingles.mp4",
@@ -328,10 +328,10 @@ window.APPS=[
   "iphone": "historinhas/instalar.html",
   "icone": "icones/hegu-historinhas.png",
   "download": {
-   "versao": "1.8",
-   "data": "16/12/2026",
-   "tamanho": 117616,
-   "sha256": "be475a24084dc1d15b6148bd38f57f202877cdf8f5d09f28c9170754793d0bf0",
+   "versao": "1.9",
+   "data": "20/12/2026",
+   "tamanho": 123463,
+   "sha256": "6664d077738f3a4277669140ae3818cffd0a562c0c08e5bf888eb44188018f2d",
    "preco": 10
   },
   "video": "videos/hegu-historinhas.mp4",
@@ -433,10 +433,10 @@ window.APPS=[
   "iphone": "diagnosticos/app/instalar.html",
   "icone": "icones/hegu-diagnosticos.png",
   "download": {
-   "versao": "1.5",
-   "data": "16/12/2026",
-   "tamanho": 131691,
-   "sha256": "27a74e040d5f2f37f446e342ab4319630fb32fe2a01320992b510932f7a7a431",
+   "versao": "1.6",
+   "data": "20/12/2026",
+   "tamanho": 135829,
+   "sha256": "afc4fd5e4c1fc9eac948a433ac3a31a55cdd0ea5d12ff8463b6e6c7971ef5953",
    "preco": 10
   },
   "video": "videos/hegu-diagnosticos.mp4",
@@ -467,10 +467,10 @@ window.APPS=[
   "iphone": "agenda/instalar.html",
   "icone": "icones/hegu-agenda.png",
   "download": {
-   "versao": "1.2.2",
-   "data": "18/12/2026",
-   "tamanho": 394235,
-   "sha256": "0b451cc0e5be71a2abd6c124591977157c7417106407d51693a4ec79ef6fd855",
+   "versao": "1.2.3",
+   "data": "20/12/2026",
+   "tamanho": 399928,
+   "sha256": "81b1b8810c2c23f09bba719426c93300f601834a2db4197d2da8b5b9a1bfb684",
    "preco": 10
   },
   "video": "videos/hegu-agenda.mp4",
@@ -496,10 +496,10 @@ window.APPS=[
   "acesso": "Internet e câmera. Pede uma conta com e-mail.",
   "icone": "icones/hegu-obra.png",
   "download": {
-   "versao": "1.4.0",
-   "data": "16/12/2026",
-   "tamanho": 904099,
-   "sha256": "71f021615c1416ee40598c34f218926fa8aa1c63185e8bafa0875dbce6dafd40",
+   "versao": "1.4.2",
+   "data": "20/12/2026",
+   "tamanho": 916447,
+   "sha256": "46c1d6653567326bb46bf75720bac44525e1b2de427059cf70d52f644cb4ddc8",
    "preco": 10
   },
   "video": "videos/hegu-obra.mp4",
@@ -529,10 +529,10 @@ window.APPS=[
   "iphone": "estruturas/instalar.html",
   "icone": "icones/hegu-estruturas.png",
   "download": {
-   "versao": "10.7",
-   "data": "16/12/2026",
-   "tamanho": 279407,
-   "sha256": "6cf1d20712b7b8e2685d0cadbd3d94d999b3a3bcccf2508bf46321e44938a2d9",
+   "versao": "10.8",
+   "data": "20/12/2026",
+   "tamanho": 285226,
+   "sha256": "3a52d987aa0b40994c9354c9af3c4797e294ce931da8921ced248cb41c67558b",
    "preco": 10
   },
   "video": "videos/hegu-estruturas.mp4",
@@ -557,10 +557,10 @@ window.APPS=[
   "nota": "Use num celular da empresa, com a equipe avisada.",
   "icone": "icones/hegu-mandanozap.png",
   "download": {
-   "versao": "2.6",
-   "data": "16/12/2026",
-   "tamanho": 249148,
-   "sha256": "2e1781f72511777e8802cb03ede9ceee50b16e40fe6b6c3a9801571ebccf4854",
+   "versao": "2.7",
+   "data": "20/12/2026",
+   "tamanho": 251820,
+   "sha256": "594c98fa722ecc0328741b31588afe8802c277ab02808ef2881723d1c25ec0ae",
    "preco": 10
   },
   "video": "videos/hegu-mandanozap.mp4",
@@ -586,10 +586,10 @@ window.APPS=[
   "acesso": "Internet. Usa a sua conta do Google. O robô do Telegram é opcional: sem ele, as metas vão pelo WhatsApp.",
   "icone": "icones/hegu-metadodia.png",
   "download": {
-   "versao": "2.3",
-   "data": "16/12/2026",
-   "tamanho": 395869,
-   "sha256": "13469af70da395b70c058c37e70b242d723356d971e665b5ac0eb8f8dd6c7a47",
+   "versao": "2.4",
+   "data": "20/12/2026",
+   "tamanho": 395901,
+   "sha256": "54242a34f34dee1bbdc7c0433dcba17ee7244f2bf6a2f4f2086864ffe72cc42f",
    "preco": 10
   },
   "video": "videos/hegu-metadodia.mp4",
@@ -615,10 +615,10 @@ window.APPS=[
   "nota": "Funciona junto com o HeGu Obra (conta da obra) e, se quiser, com a planilha do HeGu Meta do Dia.",
   "icone": "icones/hegu-cronograma.png",
   "download": {
-   "versao": "1.1",
-   "data": "17/12/2026",
-   "tamanho": 1039592,
-   "sha256": "d250ca4568555954b1db2b360e867b629b776813e2af298912464fe2eb23944e",
+   "versao": "1.2",
+   "data": "20/12/2026",
+   "tamanho": 1043555,
+   "sha256": "2713af7c53b5d4ee1c7a989ce4190ba12e5956dd1dbef97889d33ea0e36af9b6",
    "preco": 10
   }
  },
@@ -647,10 +647,10 @@ window.APPS=[
   "iphone": "ponto/instalar.html",
   "icone": "icones/hegu-ponto.png",
   "download": {
-   "versao": "1.1.0",
-   "data": "16/12/2026",
-   "tamanho": 139951,
-   "sha256": "5087d0e6bd4465ca807ae8b197816d8f968d02818c5667cbab61d299cc155b76",
+   "versao": "1.1.1",
+   "data": "20/12/2026",
+   "tamanho": 136585,
+   "sha256": "a54532dc00a69c0ea2362f780ba27e9480237d58ece260dbb0e4af3eba3f3bdb",
    "preco": 10
   },
   "video": "videos/hegu-ponto.mp4",
@@ -674,10 +674,10 @@ window.APPS=[
   "acesso": "Leitura de notificações, só dos apps de banco que você escolher.",
   "icone": "icones/hegu-gastos.png",
   "download": {
-   "versao": "1.3",
-   "data": "16/12/2026",
-   "tamanho": 146077,
-   "sha256": "655e935e4133411f6b98f6a219a1aa7ec2fab125ae9a54249dd9b25f661e758a",
+   "versao": "1.4",
+   "data": "20/12/2026",
+   "tamanho": 152676,
+   "sha256": "dea04395a6d9425a9ad40abc3b0e03e0a03114d3de968fd75e934cec65da530e",
    "preco": 10
   },
   "video": "videos/hegu-gastos.mp4",
@@ -707,10 +707,10 @@ window.APPS=[
   "iphone": "listas/instalar.html",
   "icone": "icones/hegu-listas.png",
   "download": {
-   "versao": "1.4",
-   "data": "16/12/2026",
-   "tamanho": 150951,
-   "sha256": "2c43a7594448b45b8813a8e43543de827c9be00b71f05d97b967329b4dccbab3",
+   "versao": "1.5",
+   "data": "20/12/2026",
+   "tamanho": 156710,
+   "sha256": "72a4242a9a5add98190b1ba39e001c668c503ac73f207c30d475b44ba9641e56",
    "preco": 10
   },
   "video": "videos/hegu-listas.mp4",
@@ -734,10 +734,10 @@ window.APPS=[
   "acesso": "Arquivos do celular, para analisar e apagar só o que você marcar.",
   "icone": "icones/hegu-limpeza.png",
   "download": {
-   "versao": "1.3",
-   "data": "16/12/2026",
-   "tamanho": 197556,
-   "sha256": "936bb0c11ffc8b2e41f546fcf3238276a29dc9be3f41a3343e29548520c1fc70",
+   "versao": "1.4",
+   "data": "20/12/2026",
+   "tamanho": 201538,
+   "sha256": "fb2ab728255ba4ec906cf94fcfbd87ae3698814086910d2220e0dce31cb36033",
    "preco": 10
   },
   "video": "videos/hegu-limpeza.mp4",
@@ -762,10 +762,10 @@ window.APPS=[
   "nota": "Informativo. Não substitui médico, nutricionista ou educador físico.",
   "icone": "icones/hegu-saude.png",
   "download": {
-   "versao": "1.4",
-   "data": "16/12/2026",
-   "tamanho": 193504,
-   "sha256": "20872d24b51e3f10a2d5e86b8332e678c933c795298287593cdaa84ca659b129",
+   "versao": "1.5",
+   "data": "20/12/2026",
+   "tamanho": 198153,
+   "sha256": "92cf15078e2fe2270471be794c0d649b86018582204f9d743ee87ac9b73622d1",
    "preco": 10
   },
   "video": "videos/hegu-saude.mp4",
@@ -796,10 +796,10 @@ window.APPS=[
   "iphone": "acoes/instalar.html",
   "icone": "icones/hegu-acoes.png",
   "download": {
-   "versao": "1.3",
-   "data": "16/12/2026",
-   "tamanho": 157149,
-   "sha256": "7abfb27aa5c0789a11bed8f4cbbe895a5ca70746d0e8a1807c0cae45767940e3",
+   "versao": "1.4",
+   "data": "20/12/2026",
+   "tamanho": 160722,
+   "sha256": "55e883d357cbe093ecaf31c82db41b00bdf8da3ce3a59332ed627eba1fee9a75",
    "preco": 10
   },
   "video": "videos/hegu-acoes.mp4",
