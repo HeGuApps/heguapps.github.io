@@ -674,10 +674,10 @@ window.APPS=[
   "acesso": "Leitura de notificações, só dos apps de banco que você escolher.",
   "icone": "icones/hegu-gastos.png",
   "download": {
-   "versao": "1.4",
+   "versao": "1.5.1",
    "data": "20/12/2026",
-   "tamanho": 152676,
-   "sha256": "dea04395a6d9425a9ad40abc3b0e03e0a03114d3de968fd75e934cec65da530e",
+   "tamanho": 160867,
+   "sha256": "1f3c2742b6d1113378d5e4f126e140f0597d68615c08ba9f86bce30e1e3d2b28",
    "preco": 10
   },
   "video": "videos/hegu-gastos.mp4",
