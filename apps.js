@@ -51,10 +51,10 @@ window.APPS=[
   "nota": "Para a tela grande, instale também o HeGuKÊ TV.",
   "icone": "icones/hegu-ke.png",
   "download": {
-   "versao": "1.24",
-   "data": "20/12/2026",
-   "tamanho": 181635,
-   "sha256": "5220015271d11ccf7703d738e7763d2ead53cc962c05e4935dce9eb52931fd37",
+   "versao": "1.38",
+   "data": "24/12/2026",
+   "tamanho": 456483,
+   "sha256": "6ebccdc41af1ed0c8ae6b5f38565d5523e7c0940d40dbb6b005061a204459e12",
    "preco": 10
   },
   "video": "videos/hegu-ke.mp4",
